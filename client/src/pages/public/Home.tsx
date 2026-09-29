@@ -11,6 +11,8 @@ import RotatingPartners from '../../components/home/RotatingPartners';
 import SupportAreas from '../../components/home/SupportAreas';
 import VenturesCarousel from '../../components/home/VenturesCarousel';
 import SilkHeroBackground from '../../components/home/SilkHeroBackground';
+import CopyChips from '../../components/home/heroCopy/CopyChips';
+import AboutRoots from '../../components/about/AboutRoots';
 
 const Home = () => {
   const navigate = useNavigate();
@@ -27,21 +29,7 @@ const Home = () => {
   {/**/}
   <div className="relative z-10 w-full max-w-5xl mx-auto flex flex-col items-center text-center">
     {/* Text block the silk keeps clear of (measured by the engine) */}
-    <div ref={heroTextRef} className="flex flex-col items-center">
-      <p className="mb-5 inline-flex items-center gap-3 font-mono text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.22em] text-[#85650F]">
-        <span aria-hidden="true" className="h-px w-5 sm:w-7 bg-gradient-to-r from-ochre-gold/0 to-ochre-gold/80" />
-        <span>TISS Incube Foundation<span className="hidden sm:inline">&nbsp;· Mumbai &amp; Pune</span></span>
-        <span aria-hidden="true" className="h-px w-5 sm:w-7 bg-gradient-to-l from-ochre-gold/0 to-ochre-gold/80" />
-      </p>
-      <h1 className="text-4xl sm:text-5xl lg:text-[4.1rem] font-serif font-bold text-foundation-green tracking-[-0.02em] leading-[1.05] max-w-4xl [text-wrap:balance]">
-        Empowering startups for the <em className="silk-accent font-medium italic">next wave of innovations</em>.
-      </h1>
-
-      {/**/}
-      <p className="text-heritage-sage text-base sm:text-lg mt-6 leading-relaxed font-sans max-w-3xl [text-wrap:pretty]">
-        An independent non-profit company jointly established by the <strong className="text-foundation-green font-bold">Tata Institute of Social Sciences</strong> and the <strong className="text-foundation-green font-bold">Bombay Mothers and Children Welfare Society</strong>, we support rural and social entrepreneurs with incubation, mentorship, and access to resources.
-      </p>
-    </div>
+    <CopyChips textRef={heroTextRef} />
 
     {/**/}
     <div className="flex flex-wrap items-center justify-center gap-4 mt-8 w-full">
@@ -176,72 +164,7 @@ const Home = () => {
 {/**/}
 <SupportAreas />
 {/**/}
-<section className="w-full bg-white py-16 border-b border-subtle-border" id="about">
-<div className="max-w-7xl mx-auto px-6 lg:px-12">
-{/**/}
-<div className="flex items-center justify-between border-b border-subtle-border pb-4 mb-10">
-<div className="flex items-center gap-2">
-<span className="w-2.5 h-2.5 bg-brand-green rounded-full"></span>
-<span className="text-xs font-mono font-bold text-foundation-green tracking-widest uppercase">About the Foundation</span>
-</div>
-<span className="text-xs font-mono text-stone-slate uppercase tracking-wider">Non-Profit Company • Established 2021</span>
-</div>
-<div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-{/**/}
-<div className="lg:col-span-7 flex flex-col items-start">
-<h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-foundation-dark tracking-tight leading-[1.15] mb-6">
-            Supporting rural and social entrepreneurs from the ground up.
-          </h2>
-<p className="text-stone-slate text-sm sm:text-base leading-relaxed mb-4 font-sans">
-            The <strong>TISS Incube Foundation</strong> is an independent incubation centre set up as a non-profit company by the <strong>Tata Institute of Social Sciences (TISS)</strong> and the <strong>Bombay Mothers and Children Welfare Society (BMCWS)</strong>.
-          </p>
-<p className="text-stone-slate text-sm sm:text-base leading-relaxed mb-8 font-sans">
-            We support potential rural and social entrepreneurs, with a focus on rural and difficult areas. Founders receive mentorship, networking with industry leaders and investors, business and growth support, and access to resources.
-          </p>
-{/**/}
-<div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full">
-<div className="p-5 rounded-xl bg-parchment border border-subtle-border">
-<div className="flex items-center gap-2.5 mb-2 text-foundation-green">
-<span className="material-symbols-outlined text-[22px] text-brand-green">supervised_user_circle</span>
-<h3 className="text-xs font-mono font-bold uppercase tracking-wider">Expert Mentorship</h3>
-</div>
-<p className="text-xs text-stone-slate leading-relaxed font-sans">
-                Founders get guidance from experienced mentors and a supportive startup community.
-              </p>
-</div>
-<div className="p-5 rounded-xl bg-parchment border border-subtle-border">
-<div className="flex items-center gap-2.5 mb-2 text-foundation-green">
-<span className="material-symbols-outlined text-[22px] text-brand-green">policy</span>
-<h3 className="text-xs font-mono font-bold uppercase tracking-wider">Networks &amp; Resources</h3>
-</div>
-<p className="text-xs text-stone-slate leading-relaxed font-sans">
-                Access to industry leaders, investors, and the resources needed to grow a venture.
-              </p>
-</div>
-</div>
-</div>
-{/**/}
-<div className="lg:col-span-5">
-<div className="bg-warm-alabaster p-5 rounded-2xl border border-subtle-border shadow-sm">
-<div className="rounded-xl overflow-hidden aspect-[4/3] bg-warm-sand mb-4 relative">
-<img alt="Grassroots social workers in open field dialogue" className="w-full h-full object-cover" src="/about-field.jpeg" />
-<div className="absolute bottom-3 left-3 bg-foundation-dark/90 text-warm-ivory px-3 py-1 rounded-full text-[10px] font-mono tracking-wider border border-white/20">
-                Field Work in Rural Areas
-              </div>
-</div>
-<div className="space-y-1.5 pt-2 border-t border-subtle-border">
-<h4 className="text-sm font-serif font-bold text-foundation-dark">
-                Rooted in the Field
-              </h4>
-<p className="text-xs text-stone-slate leading-relaxed font-sans">
-                Programmes include field-based assignments in rural and difficult areas, so enterprise models fit real community needs.
-              </p>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
+<AboutRoots />
 {/**/}
 {/* Impact */}
 <ImpactGrowth />
