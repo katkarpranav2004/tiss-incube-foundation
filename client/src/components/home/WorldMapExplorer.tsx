@@ -5,7 +5,7 @@ import { ComposableMap, Geographies, Marker } from 'react-simple-maps';
 import type { GeoJsonObject } from 'geojson';
 import indiaTopologyRaw from '../../data/geo/india-states-110m.json';
 import indiaOutlineRaw from '../../data/geo/india-country-outline.json';
-import { INDIA_PATH, WORLD_IMAGE, projectToImage } from '../../data/geo/worldMapImage';
+import { INDIA_HIT, WORLD_IMAGE, projectToImage } from '../../data/geo/worldMapImage';
 
 const indiaTopology = indiaTopologyRaw as unknown as GeoJsonObject;
 const indiaOutline = indiaOutlineRaw as unknown as GeoJsonObject;
@@ -116,7 +116,7 @@ function TooltipCard({ region }: { region: RegionPin }) {
 }
 
 // The world view is the provided glass-green map image with an aligned India
-// outline and HTML pins layered on top. Memoized so pointer tracking on the
+// hit area and HTML pins layered on top. Memoized so pointer tracking on the
 // parent never re-renders it.
 const WorldMapView = memo(function WorldMapView({
   onEnter,
@@ -156,14 +156,28 @@ const WorldMapView = memo(function WorldMapView({
         />
 
         <svg viewBox={`0 0 ${width} ${height}`} className="absolute inset-0 h-full w-full" aria-hidden>
+          <defs>
+            <radialGradient id="india-glow">
+              <stop offset="0%" stopColor="#C59B27" stopOpacity="0.4" />
+              <stop offset="55%" stopColor="#C59B27" stopOpacity="0.14" />
+              <stop offset="100%" stopColor="#C59B27" stopOpacity="0" />
+            </radialGradient>
+          </defs>
+          {/* Invisible hit area following the artwork's India (the image is stylised, so no outline is drawn) */}
           <path
-            d={INDIA_PATH}
+            d={INDIA_HIT}
+            fill="transparent"
             onMouseEnter={(e) => onEnter('india', true, e)}
             onMouseLeave={onLeave}
             onClick={(e) => onEnter('india', true, e)}
-            className="cursor-pointer fill-brand-green/15 stroke-brand-green/70 transition-[fill,stroke] duration-300 hover:fill-brand-green/35 hover:stroke-brand-green"
-            strokeWidth={1.4}
-            strokeLinejoin="round"
+            className="peer cursor-pointer"
+          />
+          <circle
+            cx={(INDIA_PIN.left / 100) * width}
+            cy={(INDIA_PIN.top / 100) * height}
+            r={78}
+            fill="url(#india-glow)"
+            className="pointer-events-none opacity-0 transition-opacity duration-500 peer-hover:opacity-100"
           />
         </svg>
 

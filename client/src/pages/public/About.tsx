@@ -1,72 +1,12 @@
-import { Building2, Target, Users2 } from 'lucide-react';
-import PageHeader from '../../components/PageHeader';
+import AboutChapters from '../../components/about/AboutChapters';
 import BoardGrid from '../../components/BoardGrid';
 import CountUp from '../../components/CountUp';
 import { Section, SectionHeading } from '../../components/ui/Primitives';
 
-const scope = [
-  'Self-designed incubation programme with or without seed fund',
-  'External funded incubation support programmes',
-  'Training on entrepreneurship and related areas',
-  'Field-based assignments in areas like Impact Assessment, CSR etc.',
-  'External sponsored programmes in related areas like CSR and impact assessment',
-];
-
 const About = () => {
   return (
     <div>
-      <PageHeader
-        eyebrow="About"
-        title="About TISS Incube Foundation"
-        description="An independent non-profit company driving inclusive innovation and entrepreneurship, with a focus on rural and difficult areas."
-      />
-
-      <Section tone="default">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-3 lg:gap-16">
-          <div className="lg:col-span-2">
-            <div className="space-y-5 text-base leading-relaxed text-slate-700">
-              <p>
-                TISS Incube Foundation is an independent non-profit entity jointly
-                set up by the Tata Institute of Social Sciences (TISS) and the Bombay Mothers and
-                Children Welfare Society (BMCWS), with its registered office at Rajgurunagar
-                (District Pune, Maharashtra) and operating offices in Mumbai at the TISS and
-                BMCWS campuses.
-              </p>
-              <p>
-                The Incubation Centre focuses on rural and difficult areas, undertaking projects
-                across self-designed and externally funded incubation programmes, entrepreneurship
-                training, field-based assignments, impact assessment and CSR-related work.
-              </p>
-            </div>
-
-            <h3 className="mt-10 font-heading text-xl font-semibold text-ink">Scope of operation</h3>
-            <ul className="mt-4 space-y-3">
-              {scope.map((s) => (
-                <li key={s} className="flex items-start gap-3 text-slate-700">
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
-                  <span>{s}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <aside className="space-y-4">
-            {[
-              { icon: Building2, label: 'Structure', value: 'Non-Profit Company (TISS + BMCWS)' },
-              { icon: Target, label: 'Focus', value: 'Rural & difficult areas, social impact' },
-              { icon: Users2, label: 'Backed by', value: '80+ years of TISS research' },
-            ].map((item) => (
-              <div key={item.label} className="rounded-xl border border-slate-200 bg-surface-alt p-5">
-                <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-lg bg-brand/10 text-brand-dark">
-                  <item.icon className="h-5 w-5" />
-                </div>
-                <p className="text-xs font-semibold uppercase tracking-widest text-slate-400">{item.label}</p>
-                <p className="mt-1 font-medium text-ink"><CountUp>{item.value}</CountUp></p>
-              </div>
-            ))}
-          </aside>
-        </div>
-      </Section>
+      <AboutChapters />
 
       <Section tone="alt">
         <SectionHeading

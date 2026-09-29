@@ -5,7 +5,7 @@ import { Search, Building2 } from 'lucide-react';
 import PageHeader from '../../components/PageHeader';
 import { Container, SkeletonCard, Pill } from '../../components/ui/Primitives';
 import { api, fileUrl } from '../../lib/api';
-import { INCUBATEE_STORIES } from '../../data/incubatees';
+import IncubateesWall from '../../components/incubatees/IncubateesWall';
 import ThemedSelect from '../../components/ui/ThemedSelect';
 
 interface Incubatee {
@@ -57,15 +57,8 @@ const Incubatees = () => {
     return matchesSearch && matchesSector;
   });
 
-  // Static incubatee list (shown when the API has none), filtered by search.
-  const q = search.trim().toLowerCase();
-  const staticFiltered = INCUBATEE_STORIES.filter((c) =>
-    !q ||
-    c.name.toLowerCase().includes(q) ||
-    (c.sector ?? '').toLowerCase().includes(q) ||
-    (c.location ?? '').toLowerCase().includes(q) ||
-    c.description.some((p) => p.toLowerCase().includes(q))
-  );
+  // No admin-managed incubatees yet: show the curated venture wall.
+  if (!isLoading && (data?.length ?? 0) === 0) return <IncubateesWall />;
 
   return (
     <div>
@@ -97,28 +90,7 @@ const Incubatees = () => {
             {Array.from({ length: 6 }).map((_, i) => <SkeletonCard key={i} />)}
           </div>
         ) : filtered.length === 0 ? (
-          staticFiltered.length === 0 ? (
-            <p className="py-12 text-center text-sm text-stone-slate">No incubatees match “{search}”.</p>
-          ) : (
-          <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-4">
-            {staticFiltered.map((c) => (
-              <Link
-                key={c.slug}
-                to={`/incubatees/${c.slug}`}
-                className="group flex min-h-[190px] flex-col items-center justify-center gap-4 rounded-xl border border-slate-200 bg-white p-6 text-center transition-all hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-md"
-              >
-                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-surface-muted">
-                  <span className="font-serif text-2xl font-bold text-brand/50">{c.name.replace(/[^A-Za-z]/g, '').slice(0, 2).toUpperCase()}</span>
-                </div>
-                <h3 className="font-serif text-sm font-bold leading-snug text-foundation-dark">{c.name}</h3>
-                {c.sector && <p className="text-[11px] text-stone-slate font-sans">{c.sector.split(' / ')[0]}</p>}
-                <span className="inline-flex items-center gap-1 text-[11px] font-mono font-semibold uppercase tracking-wider text-brand/50 group-hover:text-brand-dark">
-                  View <span className="material-symbols-outlined text-[14px]">arrow_forward</span>
-                </span>
-              </Link>
-            ))}
-          </div>
-          )
+          <p className="py-12 text-center text-sm text-stone-slate">No incubatees match “{search}”.</p>
         ) : (
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {filtered.map((i) => {
