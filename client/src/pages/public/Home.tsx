@@ -1,70 +1,79 @@
+import { useRef } from 'react';
 
 import { useNavigate } from 'react-router-dom';
 import LeadershipTeam from '../../components/LeadershipTeam';
 import CollapsingCards from '../../components/CollapsingCards';
-import CountUp from '../../components/CountUp';
 import WorldMapExplorer from '../../components/home/WorldMapExplorer';
+import SilkWeave from '../../components/home/mapBackdrops/SilkWeave';
+import ReportsBookshelf from '../../components/reports/ReportsBookshelf';
+import ImpactGrowth from '../../components/impact/ImpactGrowth';
 import RotatingPartners from '../../components/home/RotatingPartners';
 import SupportAreas from '../../components/home/SupportAreas';
 import VenturesCarousel from '../../components/home/VenturesCarousel';
-import VantaGlobeBackground from '../../components/home/VantaGlobeBackground';
-import HeroLightSweep from '../../components/home/HeroLightSweep';
+import SilkHeroBackground from '../../components/home/SilkHeroBackground';
 
 const Home = () => {
   const navigate = useNavigate();
+  const heroTextRef = useRef<HTMLDivElement>(null);
   return (
     <div className="w-full">
       
 {/**/}
-<section className="relative w-full border-b border-white/10 overflow-hidden bg-[#23153c]">{/**/}
+<section className="relative isolate w-full border-b border-subtle-border overflow-hidden bg-warm-alabaster">{/**/}
 
 {/**/}
-<div className="relative min-h-[calc(100vh-5rem)] flex items-center py-12 px-6 lg:px-12 overflow-hidden border-b border-white/10">
-  <VantaGlobeBackground />
-  <HeroLightSweep />
+<div className="relative min-h-[calc(100vh-5rem)] flex items-center py-12 px-6 lg:px-12 overflow-hidden">
+  <SilkHeroBackground textRef={heroTextRef} />
   {/**/}
   <div className="relative z-10 w-full max-w-5xl mx-auto flex flex-col items-center text-center">
-    {/**/}
-    <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold text-warm-ivory tracking-tight leading-[1.1] max-w-4xl">
-      Empowering startups for the <span className="italic font-normal text-[#ff6fa3]">next wave of innovations</span>.
-    </h1>
+    {/* Text block the silk keeps clear of (measured by the engine) */}
+    <div ref={heroTextRef} className="flex flex-col items-center">
+      <p className="mb-5 inline-flex items-center gap-3 font-mono text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.22em] text-[#85650F]">
+        <span aria-hidden="true" className="h-px w-5 sm:w-7 bg-gradient-to-r from-ochre-gold/0 to-ochre-gold/80" />
+        <span>TISS Incube Foundation<span className="hidden sm:inline">&nbsp;· Mumbai &amp; Pune</span></span>
+        <span aria-hidden="true" className="h-px w-5 sm:w-7 bg-gradient-to-l from-ochre-gold/0 to-ochre-gold/80" />
+      </p>
+      <h1 className="text-4xl sm:text-5xl lg:text-[4.1rem] font-serif font-bold text-foundation-green tracking-[-0.02em] leading-[1.05] max-w-4xl [text-wrap:balance]">
+        Empowering startups for the <em className="silk-accent font-medium italic">next wave of innovations</em>.
+      </h1>
 
-    {/**/}
-    <p className="text-warm-sand/80 text-base sm:text-lg mt-6 leading-relaxed font-sans max-w-3xl">
-      An independent non-profit company jointly established by the <strong className="text-warm-ivory font-semibold">Tata Institute of Social Sciences</strong> and the <strong className="text-warm-ivory font-semibold">Bombay Mothers and Children Welfare Society</strong>, we support rural and social entrepreneurs with incubation, mentorship, and access to resources.
-    </p>
+      {/**/}
+      <p className="text-heritage-sage text-base sm:text-lg mt-6 leading-relaxed font-sans max-w-3xl [text-wrap:pretty]">
+        An independent non-profit company jointly established by the <strong className="text-foundation-green font-bold">Tata Institute of Social Sciences</strong> and the <strong className="text-foundation-green font-bold">Bombay Mothers and Children Welfare Society</strong>, we support rural and social entrepreneurs with incubation, mentorship, and access to resources.
+      </p>
+    </div>
 
     {/**/}
     <div className="flex flex-wrap items-center justify-center gap-4 mt-8 w-full">
-      <a className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-foundation-green hover:bg-brand-green text-warm-ivory font-mono text-xs font-bold uppercase tracking-wider shadow-md transition-all" href="https://docs.google.com/forms/d/e/1FAIpQLSdh6Y12LkpMjNVRetQnPYi8HPBeGmgis8siEsYx5dMCSUPyPA/viewform" rel="noopener noreferrer" target="_blank">
+      <a className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg border border-foundation-green bg-foundation-green hover:bg-forest-leaf hover:-translate-y-px hover:shadow-[0_10px_30px_-10px_rgba(19,51,36,0.45)] text-warm-ivory font-mono text-xs font-bold uppercase tracking-wider shadow-md transition-all" href="https://docs.google.com/forms/d/e/1FAIpQLSdh6Y12LkpMjNVRetQnPYi8HPBeGmgis8siEsYx5dMCSUPyPA/viewform" rel="noopener noreferrer" target="_blank">
         <span className="material-symbols-outlined text-[18px] text-ochre-light">add_task</span>
         <span className="">Apply for Incubation</span>
       </a>
-      <a className="inline-flex items-center gap-2 px-5 py-3.5 rounded-lg bg-white hover:bg-warm-alabaster border border-transparent text-foundation-dark font-mono text-xs font-semibold uppercase tracking-wider shadow-sm transition-all" href="/certificates">
+      <a className="inline-flex items-center gap-2 px-5 py-3.5 rounded-lg bg-white border border-[#E4DED0] hover:border-brand-green/55 hover:-translate-y-px hover:shadow-[0_8px_22px_-12px_rgba(19,51,36,0.3)] text-foundation-green font-mono text-xs font-bold uppercase tracking-wider shadow-sm transition-all" href="/certificates">
         <span className="material-symbols-outlined text-[18px] text-brand-green">verified</span>
         <span className="">Verify a Certificate</span>
       </a>
-      <a className="inline-flex items-center gap-2 px-5 py-3.5 rounded-lg text-warm-sand/70 hover:text-warm-ivory hover:bg-white/10 font-mono text-xs font-semibold uppercase tracking-wider transition-colors border border-transparent hover:border-white/20" href="/annual-reports">
+      <a className="inline-flex items-center gap-2 px-5 py-3.5 rounded-lg text-forest-leaf border border-forest-leaf/35 hover:bg-brand-green/10 hover:border-forest-leaf/50 font-mono text-xs font-bold uppercase tracking-wider transition-colors" href="/annual-reports">
         <span className="material-symbols-outlined text-[18px]">menu_book</span>
         <span className="">Annual Reports</span>
       </a>
     </div>
 
     {/**/}
-    <div className="w-full max-w-4xl mt-12 pt-8 border-t border-white/10 text-left">
-      <WorldMapExplorer />
+    <div className="w-full max-w-4xl mt-14 text-left rounded-2xl shadow-[0_40px_90px_-40px_rgba(19,51,36,0.28),0_2px_6px_-3px_rgba(19,51,36,0.08)]">
+      <WorldMapExplorer Backdrop={SilkWeave} />
     </div>
 
     {/**/}
-    <div className="mt-8 flex flex-wrap items-center justify-center gap-6 text-xs font-mono text-warm-sand/70">
+    <div className="mt-8 flex flex-wrap items-center justify-center gap-6 text-xs font-mono text-stone-slate">
       <span className="flex items-center gap-1.5 font-medium">
         <span className="w-2 h-2 rounded-full bg-status-verified"></span>
         Focus on rural &amp; difficult areas
       </span>
-      <span className="text-white/20 hidden sm:inline">•</span>
+      <span className="text-stone-300 hidden sm:inline">•</span>
       <span className="">Offices in Mumbai &amp; Pune</span>
-      <span className="text-white/20 hidden sm:inline">•</span>
-      <span className="text-brand-green font-semibold">TISS &amp; BMCWS</span>
+      <span className="text-stone-300 hidden sm:inline">•</span>
+      <span className="text-forest-leaf font-semibold">TISS &amp; BMCWS</span>
     </div>
   </div>
 </div></section>
@@ -136,6 +145,37 @@ const Home = () => {
 {/**/}
       <LeadershipTeam />
 {/**/}
+<VenturesCarousel />
+{/**/}
+{/* Events */}
+<section className="w-full bg-white py-16 border-b border-subtle-border">
+  <div className="max-w-7xl mx-auto px-6 lg:px-12">
+    <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-subtle-border pb-6 mb-8 gap-4">
+      <div>
+        <div className="flex items-center gap-2 mb-2">
+          <span className="w-2.5 h-2.5 rounded-full bg-brand-green"></span>
+          <span className="text-xs font-mono font-bold text-foundation-green tracking-widest uppercase">Incubation Stories</span>
+        </div>
+        <h2 className="text-3xl sm:text-4xl font-serif font-bold text-foundation-dark tracking-tight">Featured Ventures</h2>
+      </div>
+      <a href="/events" className="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-foundation-green hover:text-brand-green transition-colors">
+        View all events
+        <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+      </a>
+    </div>
+
+    <CollapsingCards
+      cards={[
+        { number: '01', slug: 'sahayatha-healthcare', image: '/ventures/sahayatha.jpg', title: 'Sahayatha Healthcare', loc: 'Coimbatore', tag: 'HealthTech', logo: false, desc: 'Affordable, community-focused healthcare bringing quality medical services to underserved patients.' },
+        { number: '02', slug: 'forschmedx-trachease', image: '/ventures/forschmedx.jpg', title: 'ForschMedX — TrachEase', loc: 'Punjab / Mumbai', tag: 'MedTech', logo: false, desc: 'A medical device venture improving tracheostomy care for patients and clinicians.' },
+        { number: '03', slug: 'even-cargo', image: '/ventures/evencargo.jpg', title: 'Even Cargo', loc: 'Delhi', tag: 'Logistics', logo: false, desc: 'India’s first women-only e-commerce logistics company, training women from marginalised communities as delivery professionals.' },
+      ]}
+    />
+  </div>
+</section>
+{/**/}
+<SupportAreas />
+{/**/}
 <section className="w-full bg-white py-16 border-b border-subtle-border" id="about">
 <div className="max-w-7xl mx-auto px-6 lg:px-12">
 {/**/}
@@ -203,70 +243,8 @@ const Home = () => {
 </div>
 </section>
 {/**/}
-{/* Events */}
-<section className="w-full bg-white py-16 border-b border-subtle-border">
-  <div className="max-w-7xl mx-auto px-6 lg:px-12">
-    <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-subtle-border pb-6 mb-8 gap-4">
-      <div>
-        <div className="flex items-center gap-2 mb-2">
-          <span className="w-2.5 h-2.5 rounded-full bg-brand-green"></span>
-          <span className="text-xs font-mono font-bold text-foundation-green tracking-widest uppercase">Incubation Stories</span>
-        </div>
-        <h2 className="text-3xl sm:text-4xl font-serif font-bold text-foundation-dark tracking-tight">Featured Ventures</h2>
-      </div>
-      <a href="/events" className="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-foundation-green hover:text-brand-green transition-colors">
-        View all events
-        <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
-      </a>
-    </div>
-
-    <CollapsingCards
-      cards={[
-        { number: '01', slug: 'sahayatha-healthcare', image: '/ventures/sahayatha.jpg', title: 'Sahayatha Healthcare', loc: 'Coimbatore', tag: 'HealthTech', logo: false, desc: 'Affordable, community-focused healthcare bringing quality medical services to underserved patients.' },
-        { number: '02', slug: 'forschmedx-trachease', image: '/ventures/forschmedx.jpg', title: 'ForschMedX — TrachEase', loc: 'Punjab / Mumbai', tag: 'MedTech', logo: false, desc: 'A medical device venture improving tracheostomy care for patients and clinicians.' },
-        { number: '03', slug: 'even-cargo', image: '/ventures/evencargo.jpg', title: 'Even Cargo', loc: 'Delhi', tag: 'Logistics', logo: false, desc: 'India’s first women-only e-commerce logistics company, training women from marginalised communities as delivery professionals.' },
-      ]}
-    />
-  </div>
-</section>
-{/**/}
-<SupportAreas />
-{/**/}
-<VenturesCarousel />
-{/**/}
 {/* Impact */}
-<section className="w-full bg-parchment py-16 border-b border-subtle-border">
-  <div className="max-w-7xl mx-auto px-6 lg:px-12">
-    <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-subtle-border pb-6 mb-8 gap-4">
-      <div>
-        <div className="flex items-center gap-2 mb-2">
-          <span className="w-2.5 h-2.5 rounded-full bg-brand-green"></span>
-          <span className="text-xs font-mono font-bold text-foundation-green tracking-widest uppercase">Our Impact</span>
-        </div>
-        <h2 className="text-3xl sm:text-4xl font-serif font-bold text-foundation-dark tracking-tight">Reach across our portfolio</h2>
-      </div>
-      <span className="text-xs font-mono text-stone-slate max-w-xs md:text-right font-sans">Latest available figures. Several values are estimates.</span>
-    </div>
-
-    <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-      {[
-        { value: '400+', label: 'Entrepreneurs & founders supported' },
-        { value: '400', label: 'Enterprises incubated (Nano · Micro · Small)' },
-        { value: '10M+', label: 'Estimated lives impacted' },
-        { value: '2,000–4,000', label: 'Jobs at supported enterprises' },
-      ].map((s) => (
-        <div key={s.label} className="p-6 bg-white rounded-xl border border-subtle-border text-center flex flex-col items-center justify-center shadow-sm">
-          <span className="text-3xl sm:text-4xl font-serif font-bold text-foundation-dark"><CountUp>{s.value}</CountUp></span>
-          <p className="text-[11px] sm:text-xs text-stone-slate mt-2 leading-snug font-sans">{s.label}</p>
-        </div>
-      ))}
-    </div>
-
-    <p className="mt-6 text-xs text-stone-slate font-sans">
-      Estimated cumulative lives impacted: <strong className="text-foundation-dark"><CountUp>1,02,51,000</CountUp> (over 10 million)</strong>, including up to <CountUp>1,60,000</CountUp> suppliers, producers, artisans and farmers across venture value chains.
-    </p>
-  </div>
-</section>
+<ImpactGrowth />
 {/**/}
 <section className="w-full bg-white py-16 border-b border-subtle-border">
 <div className="max-w-7xl mx-auto px-6 lg:px-12">
@@ -290,111 +268,7 @@ const Home = () => {
 </div>
 </section>
 {/**/}
-<section className="w-full bg-white py-16 border-b border-subtle-border" id="annual-reports">
-<div className="max-w-7xl mx-auto px-6 lg:px-12">
-{/**/}
-<div className="flex flex-col md:flex-row md:items-end justify-between border-b border-subtle-border pb-6 mb-8 gap-6">
-<div>
-<div className="flex items-center gap-2 mb-2">
-<span className="w-2.5 h-2.5 rounded-full bg-brand-green"></span>
-<span className="text-xs font-mono font-bold text-foundation-green tracking-widest uppercase">Transparency &amp; Reports</span>
-</div>
-<h2 className="text-3xl sm:text-4xl font-serif font-bold text-foundation-dark tracking-tight">
-            Annual Reports
-          </h2>
-<p className="text-xs sm:text-sm text-stone-slate mt-1 max-w-2xl font-sans">
-            As a registered non-profit company, we publish our annual reports for each financial year for public review.
-          </p>
-</div>
-<span className="text-xs font-mono text-stone-slate bg-parchment px-3.5 py-2 rounded-lg border border-subtle-border uppercase tracking-wider">
-          Public Records: 2021 — 2025
-        </span>
-</div>
-{/**/}
-<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-{/**/}
-<div className="bg-parchment/50 p-6 rounded-xl border border-subtle-border flex flex-col justify-between hover:border-brand-green hover:shadow-md transition-all">
-<div>
-<div className="flex items-center justify-between mb-4">
-<span className="px-2 py-0.5 rounded bg-brand-green/20 text-foundation-green text-[11px] font-mono font-bold uppercase tracking-wider">Latest Ledger</span>
-<span className="material-symbols-outlined text-brand-green text-[24px]">description</span>
-</div>
-<h3 className="text-xl font-serif font-bold text-foundation-dark">Annual Report 2024–25</h3>
-<p className="text-xs text-stone-slate mt-2 leading-relaxed font-sans">
-              Operations Audit, Fellowship Accounts &amp; SROI Outcome Assessment.
-            </p>
-</div>
-<div className="pt-5 mt-6 border-t border-subtle-border flex items-center justify-between font-mono text-xs">
-<span className="text-stone-slate text-[11px]">PDF • 3.2 MB</span>
-<a className="inline-flex items-center gap-1 font-bold text-foundation-green hover:text-brand-green uppercase tracking-wider transition-colors" href="https://tissincubefoundation.com/wp-content/uploads/2025/12/Incubation-Centre-Annual-Report-2024-25.pdf" target="_blank" rel="noopener noreferrer">
-<span className="">Download</span>
-<span className="material-symbols-outlined text-[16px]">file_download</span>
-</a>
-</div>
-</div>
-{/**/}
-<div className="bg-parchment/50 p-6 rounded-xl border border-subtle-border flex flex-col justify-between hover:border-brand-green hover:shadow-md transition-all">
-<div>
-<div className="flex items-center justify-between mb-4">
-<span className="text-[11px] font-mono text-stone-slate uppercase tracking-wider font-semibold">Audit Certified</span>
-<span className="material-symbols-outlined text-foundation-green text-[24px]">description</span>
-</div>
-<h3 className="text-xl font-serif font-bold text-foundation-dark">Annual Report 2023–24</h3>
-<p className="text-xs text-stone-slate mt-2 leading-relaxed font-sans">
-              Audited Balance Sheets, CSR Disclosures &amp; Grant Utilization.
-            </p>
-</div>
-<div className="pt-5 mt-6 border-t border-subtle-border flex items-center justify-between font-mono text-xs">
-<span className="text-stone-slate text-[11px]">PDF • 2.8 MB</span>
-<a className="inline-flex items-center gap-1 font-bold text-foundation-green hover:text-brand-green uppercase tracking-wider transition-colors" href="https://tissincubefoundation.com/wp-content/uploads/2025/12/TIF-Annual-Report-2023-24.pdf" target="_blank" rel="noopener noreferrer">
-<span className="">Download</span>
-<span className="material-symbols-outlined text-[16px]">file_download</span>
-</a>
-</div>
-</div>
-{/**/}
-<div className="bg-parchment/50 p-6 rounded-xl border border-subtle-border flex flex-col justify-between hover:border-brand-green hover:shadow-md transition-all">
-<div>
-<div className="flex items-center justify-between mb-4">
-<span className="text-[11px] font-mono text-stone-slate uppercase tracking-wider font-semibold">Audit Certified</span>
-<span className="material-symbols-outlined text-foundation-green text-[24px]">description</span>
-</div>
-<h3 className="text-xl font-serif font-bold text-foundation-dark">Annual Report 2022–23</h3>
-<p className="text-xs text-stone-slate mt-2 leading-relaxed font-sans">
-              Field Execution Report &amp; Grassroots Beneficiary Verification.
-            </p>
-</div>
-<div className="pt-5 mt-6 border-t border-subtle-border flex items-center justify-between font-mono text-xs">
-<span className="text-stone-slate text-[11px]">PDF • 2.4 MB</span>
-<a className="inline-flex items-center gap-1 font-bold text-foundation-green hover:text-brand-green uppercase tracking-wider transition-colors" href="https://tissincubefoundation.com/wp-content/uploads/2025/12/TIF-Annual-Report-2022-23.pdf" target="_blank" rel="noopener noreferrer">
-<span className="">Download</span>
-<span className="material-symbols-outlined text-[16px]">file_download</span>
-</a>
-</div>
-</div>
-{/**/}
-<div className="bg-parchment/50 p-6 rounded-xl border border-subtle-border flex flex-col justify-between hover:border-brand-green hover:shadow-md transition-all">
-<div>
-<div className="flex items-center justify-between mb-4">
-<span className="text-[11px] font-mono text-stone-slate uppercase tracking-wider font-semibold">Foundational Audit</span>
-<span className="material-symbols-outlined text-foundation-green text-[24px]">description</span>
-</div>
-<h3 className="text-xl font-serif font-bold text-foundation-dark">Annual Report 2021–22</h3>
-<p className="text-xs text-stone-slate mt-2 leading-relaxed font-sans">
-              Inaugural Financial Statements &amp; MCA Statutory Incorporation.
-            </p>
-</div>
-<div className="pt-5 mt-6 border-t border-subtle-border flex items-center justify-between font-mono text-xs">
-<span className="text-stone-slate text-[11px]">PDF • 1.9 MB</span>
-<a className="inline-flex items-center gap-1 font-bold text-foundation-green hover:text-brand-green uppercase tracking-wider transition-colors" href="https://tissincubefoundation.com/wp-content/uploads/2025/12/TIF-Annual-Report-2021-22.pdf" target="_blank" rel="noopener noreferrer">
-<span className="">Download</span>
-<span className="material-symbols-outlined text-[16px]">file_download</span>
-</a>
-</div>
-</div>
-</div>
-</div>
-</section>
+<ReportsBookshelf />
 {/**/}
 <section className="w-full bg-foundation-green text-warm-ivory py-16">
 <div className="max-w-7xl mx-auto px-6 lg:px-12">

@@ -253,6 +253,9 @@ export const indiaStatePins: (RegionPin & { stateId: string })[] = [
         place: 'Kashmir Valley',
         year: '2016',
         note: 'Training and mentoring young, marginalised entrepreneurs — supporting 100+ micro-enterprises.',
+        headline: 'Livelihoods, built from within the Valley',
+        story:
+          'In the interiors of Kashmir, TIF has been helping micro-entrepreneurs turn modest ideas into sustainable livelihoods — from home-based businesses to small farms and local enterprises. In a region where mainstream support systems often struggle to reach, the programme goes to the entrepreneurs themselves, offering training and hands-on mentoring so young people and women can earn with dignity, close to home and in their own communities. More than 100 micro-enterprises have been supported so far.',
       },
       {
         kind: 'venture',

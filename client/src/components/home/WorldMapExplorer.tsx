@@ -1,13 +1,12 @@
 import { memo, useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import type { MouseEvent as ReactMouseEvent } from 'react';
+import type { ComponentType, MouseEvent as ReactMouseEvent, ReactNode } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ComposableMap, Geographies, Marker } from 'react-simple-maps';
 import type { GeoJsonObject } from 'geojson';
-import worldTopologyRaw from '../../data/geo/world-countries-110m.json';
 import indiaTopologyRaw from '../../data/geo/india-states-110m.json';
 import indiaOutlineRaw from '../../data/geo/india-country-outline.json';
+import { INDIA_PATH, WORLD_IMAGE, projectToImage } from '../../data/geo/worldMapImage';
 
-const worldTopology = worldTopologyRaw as unknown as GeoJsonObject;
 const indiaTopology = indiaTopologyRaw as unknown as GeoJsonObject;
 const indiaOutline = indiaOutlineRaw as unknown as GeoJsonObject;
 import {
@@ -29,41 +28,46 @@ const KIND_DOT: Record<PinItem['kind'], string> = {
 };
 
 const DRILL_DELAY = 450;
+const EASE = [0.22, 1, 0.36, 1] as const;
 
-function Pulse({ color, size = 6 }: { color: string; size?: number }) {
+// Pin positions on the world image, as percentages so they track the image at
+// any rendered size. Computed once at module load — nothing projects at runtime.
+const toPct = (coords: [number, number]) => {
+  const [x, y] = projectToImage(coords);
+  return { left: (x / WORLD_IMAGE.width) * 100, top: (y / WORLD_IMAGE.height) * 100 };
+};
+const WORLD_PINS = worldRegions.map((r, i) => ({ id: r.id, name: r.name, delay: -i * 0.4, ...toPct(r.coordinates) }));
+const INDIA_PIN = toPct(indiaSummary.coordinates);
+
+function PinDot({ color, size, delay = 0 }: { color: string; size: number; delay?: number }) {
+  return (
+    <span className="relative block" style={{ width: size, height: size }}>
+      <span className="map-pulse absolute inset-0 rounded-full" style={{ background: color, animationDelay: `${delay}s` }} />
+      <span
+        className="relative block h-full w-full rounded-full border-[1.5px] border-warm-ivory shadow-[0_1px_4px_rgba(19,51,36,0.35)]"
+        style={{ background: color }}
+      />
+    </span>
+  );
+}
+
+function SvgPulse({ color, size = 6 }: { color: string; size?: number }) {
   return (
     <g>
-      <motion.circle
-        r={size}
-        fill={color}
-        fillOpacity={0.35}
-        initial={{ scale: 1, opacity: 0.5 }}
-        animate={{ scale: [1, 2.4, 1], opacity: [0.5, 0, 0.5] }}
-        transition={{ duration: 2.4, repeat: Infinity, ease: 'easeOut' }}
-      />
+      <circle className="map-pulse-svg" r={size} fill={color} fillOpacity={0.35} />
       <circle r={size * 0.55} fill={color} stroke="#FDFBF7" strokeWidth={1.5} />
     </g>
   );
 }
 
-function Tooltip({
-  region,
-  style,
-  tooltipRef,
-}: {
-  region: RegionPin;
-  style: React.CSSProperties;
-  tooltipRef: React.RefObject<HTMLDivElement | null>;
-}) {
+function TooltipCard({ region }: { region: RegionPin }) {
   return (
     <motion.div
-      ref={tooltipRef}
       initial={{ opacity: 0, y: 6, scale: 0.97 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: 6, scale: 0.97 }}
-      transition={{ duration: 0.16, ease: 'easeOut' }}
-      style={style}
-      className="pointer-events-none absolute z-20 max-h-[420px] w-80 max-w-[85vw] overflow-y-auto rounded-xl border border-subtle-border bg-warm-ivory p-4 shadow-xl"
+      transition={{ duration: 0.18, ease: EASE }}
+      className="w-[26rem] max-w-[88vw] overflow-hidden rounded-xl border border-subtle-border bg-warm-ivory p-4 shadow-xl"
     >
       <p className="text-sm font-serif font-bold text-foundation-dark">{region.name}</p>
       <div className="mt-2.5 space-y-3">
@@ -83,7 +87,10 @@ function Tooltip({
                   <p className="mt-0.5 font-serif text-[13.5px] font-semibold italic leading-snug text-foundation-dark">
                     {item.headline}
                   </p>
-                  <p className="mt-1 text-[11.5px] leading-relaxed text-stone-slate">{item.story}</p>
+                  {/* With several stories in one card, only the first is shown in full so the card always fits (it isn't scrollable on hover). */}
+                  <p className={`mt-1 text-[11.5px] leading-relaxed text-stone-slate ${i > 0 && region.items.length > 1 ? 'line-clamp-3' : ''}`}>
+                    {item.story}
+                  </p>
                   {item.place && (
                     <p className="mt-1.5 flex items-center gap-1 font-mono text-[9.5px] uppercase tracking-wider text-stone-slate/70">
                       <span className="material-symbols-outlined text-[11px]">location_on</span>
@@ -108,9 +115,9 @@ function Tooltip({
   );
 }
 
-// Memoized so mousemove-driven pointer/tooltip re-renders on the parent never
-// force react-simple-maps to regenerate every country/state SVG path — that
-// recomputation on each mouse pixel is what caused the hover lag.
+// The world view is the provided glass-green map image with an aligned India
+// outline and HTML pins layered on top. Memoized so pointer tracking on the
+// parent never re-renders it.
 const WorldMapView = memo(function WorldMapView({
   onEnter,
   onLeave,
@@ -118,58 +125,185 @@ const WorldMapView = memo(function WorldMapView({
   onEnter: EnterHandler;
   onLeave: () => void;
 }) {
+  const { width, height } = WORLD_IMAGE;
   return (
-    <ComposableMap projection="geoEqualEarth" projectionConfig={{ scale: 148 }} width={800} height={460} className="h-full w-full">
-      <Geographies geography={worldTopology}>
+    // Size container: the inner box is the largest image-shaped rectangle that
+    // fits, so pins (in %) and the SVG overlay stay locked to the image.
+    <div className="flex h-full w-full items-center justify-center px-3 py-4 sm:px-6" style={{ containerType: 'size' }}>
+      <motion.div
+        className="relative"
+        style={{
+          width: `min(100cqw, calc(100cqh * ${width / height}))`,
+          aspectRatio: `${width} / ${height}`,
+          transformOrigin: `${INDIA_PIN.left}% ${INDIA_PIN.top}%`,
+        }}
+        initial={{ opacity: 0, scale: 1.03 }}
+        animate={{ opacity: 1, scale: 1 }}
+        exit={{ opacity: 0, scale: 1.6 }}
+        transition={{ duration: 0.55, ease: EASE }}
+      >
+        <img
+          src="/map/world-glass-1600.webp"
+          srcSet="/map/world-glass-960.webp 960w, /map/world-glass-1600.webp 1551w"
+          sizes="(min-width: 1280px) 1100px, 100vw"
+          width={width}
+          height={height}
+          alt="World map"
+          loading="lazy"
+          decoding="async"
+          draggable={false}
+          className="absolute inset-0 h-full w-full select-none"
+        />
+
+        <svg viewBox={`0 0 ${width} ${height}`} className="absolute inset-0 h-full w-full" aria-hidden>
+          <path
+            d={INDIA_PATH}
+            onMouseEnter={(e) => onEnter('india', true, e)}
+            onMouseLeave={onLeave}
+            onClick={(e) => onEnter('india', true, e)}
+            className="cursor-pointer fill-brand-green/15 stroke-brand-green/70 transition-[fill,stroke] duration-300 hover:fill-brand-green/35 hover:stroke-brand-green"
+            strokeWidth={1.4}
+            strokeLinejoin="round"
+          />
+        </svg>
+
+        {WORLD_PINS.map((pin) => (
+          <button
+            key={pin.id}
+            type="button"
+            aria-label={pin.name}
+            onMouseEnter={(e) => onEnter(pin.id, false, e)}
+            onMouseLeave={onLeave}
+            onClick={(e) => onEnter(pin.id, false, e)}
+            className="absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-full p-2 transition-transform duration-300 ease-out hover:scale-125 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-green"
+            style={{ left: `${pin.left}%`, top: `${pin.top}%` }}
+          >
+            <PinDot color="#6ab43e" size={11} delay={pin.delay} />
+          </button>
+        ))}
+
+        <span
+          className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2"
+          style={{ left: `${INDIA_PIN.left}%`, top: `${INDIA_PIN.top}%` }}
+        >
+          <PinDot color="#C59B27" size={15} />
+        </span>
+      </motion.div>
+    </div>
+  );
+});
+
+// India drill-down, styled to match the glass-green world image. Split into
+// stacked layers so a hover only touches what changes: the shadow and gloss
+// are static, the state paths are generated once, and the hovered state is
+// highlighted with a one-line CSS rule instead of re-rendering every path.
+const INDIA_PROJECTION = { center: [82.8, 22.6] as [number, number], scale: 950 };
+const IndiaLayer = ({ children, className = '' }: { children: ReactNode; className?: string }) => (
+  <ComposableMap
+    projection="geoMercator"
+    projectionConfig={INDIA_PROJECTION}
+    width={760}
+    height={700}
+    className={`absolute inset-0 h-full w-full ${className}`}
+  >
+    {children}
+  </ComposableMap>
+);
+
+const IndiaStaticBackdrop = memo(function IndiaStaticBackdrop() {
+  return (
+    <div className="pointer-events-none absolute inset-0 translate-y-[6px] opacity-40 blur-[6px] will-change-transform">
+      <IndiaLayer>
+        <Geographies geography={indiaOutline}>
+          {({ geographies, path }) => geographies.map((geo) => <path key={geo.rsmKey} d={path(geo) ?? undefined} fill="#4f7d3c" />)}
+        </Geographies>
+      </IndiaLayer>
+    </div>
+  );
+});
+
+const IndiaStates = memo(function IndiaStates({
+  stateIdByName,
+  onEnter,
+  onLeave,
+}: {
+  stateIdByName: Record<string, string>;
+  onEnter: EnterHandler;
+  onLeave: () => void;
+}) {
+  return (
+    <IndiaLayer>
+      <Geographies geography={indiaTopology}>
         {({ geographies, path }) =>
           geographies.map((geo) => {
-            const isIndia = geo.properties?.name === 'India';
-            // India is rendered separately below using an accurate outline
-            // (the bundled Natural Earth shape omits Jammu & Kashmir / Ladakh).
-            if (isIndia) return null;
+            const pinId = stateIdByName[(geo.properties?.NAME_1 as string) ?? ''];
             return (
               <path
                 key={geo.rsmKey}
                 d={path(geo) ?? undefined}
-                className="fill-warm-sand stroke-subtle-border transition-colors duration-200 hover:fill-warm-alabaster"
-                strokeWidth={0.6}
+                data-pin={pinId}
+                onMouseEnter={pinId ? (e) => onEnter(pinId, false, e) : undefined}
+                onMouseLeave={pinId ? onLeave : undefined}
+                className={
+                  pinId
+                    ? 'cursor-pointer fill-[#b3d69b] stroke-[#f4faf0] transition-[fill] duration-300 hover:fill-[#8cc26a]'
+                    : 'fill-[#d9ebce] stroke-[#f4faf0]'
+                }
+                strokeWidth={0.9}
+                strokeLinejoin="round"
               />
             );
           })
         }
       </Geographies>
+    </IndiaLayer>
+  );
+});
 
+const IndiaGloss = memo(function IndiaGloss() {
+  return (
+    <IndiaLayer className="pointer-events-none">
+      <defs>
+        <linearGradient id="india-gloss" x1="0" y1="0" x2="0.35" y2="1">
+          <stop offset="0" stopColor="#ffffff" stopOpacity="0.55" />
+          <stop offset="0.45" stopColor="#ffffff" stopOpacity="0.08" />
+          <stop offset="1" stopColor="#ffffff" stopOpacity="0" />
+        </linearGradient>
+      </defs>
       <Geographies geography={indiaOutline}>
         {({ geographies, path }) =>
           geographies.map((geo) => (
-            <path
-              key={geo.rsmKey}
-              d={path(geo) ?? undefined}
-              onMouseEnter={(e) => onEnter('india', true, e)}
-              onMouseLeave={onLeave}
-              className="cursor-pointer fill-brand-green/25 stroke-brand-green transition-colors duration-200 hover:fill-brand-green/40"
-              strokeWidth={0.6}
-            />
+            <path key={geo.rsmKey} d={path(geo) ?? undefined} fill="url(#india-gloss)" stroke="#6f9f57" strokeWidth={1.3} strokeLinejoin="round" />
           ))
         }
       </Geographies>
+    </IndiaLayer>
+  );
+});
 
-      {worldRegions.map((region) => (
+const IndiaPins = memo(function IndiaPins({
+  hoveredId,
+  onEnter,
+  onLeave,
+}: {
+  hoveredId: string | null;
+  onEnter: EnterHandler;
+  onLeave: () => void;
+}) {
+  return (
+    <IndiaLayer className="pointer-events-none">
+      {indiaStatePins.map((pin) => (
         <Marker
-          key={region.id}
-          coordinates={region.coordinates}
-          onMouseEnter={(e) => onEnter(region.id, false, e)}
+          key={pin.id}
+          coordinates={pin.coordinates}
+          onMouseEnter={(e) => onEnter(pin.id, false, e)}
           onMouseLeave={onLeave}
-          className="cursor-pointer"
+          className="pointer-events-auto cursor-pointer"
         >
-          <Pulse color="#6ab43e" size={5.5} />
+          <SvgPulse color={hoveredId === pin.id ? '#C59B27' : '#3f8a2a'} size={5.5} />
         </Marker>
       ))}
-
-      <Marker coordinates={indiaSummary.coordinates} style={{ pointerEvents: 'none' }}>
-        <Pulse color="#C59B27" size={8} />
-      </Marker>
-    </ComposableMap>
+    </IndiaLayer>
   );
 });
 
@@ -185,59 +319,26 @@ const IndiaMapView = memo(function IndiaMapView({
   onLeave: () => void;
 }) {
   return (
-    <ComposableMap
-      projection="geoMercator"
-      projectionConfig={{ center: [82.8, 22.6], scale: 950 }}
-      width={760}
-      height={700}
-      className="h-full w-full"
-    >
-      <Geographies geography={indiaTopology}>
-        {({ geographies, path }) =>
-          geographies.map((geo) => {
-            const pinId = stateIdByName[(geo.properties?.NAME_1 as string) ?? ''];
-            return (
-              <path
-                key={geo.rsmKey}
-                d={path(geo) ?? undefined}
-                onMouseEnter={pinId ? (e) => onEnter(pinId, false, e) : undefined}
-                onMouseLeave={pinId ? onLeave : undefined}
-                className={
-                  pinId
-                    ? `cursor-pointer stroke-brand-green/60 transition-colors duration-200 ${
-                        hoveredId === pinId ? 'fill-brand-green/35' : 'fill-brand-green/10 hover:fill-brand-green/25'
-                      }`
-                    : 'fill-warm-sand stroke-subtle-border'
-                }
-                strokeWidth={0.7}
-              />
-            );
-          })
-        }
-      </Geographies>
-
-      {indiaStatePins.map((pin) => (
-        <Marker
-          key={pin.id}
-          coordinates={pin.coordinates}
-          onMouseEnter={(e) => onEnter(pin.id, false, e)}
-          onMouseLeave={onLeave}
-          className="cursor-pointer"
-        >
-          <Pulse color={hoveredId === pin.id ? '#C59B27' : '#6ab43e'} size={5.5} />
-        </Marker>
-      ))}
-    </ComposableMap>
+    <div className="relative h-full w-full">
+      {hoveredId && <style>{`[data-pin="${hoveredId}"]{fill:#8cc26a}`}</style>}
+      <IndiaStaticBackdrop />
+      <IndiaStates stateIdByName={stateIdByName} onEnter={onEnter} onLeave={onLeave} />
+      <IndiaGloss />
+      <IndiaPins hoveredId={hoveredId} onEnter={onEnter} onLeave={onLeave} />
+    </div>
   );
 });
 
-const WorldMapExplorer = () => {
+/** A decorative layer painted behind both the world and India views. */
+export type MapBackdrop = ComponentType<{ view: View }>;
+
+const WorldMapExplorer = ({ Backdrop }: { Backdrop?: MapBackdrop } = {}) => {
   const [view, setView] = useState<View>('world');
   const [hoveredId, setHoveredId] = useState<string | null>(null);
-  const [pointer, setPointer] = useState({ x: 0, y: 0 });
-  const [tooltipSize, setTooltipSize] = useState({ width: 320, height: 160 });
-  const containerRef = useRef<HTMLDivElement>(null);
+  const viewportRef = useRef<HTMLDivElement>(null);
   const tooltipRef = useRef<HTMLDivElement>(null);
+  const pointer = useRef({ x: 0, y: 0 });
+  const frame = useRef(0);
   const drillTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const allRegions = useMemo<Record<string, RegionPin>>(() => {
@@ -252,6 +353,36 @@ const WorldMapExplorer = () => {
     indiaStatePins.forEach((p) => (map[p.stateId] = p.id));
     return map;
   }, []);
+
+  // Tooltip follows the pointer by writing a transform straight to the DOM —
+  // no React state per mouse pixel, so hovering never re-renders the map.
+  const placeTooltip = useCallback(() => {
+    frame.current = 0;
+    const el = tooltipRef.current;
+    const box = viewportRef.current;
+    if (!el || !box) return;
+    const bw = box.clientWidth;
+    const bh = box.clientHeight;
+    const tw = el.offsetWidth || 320;
+    const th = el.offsetHeight || 160;
+    const { x, y } = pointer.current;
+    const M = 12;
+    const rawLeft = x > bw - tw - 24 ? x - tw - 18 : x + 18;
+    const rawTop = y > bh - th - 24 ? y - th - 14 : y - 30;
+    const left = Math.min(Math.max(rawLeft, M), Math.max(bw - tw - M, M));
+    const top = Math.min(Math.max(rawTop, M), Math.max(bh - th - M, M));
+    el.style.transform = `translate3d(${left}px, ${top}px, 0)`;
+  }, []);
+
+  const trackPointer = useCallback(
+    (e: ReactMouseEvent) => {
+      const bounds = viewportRef.current?.getBoundingClientRect();
+      if (!bounds) return;
+      pointer.current = { x: e.clientX - bounds.left, y: e.clientY - bounds.top };
+      if (!frame.current) frame.current = requestAnimationFrame(placeTooltip);
+    },
+    [placeTooltip]
+  );
 
   const clearDrillTimer = useCallback(() => {
     if (drillTimer.current) {
@@ -268,17 +399,6 @@ const WorldMapExplorer = () => {
     }, DRILL_DELAY);
   }, [clearDrillTimer]);
 
-  const trackPointer = useCallback((e: ReactMouseEvent) => {
-    const bounds = containerRef.current?.getBoundingClientRect();
-    if (!bounds) return;
-    const x = e.clientX - bounds.left;
-    const y = e.clientY - bounds.top;
-    setPointer({
-      x: Math.min(Math.max(x, 8), bounds.width - 8),
-      y: Math.min(Math.max(y, 8), bounds.height - 8),
-    });
-  }, []);
-
   const handleEnter = useCallback<EnterHandler>(
     (id, isIndia, e) => {
       trackPointer(e);
@@ -287,8 +407,6 @@ const WorldMapExplorer = () => {
     },
     [trackPointer, scheduleDrillIntoIndia]
   );
-
-  const handleMove = useCallback((e: ReactMouseEvent) => trackPointer(e), [trackPointer]);
 
   const handleLeave = useCallback(() => {
     clearDrillTimer();
@@ -303,31 +421,13 @@ const WorldMapExplorer = () => {
 
   const hovered = hoveredId ? allRegions[hoveredId] : null;
 
+  // Re-place once the new tooltip content is mounted and measurable.
   useLayoutEffect(() => {
-    if (hovered && tooltipRef.current) {
-      const rect = tooltipRef.current.getBoundingClientRect();
-      setTooltipSize({ width: rect.width, height: rect.height });
-    }
-  }, [hovered]);
-
-  const containerWidth = containerRef.current?.getBoundingClientRect().width ?? 800;
-  const containerHeight = containerRef.current?.getBoundingClientRect().height ?? 600;
-  const MARGIN = 12;
-  const preferLeft = pointer.x > containerWidth - tooltipSize.width - 24;
-  const rawLeft = preferLeft ? pointer.x - tooltipSize.width - 18 : pointer.x + 18;
-  const preferAbove = pointer.y > containerHeight - tooltipSize.height - 24;
-  const rawTop = preferAbove ? pointer.y - tooltipSize.height - 14 : pointer.y - 30;
-  const tooltipStyle: React.CSSProperties = {
-    left: Math.min(Math.max(rawLeft, MARGIN), Math.max(containerWidth - tooltipSize.width - MARGIN, MARGIN)),
-    top: Math.min(Math.max(rawTop, MARGIN), Math.max(containerHeight - tooltipSize.height - MARGIN, MARGIN)),
-  };
+    if (hovered) placeTooltip();
+  }, [hovered, placeTooltip]);
 
   return (
-    <div
-      ref={containerRef}
-      className="relative overflow-hidden rounded-2xl border border-subtle-border bg-gradient-to-br from-warm-alabaster to-parchment"
-      onMouseMove={view === 'world' ? handleMove : undefined}
-    >
+    <div className="relative overflow-hidden rounded-2xl border border-subtle-border bg-gradient-to-br from-warm-alabaster to-parchment">
       {/* Header row */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-subtle-border bg-warm-ivory/70 px-5 py-3.5">
         <div className="flex items-center gap-2">
@@ -367,41 +467,42 @@ const WorldMapExplorer = () => {
       </p>
 
       {/* Map viewport */}
-      <div className="relative h-[420px] sm:h-[460px] lg:h-[520px]">
+      <div
+        ref={viewportRef}
+        className="relative h-[250px] sm:h-[460px] lg:h-[560px]"
+        onMouseMove={trackPointer}
+        onMouseLeave={view === 'india' ? handleLeave : undefined}
+      >
+        {Backdrop && (
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+            <Backdrop view={view} />
+          </div>
+        )}
         <AnimatePresence mode="wait">
           {view === 'world' ? (
-            <motion.div
-              key="world"
-              initial={{ opacity: 0, scale: 1.04 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.94 }}
-              transition={{ duration: 0.45, ease: 'easeInOut' }}
-              className="absolute inset-0"
-            >
+            <motion.div key="world" className="absolute inset-0" exit={{ opacity: 1 }}>
               <WorldMapView onEnter={handleEnter} onLeave={handleLeave} />
             </motion.div>
           ) : (
             <motion.div
               key="india"
-              initial={{ opacity: 0, scale: 0.92 }}
+              initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 1.05 }}
-              transition={{ duration: 0.45, ease: 'easeInOut' }}
+              exit={{ opacity: 0, scale: 0.9 }}
+              transition={{ duration: 0.5, ease: EASE }}
               className="absolute inset-0"
-              onMouseMove={handleMove}
-              onMouseLeave={handleLeave}
             >
               <IndiaMapView hoveredId={hoveredId} stateIdByName={stateIdByName} onEnter={handleEnter} onLeave={handleLeave} />
             </motion.div>
           )}
         </AnimatePresence>
 
-        <AnimatePresence>
-          {hovered && <Tooltip region={hovered} style={tooltipStyle} tooltipRef={tooltipRef} />}
-        </AnimatePresence>
+        <div ref={tooltipRef} className="pointer-events-none absolute left-0 top-0 z-20 will-change-transform">
+          <AnimatePresence>{hovered && <TooltipCard region={hovered} />}</AnimatePresence>
+        </div>
 
         {view === 'world' && (
-          <div className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full border border-subtle-border bg-warm-ivory/90 px-3.5 py-1.5 font-mono text-[10px] text-stone-slate shadow-sm">
+          <div className="pointer-events-none absolute bottom-3 left-1/2 hidden -translate-x-1/2 whitespace-nowrap rounded-full border border-subtle-border bg-warm-ivory/90 px-3.5 py-1.5 font-mono text-[10px] text-stone-slate shadow-sm sm:block">
             Hover a pin — hover <span className="font-bold text-foundation-green">India</span> to explore it region by region
           </div>
         )}

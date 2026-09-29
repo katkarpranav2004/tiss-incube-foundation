@@ -24,6 +24,9 @@ const AnnualReports = lazy(() => import('./pages/public/AnnualReports'));
 const IncubeInAction = lazy(() => import('./pages/public/IncubeInAction'));
 const NationalStartupDay = lazy(() => import('./pages/public/NationalStartupDay'));
 const NotFound = lazy(() => import('./pages/public/NotFound'));
+// Dev-only design comparison pages (tree-shaken out of production builds).
+const HeroLab = import.meta.env.DEV ? lazy(() => import('./pages/public/HeroLab')) : null;
+const MapLab = import.meta.env.DEV ? lazy(() => import('./pages/public/MapLab')) : null;
 
 // Admin — code-split so public visitors never download the admin bundle.
 const AdminLayout = lazy(() => import('./components/layout/AdminLayout'));
@@ -68,6 +71,8 @@ function App() {
                 <Route path="/about" element={<About />} />
                 <Route path="/incubatees" element={<Incubatees />} />
                 <Route path="/incubatees/:slug" element={<IncubateeStory />} />
+                {HeroLab && <Route path="/hero-lab" element={<HeroLab />} />}
+                {MapLab && <Route path="/map-lab" element={<MapLab />} />}
                 <Route path="/courses" element={<Courses />} />
                 <Route path="/courses/:slug" element={<CourseDetail />} />
                 <Route path="/partnerships" element={<Partnerships />} />
