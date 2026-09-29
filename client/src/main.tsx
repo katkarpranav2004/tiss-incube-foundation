@@ -1,5 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { MotionConfig } from 'framer-motion';
 import axios from 'axios';
 import './index.css';
 import App from './App.tsx';
@@ -19,6 +20,9 @@ axios.interceptors.request.use((config) => {
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    {/* Honour the OS "reduce motion" setting for every framer-motion animation. */}
+    <MotionConfig reducedMotion="user">
+      <App />
+    </MotionConfig>
   </StrictMode>
 );
