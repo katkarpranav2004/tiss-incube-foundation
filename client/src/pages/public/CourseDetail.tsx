@@ -4,6 +4,8 @@ import { Clock, BarChart2, User, Download, ArrowLeft, CheckCircle2, ArrowUpRight
 import { Container, Spinner, Pill, Button } from '../../components/ui/Primitives';
 import { api, fileUrl } from '../../lib/api';
 import { APPLY_URL } from '../../lib/site';
+import { getCourse } from '../../data/courses';
+import TifCourseDetail from '../../components/courses/TifCourseDetail';
 
 interface Course {
   id: string;
@@ -39,8 +41,15 @@ function renderSyllabus(syllabus: unknown): { title: string; items?: string[] }[
   return [];
 }
 
+// TIF's own programmes are defined in data/courses.ts; anything else is a
+// CMS course served by the API.
 const CourseDetail = () => {
   const { slug } = useParams<{ slug: string }>();
+  const course = getCourse(slug);
+  return course ? <TifCourseDetail course={course} /> : <ApiCourseDetail slug={slug} />;
+};
+
+const ApiCourseDetail = ({ slug }: { slug?: string }) => {
 
   const { data, isLoading, isError } = useQuery({
     queryKey: ['course', slug],

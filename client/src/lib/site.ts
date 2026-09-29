@@ -12,6 +12,20 @@ export const REACH_OUT_URL =
 
 export const CONTACT_EMAIL = 'tif@tissincubefoundation.com';
 
+/* ---- Certificate Program in AI-Driven Entrepreneurship & Innovation ------
+ * "Register now" is a two-step flow: pay first (registration fee or full
+ * fee, both Cashfree payment forms), then fill the registration form.
+ * If a link is ever blanked out, the dialog shows a "contact us" state
+ * instead of a dead button.
+ */
+export const COURSE_REGISTRATION_FEE_URL = 'https://payments.cashfree.com/forms/RegistrationFeeTIF';
+export const COURSE_FULL_FEE_URL = 'https://payments.cashfree.com/forms/FullFeePaymentTIF';
+export const COURSE_REGISTRATION_URL = 'https://forms.gle/XfaXUDn2FFnM5Cay5';
+
+// Programme enquiries (from the course brochure).
+export const COURSE_CONTACT_PHONE = '+91-9910415132';
+export const COURSE_CONTACT_EMAIL = 'info@tissincubefoundation.com';
+
 export const REGISTERED_ADDRESS = [
   'The Mumbai Bala Mata Sangopan Kendra,',
   '1929 Wada Road, Tal Khed,',
