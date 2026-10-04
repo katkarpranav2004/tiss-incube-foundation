@@ -11,6 +11,12 @@ import { Network, Users } from 'lucide-react';
  */
 
 const EASE = [0.22, 1, 0.36, 1] as const;
+
+const EMPOWERING_LINES = [
+  'Every idea deserves a chance to grow.',
+  'Where grassroots grit meets global ambition.',
+  'Building ventures that lift whole communities.',
+];
 const VIEWPORT = { once: true, amount: 0.3 } as const;
 
 const DOT_GRID = {
@@ -182,17 +188,14 @@ const AboutRoots = () => {
           <div className="flex flex-col gap-9 lg:col-span-7">
             <Item delay={0.1} fill={LEAF_FILLS[0]} topClass="top-3 lg:top-5">
               <h2 className="font-serif text-3xl font-bold leading-[1.15] tracking-tight text-foundation-dark sm:text-4xl lg:text-5xl">
-                Supporting rural and social entrepreneurs{' '}
-                <span className="silk-accent italic">from the ground up.</span>
+                Society. Technology.{' '}
+                <span className="silk-accent italic">Impact</span>
               </h2>
             </Item>
 
             <Item delay={0.2} fill={LEAF_FILLS[1]} topClass="top-1.5" className="flex flex-col gap-4">
               <p className="font-sans text-sm leading-relaxed text-stone-slate sm:text-base">
-                The <strong>TISS Incube Foundation</strong> is an independent incubation centre set up as a non-profit company by the <strong>Tata Institute of Social Sciences (TISS)</strong> and the <strong>Bombay Mothers and Children Welfare Society (BMCWS)</strong>.
-              </p>
-              <p className="font-sans text-sm leading-relaxed text-stone-slate sm:text-base">
-                We support potential rural and social entrepreneurs, with a focus on rural and difficult areas. Founders receive mentorship, networking with industry leaders and investors, business and growth support, and access to resources.
+                Mentor a founder, invest in a venture, partner on a programme, or bring your idea to the TISS Incube Foundation.
               </p>
             </Item>
 
@@ -264,11 +267,25 @@ const AboutRoots = () => {
               </span>
             </div>
 
-            <div className="mt-10 space-y-1.5 rounded-2xl border border-subtle-border bg-warm-alabaster p-5 shadow-sm">
-              <h4 className="font-serif text-sm font-bold text-foundation-dark">Rooted in the Field</h4>
-              <p className="font-sans text-xs leading-relaxed text-stone-slate">
-                Programmes include field-based assignments in rural and difficult areas, so enterprise models fit real community needs.
-              </p>
+            <div className="relative mt-10 overflow-hidden rounded-2xl bg-foundation-dark p-6 text-warm-ivory shadow-card sm:p-7">
+              <span className="pointer-events-none absolute -right-3 -top-6 select-none font-serif text-[7rem] leading-none text-ochre-gold/20" aria-hidden="true">
+                &rdquo;
+              </span>
+              <ul className="relative space-y-3">
+                {EMPOWERING_LINES.map((line, i) => (
+                  <motion.li
+                    key={line}
+                    className="flex items-start gap-3 font-serif text-lg leading-snug sm:text-xl"
+                    initial={{ opacity: 0, x: 14 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true, amount: 0.6 }}
+                    transition={{ duration: 0.6, delay: 0.15 * i, ease: EASE }}
+                  >
+                    <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-ochre-gold" aria-hidden="true" />
+                    <span>{line}</span>
+                  </motion.li>
+                ))}
+              </ul>
             </div>
           </motion.div>
         </div>

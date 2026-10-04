@@ -22,7 +22,7 @@ const LEADERSHIP: Person[] = [
   {
     name: 'Prof. Satyajit Majumdar',
     role: 'Managing Director, TIF',
-    detail: 'Ex-Professor & Dean, School of Management and Labour Studies, Tata Institute of Social Sciences, Mumbai.',
+    detail: 'Former Professor & Dean, School of Management and Labour Studies, Tata Institute of Social Sciences, Mumbai.',
     photo: '/team/majumdar.jpg',
     logos: [
       { src: '/leadership/tiss.png', name: 'Tata Institute of Social Sciences' },
@@ -55,7 +55,7 @@ const BOARD: Person[] = [
   {
     ...LEADERSHIP[0],
     role: 'Board of Directors',
-    detail: 'Managing Director, TIF · Ex-Professor & Dean, School of Management and Labour Studies, Tata Institute of Social Sciences, Mumbai.',
+    detail: 'Managing Director, TIF · Former Professor & Dean, School of Management and Labour Studies, Tata Institute of Social Sciences, Mumbai.',
   },
   {
     name: 'Dr. Vipin Kumar',
@@ -78,7 +78,6 @@ const BOARD: Person[] = [
       { src: '/leadership/bombay-hospital.png', name: 'Bombay Hospital' },
       { src: '/leadership/breach-candy.png', name: 'Breach Candy Hospital Trust' },
       { src: '/leadership/bmcws.png', name: 'Bombay Mothers and Children Welfare Society' },
-      { src: '/leadership/tiss.png', name: 'Tata Institute of Social Sciences' },
       { src: '/leadership/mumbai-university.png', name: 'University of Mumbai' },
     ],
   },
@@ -189,8 +188,8 @@ function Photo({ person, className }: { person: Person; className: string }) {
 
 function Logos({ logos, center = false }: { logos: Logo[]; center?: boolean }) {
   return (
-    <div className={`flex flex-wrap items-center gap-x-3 gap-y-2 ${center ? 'justify-center' : ''}`}>
-      {logos.map((logo, i) => (
+    <div className={`flex flex-wrap items-center gap-x-5 gap-y-3 ${center ? 'justify-center' : ''}`}>
+      {logos.map((logo) => (
         <img
           key={logo.name}
           src={logo.src}
@@ -198,8 +197,7 @@ function Logos({ logos, center = false }: { logos: Logo[]; center?: boolean }) {
           title={logo.name}
           loading="lazy"
           decoding="async"
-          className="h-6 w-auto max-w-[3.75rem] object-contain opacity-60 grayscale transition-[filter,opacity,transform] duration-500 ease-out hover:!scale-125 group-hover:opacity-100 group-hover:grayscale-0"
-          style={{ transitionDelay: `${i * 40}ms, ${i * 40}ms, 0ms` }}
+          className="h-10 w-auto max-w-[6.5rem] object-contain transition-transform duration-300 ease-out hover:scale-110"
         />
       ))}
     </div>
@@ -234,7 +232,6 @@ function BoardCardBody({ person }: { person: Person }) {
       <div className="flex h-full flex-col items-center p-6 text-center">
         <Photo person={person} className="h-24 w-24 rounded-2xl" />
         <h4 className="mt-4 font-serif text-xl font-bold leading-tight text-foundation-dark">{person.name}</h4>
-        <p className="mt-1 font-mono text-[10px] font-bold uppercase tracking-widest text-forest-leaf">{person.role}</p>
         <p className="mt-3 text-[13px] leading-relaxed text-stone-slate">{person.detail}</p>
         <div className="mt-auto w-full border-t border-stone-200/70 pt-4">
           <Logos logos={person.logos} center />

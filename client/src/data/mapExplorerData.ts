@@ -184,10 +184,10 @@ export const indiaStatePins: (RegionPin & { stateId: string })[] = [
         kind: 'venture',
         title: 'Even Cargo',
         year: '2015',
-        note: "India's first women-only e-commerce logistics company, training women from marginalised communities as delivery professionals.",
+        note: "A women-only e-commerce logistics company, training women from marginalised communities as delivery professionals.",
         headline: 'Delivering More Than Parcels',
         story:
-          'Founder Yogesh Kumar started with a radical idea: women could do logistics work just as well as men. Even Cargo trained women from marginalised communities as delivery professionals, creating the country’s first women-only e-commerce logistics company — and a new job title, “the delivery girl.”',
+          'Founder Yogesh Kumar started with a radical idea: women could do logistics work just as well as men. Even Cargo trained women from marginalised communities as delivery professionals, creating a women-only e-commerce logistics company — and a new job title, “the delivery girl.”',
       },
     ],
   },

@@ -1,9 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import BlurWords from './BlurWords';
-
-const APPLY_URL =
-  'https://docs.google.com/forms/d/e/1FAIpQLSdh6Y12LkpMjNVRetQnPYi8HPBeGmgis8siEsYx5dMCSUPyPA/viewform';
+import AzislyFeature from './AzislyFeature';
 
 const panel =
   'rounded-xl border border-stone-200/80 bg-white shadow-[0_14px_30px_-14px_rgba(12,35,24,0.25)]';
@@ -153,9 +151,9 @@ const CaieVisual = () => (
 
 /* ---------- 04 · Field: venture list panel + field photo panel ---------- */
 const fieldRows = [
+  { img: '', name: 'Kashmir Valley', place: 'Jammu & Kashmir' },
   { img: '/ventures/bastar.jpg', name: 'Bastar', place: 'Chhattisgarh' },
-  { img: '/ventures/sahayatha.jpg', name: 'Sahayatha Healthcare', place: 'Coimbatore' },
-  { img: '/ventures/evencargo.jpg', name: 'Even Cargo', place: 'Delhi' },
+  { img: '', name: 'West Vardhman', place: 'Field programme' },
 ];
 
 const PanelTitle = ({ children }: { children: ReactNode }) => (
@@ -185,7 +183,13 @@ const FieldVisual = () => (
       <div className="divide-y divide-stone-100">
         {fieldRows.map((r) => (
           <div key={r.name} className="flex items-center gap-2.5 py-2.5">
-            <img src={r.img} alt="" className="h-7 w-7 rounded-full object-cover" />
+            {r.img ? (
+              <img src={r.img} alt="" className="h-7 w-7 rounded-full object-cover" />
+            ) : (
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-foundation-green/10 font-serif text-[11px] font-bold text-foundation-green">
+                {r.name.charAt(0)}
+              </span>
+            )}
             <div className="min-w-0 flex-1">
               <p className="truncate text-[11px] font-semibold text-foundation-dark">{r.name}</p>
               <p className="text-[9px] text-stone-slate">{r.place}</p>
@@ -263,43 +267,14 @@ const ImpactVisual = () => (
   </div>
 );
 
-/* ---------- 06 · CSR: fund flow with a travelling dot ---------- */
-const csrSteps = [
-  { icon: 'corporate_fare', label: 'Corporate CSR funds' },
-  { icon: 'gavel', label: 'Section 135 compliance' },
-  { icon: 'volunteer_activism', label: 'Social welfare ventures' },
-];
-
-const CsrVisual = () => (
-  <div className="relative flex h-full w-full items-center justify-center px-4">
-    <div className="relative flex w-full max-w-lg items-center justify-between">
-      <div className="absolute inset-x-8 top-6 h-px bg-stone-200" />
-      <motion.div
-        className="absolute top-[21px] h-2 w-2 rounded-full bg-brand-green shadow-[0_0_0_4px_rgba(106,180,62,0.2)]"
-        animate={{ left: ['8%', '92%'] }}
-        transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
-      />
-      {csrSteps.map((s) => (
-        <div key={s.label} className="relative z-10 flex w-28 flex-col items-center gap-2 text-center">
-          <IconTile icon={s.icon} />
-          <span className="text-[10px] font-semibold leading-tight text-foundation-dark">{s.label}</span>
-        </div>
-      ))}
-    </div>
-  </div>
-);
-
 /* ---------- Card shells ---------- */
-type Area = { num: string; tag: string; title: string; desc: string };
+type Area = { title: string; desc: string };
 
 const cardShell =
   'group relative overflow-hidden rounded-[20px] border border-stone-200/70 bg-white shadow-[0_1px_2px_rgba(12,35,24,0.04)] transition-shadow duration-300 hover:shadow-[0_18px_40px_-18px_rgba(12,35,24,0.25)]';
 
 const CardText = ({ area }: { area: Area }) => (
   <>
-    <p className="mb-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-brand-green">
-      {area.num} · {area.tag}
-    </p>
     <h3 className="font-serif text-xl font-bold text-foundation-dark">{area.title}</h3>
     <p className="mt-1.5 font-sans text-xs leading-relaxed text-stone-slate sm:text-sm">{area.desc}</p>
   </>
@@ -358,40 +333,24 @@ const WideCard = ({
 
 const areas: Area[] = [
   {
-    num: '01',
-    tag: 'Cohort Incubation',
     title: 'Self-Designed Incubation Programmes',
     desc: 'Incubation programmes designed in-house for early-stage social founders, with mentorship from TISS faculty.',
   },
   {
-    num: '02',
-    tag: 'Philanthropic Grants',
     title: 'External Funded Incubation Support',
     desc: 'Support for ventures backed by external grants and seed funding from government and philanthropic sources.',
   },
   {
-    num: '03',
-    tag: 'CAIE Accredited',
     title: 'Entrepreneurship Training',
     desc: 'Training and capacity building for social entrepreneurs, including certificate (CAIE) learning modules.',
   },
   {
-    num: '04',
-    tag: 'Field Assignments',
-    title: 'Field-Based Assignments',
+    title: 'Grassroot and Rural Support',
     desc: 'Field work in rural and difficult areas, so founders build solutions with the communities they serve.',
   },
   {
-    num: '05',
-    tag: 'SROI Impact Audits',
     title: 'Impact Assessment',
     desc: "Assessment of each venture's impact, including Social Return on Investment (SROI) and Theory of Change review.",
-  },
-  {
-    num: '06',
-    tag: 'Statutory CSR Compacts',
-    title: 'CSR & Sponsored Projects',
-    desc: 'CSR-linked work that channels corporate Section 135 CSR funds into social welfare ventures.',
   },
 ];
 
@@ -404,20 +363,11 @@ const SupportAreas = () => (
           <span className="font-mono text-xs font-bold uppercase tracking-widest text-foundation-green">What We Offer</span>
         </div>
         <h2 className="font-serif text-4xl font-bold tracking-tight text-foundation-dark sm:text-5xl">
-          <BlurWords text="Six Areas of Incubation Support" />
+          <BlurWords text="Values We Create" />
         </h2>
         <p className="mt-3 max-w-xl font-sans text-sm text-stone-slate sm:text-base">
-          The ways rural and social entrepreneurs work with TISS Incube Foundation to build and grow their ventures.
+          Various initiatives under the umbrella of TIF
         </p>
-        <a
-          className="mt-5 inline-flex items-center gap-2 border-b-2 border-foundation-green pb-0.5 font-mono text-xs font-bold uppercase tracking-wider text-foundation-green transition-colors hover:text-brand-green"
-          href={APPLY_URL}
-          rel="noopener noreferrer"
-          target="_blank"
-        >
-          <span>Apply for Incubation</span>
-          <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
-        </a>
       </div>
 
       <div className="grid grid-flow-dense grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -426,7 +376,7 @@ const SupportAreas = () => (
         <VisualCard area={areas[2]} visual={<CaieVisual />} delay={0.16} />
         <WideCard area={areas[3]} icon="travel_explore" visual={<FieldVisual />} className="md:col-span-2" delay={0} />
         <VisualCard area={areas[4]} visual={<ImpactVisual />} delay={0.08} />
-        <WideCard area={areas[5]} icon="volunteer_activism" visual={<CsrVisual />} className="md:col-span-2 lg:col-span-3" delay={0} />
+        <AzislyFeature />
       </div>
     </div>
   </section>

@@ -20,7 +20,7 @@ export const IMPACT_STATS: ImpactStat[] = [
 
 export const IMPACT_HEADING = {
   eyebrow: 'Our Impact',
-  title: 'Reach across our portfolio',
+  title: 'Impact Created',
   note: 'Latest available figures. Several values are estimates.',
 };
 

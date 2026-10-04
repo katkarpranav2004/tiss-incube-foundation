@@ -11,17 +11,12 @@ type LogoVenture = Venture & { logo: string };
 // the venture's own website or its official LinkedIn/Facebook page, then
 // trimmed and given a transparent background so it sits cleanly on the tile.
 const LOGOS: Record<string, string> = {
-  ayansh: '/ventures/ayansh-logo.webp',
-  'espirito-kashi': '/ventures/espirito-kashi-logo.webp',
-  organifresh24: '/ventures/organifresh24-logo.webp',
   'even-cargo': '/ventures/evencargo-logo.webp',
   swayambhu: '/ventures/swayambhu-logo.webp',
-  'uncancer-india': '/ventures/uncancer-india-logo.webp',
   'thread-craft-india': '/ventures/thread-craft-india-logo.webp',
   'apni-shala': '/ventures/apni-shala-logo.webp',
   'sampurn-earth-environment-solutions-pvt-ltd': '/ventures/sampurnearth-logo.webp',
   'krishi-naturals': '/ventures/krishi-naturals-logo.webp',
-  'clips-india-foundation': '/ventures/clips-india-logo.webp',
   'bharat-calling': '/ventures/bharat-calling-logo.webp',
 };
 
@@ -217,19 +212,9 @@ const VenturesCarousel = () => {
         </div>
 
         <div className="flex flex-col items-center text-center">
-          <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-brand-green/25 bg-white/80 px-3 py-1">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-green/60" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-brand-green" />
-            </span>
-            <span className="font-mono text-[10.5px] font-bold uppercase tracking-widest text-foundation-green">Our Portfolio</span>
-          </div>
           <h2 className="font-serif text-3xl font-bold tracking-tight text-foundation-dark sm:text-4xl">
             <BlurWords text="Ventures We Support" />
           </h2>
-          <p className="mt-2 max-w-md text-sm text-stone-slate">
-            Grassroots enterprises incubated by TIF — from handloom and farming to health and education.
-          </p>
         </div>
 
         {reduce ? (

@@ -118,7 +118,7 @@ export const EVENT_STORIES: EventStoryData[] = [
     tags: ['Incubatee', 'Women & Logistics'],
     description: [
       'Even Cargo, founded by TISS alumnus Yogesh Kumar, began with a radical idea: women should have equal access to economic opportunity, including in male-dominated sectors. Incubated at TISS, it trained women from marginalised communities as delivery professionals, creating dignified livelihoods while challenging gender stereotypes.',
-      'Earlier known as WEcab, Even Cargo won the Young Social Entrepreneur Award in 2015 in Singapore, and became India’s first women-only e-commerce logistics company, partnering with Amazon and Flipkart.',
+      'Earlier known as WEcab, Even Cargo won the Young Social Entrepreneur Award in 2015 in Singapore, and built a women-only e-commerce logistics company, partnering with Amazon and Flipkart.',
       'By 2021, Even Cargo had trained over 600 women and directly employed more than 350 — creating a new category of work, the “delivery girl”, in an industry where such a role was virtually unheard of.',
     ],
   },

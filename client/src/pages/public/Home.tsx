@@ -1,6 +1,5 @@
 import { useRef } from 'react';
 
-import { useNavigate } from 'react-router-dom';
 import LeadershipTeam from '../../components/LeadershipTeam';
 import CollapsingCards from '../../components/CollapsingCards';
 import WorldMapExplorer from '../../components/home/WorldMapExplorer';
@@ -15,7 +14,6 @@ import CopyChips from '../../components/home/heroCopy/CopyChips';
 import AboutRoots from '../../components/about/AboutRoots';
 
 const Home = () => {
-  const navigate = useNavigate();
   const heroTextRef = useRef<HTMLDivElement>(null);
   return (
     <div className="w-full">
@@ -32,23 +30,8 @@ const Home = () => {
     <CopyChips textRef={heroTextRef} />
 
     {/**/}
-    <div className="flex flex-wrap items-center justify-center gap-4 mt-8 w-full">
-      <a className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg border border-foundation-green bg-foundation-green hover:bg-forest-leaf hover:-translate-y-px hover:shadow-[0_10px_30px_-10px_rgba(19,51,36,0.45)] text-warm-ivory font-mono text-xs font-bold uppercase tracking-wider shadow-md transition-all" href="https://docs.google.com/forms/d/e/1FAIpQLSdh6Y12LkpMjNVRetQnPYi8HPBeGmgis8siEsYx5dMCSUPyPA/viewform" rel="noopener noreferrer" target="_blank">
-        <span className="material-symbols-outlined text-[18px] text-ochre-light">add_task</span>
-        <span className="">Apply for Incubation</span>
-      </a>
-      <a className="inline-flex items-center gap-2 px-5 py-3.5 rounded-lg bg-white border border-[#E4DED0] hover:border-brand-green/55 hover:-translate-y-px hover:shadow-[0_8px_22px_-12px_rgba(19,51,36,0.3)] text-foundation-green font-mono text-xs font-bold uppercase tracking-wider shadow-sm transition-all" href="/certificates">
-        <span className="material-symbols-outlined text-[18px] text-brand-green">verified</span>
-        <span className="">Verify a Certificate</span>
-      </a>
-      <a className="inline-flex items-center gap-2 px-5 py-3.5 rounded-lg text-forest-leaf border border-forest-leaf/35 hover:bg-brand-green/10 hover:border-forest-leaf/50 font-mono text-xs font-bold uppercase tracking-wider transition-colors" href="/annual-reports">
-        <span className="material-symbols-outlined text-[18px]">menu_book</span>
-        <span className="">Annual Reports</span>
-      </a>
-    </div>
-
     {/**/}
-    <div className="w-full max-w-4xl mt-14 text-left rounded-2xl shadow-[0_40px_90px_-40px_rgba(19,51,36,0.28),0_2px_6px_-3px_rgba(19,51,36,0.08)]">
+    <div className="w-full max-w-4xl mt-10 text-left rounded-2xl shadow-[0_40px_90px_-40px_rgba(19,51,36,0.28),0_2px_6px_-3px_rgba(19,51,36,0.08)]">
       <WorldMapExplorer Backdrop={SilkWeave} />
     </div>
 
@@ -59,75 +42,11 @@ const Home = () => {
         Focus on rural &amp; difficult areas
       </span>
       <span className="text-stone-300 hidden sm:inline">•</span>
-      <span className="">Offices in Mumbai &amp; Pune</span>
-      <span className="text-stone-300 hidden sm:inline">•</span>
       <span className="text-forest-leaf font-semibold">TISS &amp; BMCWS</span>
     </div>
   </div>
 </div></section>
 {/**/}
-<section className="w-full bg-foundation-dark text-warm-ivory py-10 border-b border-white/10" id="verify">
-<div className="max-w-7xl mx-auto px-6 lg:px-12">
-<div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
-{/**/}
-<div className="flex items-start gap-4">
-<div className="w-14 h-14 rounded-xl border border-brand-green/40 bg-foundation-green flex items-center justify-center shrink-0 text-brand-green shadow-inner">
-<span className="material-symbols-outlined text-[30px]">how_to_reg</span>
-</div>
-<div>
-<div className="flex items-center gap-3 flex-wrap">
-<h2 className="text-2xl font-serif font-bold text-warm-ivory tracking-wide">Verify a Certificate</h2>
-<span className="px-2.5 py-0.5 rounded bg-brand-green/20 text-brand-green text-[10px] font-mono font-bold tracking-widest uppercase border border-brand-green/40">
-                CAIE Lookup
-              </span>
-</div>
-<p className="text-xs sm:text-sm text-warm-sand/80 mt-1.5 max-w-xl font-sans">
-              Check the authenticity of a certificate issued by TISS Incube Foundation using its CAIE number.
-            </p>
-</div>
-</div>
-{/**/}
-<form className="flex flex-col sm:flex-row items-center gap-2.5 w-full lg:w-auto" onSubmit={(e) => {
-  e.preventDefault();
-  const el = document.getElementById('hero-caie-input') as HTMLInputElement | null;
-  const v = el?.value?.trim().toUpperCase();
-  if (v) navigate(`/certificates/verify?caie=CAIE-${encodeURIComponent(v)}`);
-}}>
-<div className="relative w-full sm:w-80">
-<span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-brand-green text-xs font-mono font-bold">CAIE-</span>
-<input className="w-full pl-16 pr-3 py-3 bg-foundation-green/80 border border-white/20 rounded-lg text-xs font-mono text-warm-ivory placeholder-warm-sand/40 focus:outline-none focus:ring-2 focus:ring-brand-green focus:border-brand-green uppercase tracking-wider" id="hero-caie-input" placeholder="e.g. 2024-8842" required type="text" />
-</div>
-<button className="w-full sm:w-auto px-5 py-3 rounded-lg bg-brand-green hover:bg-status-verified text-foundation-dark font-mono text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all shrink-0 shadow-md" type="submit">
-<span className="material-symbols-outlined text-[18px]">search</span>
-<span className="">Verify Certificate</span>
-</button>
-</form>
-</div>
-{/**/}
-<div className="hidden mt-6 pt-5 border-t border-white/10" id="quick-verify-result">
-<div className="p-5 bg-foundation-green rounded-xl border border-brand-green/50 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-<div className="flex items-center gap-3.5">
-<div className="w-9 h-9 rounded-full bg-status-verified text-warm-ivory flex items-center justify-center shrink-0">
-<span className="material-symbols-outlined text-[20px]">verified</span>
-</div>
-<div>
-<div className="flex items-center gap-2">
-<span className="text-xs font-mono font-bold uppercase tracking-wider text-brand-green">Citizen Builder Verified</span>
-<span className="text-[10px] bg-black/40 text-warm-sand px-2 py-0.5 rounded font-mono border border-white/10">Registry ID Valid</span>
-</div>
-<p className="text-xs text-warm-sand mt-0.5 font-sans" id="quick-verify-details">
-                Authenticating against TISS Incube Foundation Official Register...
-              </p>
-</div>
-</div>
-<button className="px-3 py-1.5 rounded bg-white/10 hover:bg-white/20 text-xs font-mono text-warm-sand hover:text-white flex items-center gap-1.5 uppercase tracking-wider transition-colors" >
-<span className="material-symbols-outlined text-[16px]">print</span>
-<span className="">Print Public Attestation</span>
-</button>
-</div>
-</div>
-</div>
-</section>
 {/**/}
       <RotatingPartners />
 {/**/}
@@ -155,8 +74,9 @@ const Home = () => {
     <CollapsingCards
       cards={[
         { number: '01', slug: 'sahayatha-healthcare', image: '/ventures/sahayatha.jpg', title: 'Sahayatha Healthcare', loc: 'Coimbatore', tag: 'HealthTech', logo: false, desc: 'Affordable, community-focused healthcare bringing quality medical services to underserved patients.' },
-        { number: '02', slug: 'forschmedx-trachease', image: '/ventures/forschmedx.jpg', title: 'ForschMedX — TrachEase', loc: 'Punjab / Mumbai', tag: 'MedTech', logo: false, desc: 'A medical device venture improving tracheostomy care for patients and clinicians.' },
-        { number: '03', slug: 'even-cargo', image: '/ventures/evencargo.jpg', title: 'Even Cargo', loc: 'Delhi', tag: 'Logistics', logo: false, desc: 'India’s first women-only e-commerce logistics company, training women from marginalised communities as delivery professionals.' },
+        { number: '02', slug: 'xen-farms', image: '/ventures/xen-logo.png', title: 'XEN Farms', loc: 'Rural India', tag: 'AgriTech', logo: true, desc: 'Natural farming, technology and market access that raise productivity while rebuilding soil health — reaching 5,000+ farmers across 80 crops.' },
+        { number: '03', slug: 'forschmedx-trachease', image: '/ventures/forschmedx.jpg', title: 'ForschMedX — TrachEase', loc: 'Punjab / Mumbai', tag: 'MedTech', logo: false, desc: 'A medical device venture improving tracheostomy care for patients and clinicians.' },
+        { number: '04', slug: 'even-cargo', image: '/ventures/evencargo.jpg', title: 'Even Cargo', loc: 'Delhi', tag: 'Logistics', logo: false, desc: 'A women-only e-commerce logistics company, training women from marginalised communities as delivery professionals.' },
       ]}
     />
   </div>
@@ -177,7 +97,7 @@ const Home = () => {
 <span className="material-symbols-outlined text-[26px]">celebration</span>
 </div>
 <div>
-<h3 className="text-xl font-serif font-bold text-warm-ivory">National Startup Day</h3>
+<h3 className="text-xl font-serif font-bold text-warm-ivory">Photo Gallery</h3>
 <p className="text-xs sm:text-sm text-warm-sand/80 mt-0.5 font-sans">
               Highlights from TISS Incube Foundation's National Startup Day, celebrating the founders and student entrepreneurs it supports.
             </p>

@@ -20,7 +20,7 @@ const FALLBACK: BoardMember[] = [
     name: 'Prof. Satyajit Majumdar',
     designation: 'Managing Director',
     imageUrl: null,
-    bio: 'Ex-Professor and Dean of the School of Management and Labour Studies, Tata Institute of Social Sciences, Mumbai, and Managing Director of TIF. With more than 40 years of cumulative experience across corporate and academics, he is the driving force behind TIF.',
+    bio: 'Former Professor and Dean of the School of Management and Labour Studies, Tata Institute of Social Sciences, Mumbai, and Managing Director of TIF. With more than 40 years of cumulative experience across corporate and academics, he is the driving force behind TIF.',
   },
   {
     id: 'sathe',
