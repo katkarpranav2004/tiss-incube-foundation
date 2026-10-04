@@ -32,6 +32,13 @@ export const certificateCreateSchema = z.object({
   candidateName: z.string().min(1, 'Candidate name is required').max(200),
   courseName: z.string().min(1, 'Course name is required').max(200),
   issueDate: z.string().min(1, 'Issue date is required'),
+  // Fields printed on the certificate itself
+  enrollmentNumber: z.string().max(40).optional(),
+  certificateNumber: z.string().max(60).optional(),
+  candidateNameHindi: z.string().max(200).optional(),
+  batch: z.string().max(80).optional(),
+  grade: z.string().max(40).optional(),
+  duration: z.string().max(60).optional(),
 });
 
 export const certificateUpdateSchema = certificateCreateSchema.partial();

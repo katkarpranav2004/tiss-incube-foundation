@@ -1,41 +1,37 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, CheckCircle, XCircle, FileText, Download, ShieldCheck } from 'lucide-react';
+import { Search, XCircle, Printer, ShieldCheck, BadgeCheck } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
-import PageHeader from '../../components/PageHeader';
-import { Container, Spinner } from '../../components/ui/Primitives';
 import { api, fileUrl } from '../../lib/api';
+import CertificateView from '../../components/certificate/CertificateView';
+import type { CertificateData } from '../../components/certificate/types';
 
 interface VerifyResult {
   verified: boolean;
-  certificate: {
-    caieNumber: string;
-    candidateName: string;
-    courseName: string;
-    issueDate: string;
-    certificateFileUrl?: string | null;
-  };
+  certificate: CertificateData;
 }
+
+/** Accepts a CAIE number or an enrollment number; QR links may use ?id= or the older ?caie=. */
+const initialQuery = (params: URLSearchParams) => (params.get('id') ?? params.get('caie') ?? '').trim().toUpperCase();
 
 const Certificates = () => {
   const [params, setParams] = useSearchParams();
-  const [input, setInput] = useState(params.get('caie') ?? '');
-  const [searchCaie, setSearchCaie] = useState(params.get('caie') ?? '');
+  const [input, setInput] = useState(initialQuery(params));
+  const [search, setSearch] = useState(initialQuery(params));
 
-  // Support QR deep-link: /certificates/verify?caie=CAIE-XXXX-XXXX
   useEffect(() => {
-    const q = params.get('caie');
+    const q = initialQuery(params);
     if (q) {
-      setInput(q.toUpperCase());
-      setSearchCaie(q.toUpperCase());
+      setInput(q);
+      setSearch(q);
     }
   }, [params]);
 
   const { data, isFetching, isError, isSuccess } = useQuery({
-    queryKey: ['verifyCertificate', searchCaie],
-    queryFn: async () => (await api.get(`/certificates/verify/${searchCaie}`)).data.data as VerifyResult,
-    enabled: !!searchCaie,
+    queryKey: ['verifyCertificate', search],
+    queryFn: async () => (await api.get(`/certificates/verify/${encodeURIComponent(search)}`)).data.data as VerifyResult,
+    enabled: !!search,
     retry: false,
   });
 
@@ -43,150 +39,130 @@ const Certificates = () => {
     e.preventDefault();
     const v = input.trim().toUpperCase();
     if (v) {
-      setSearchCaie(v);
-      setParams({ caie: v });
+      setSearch(v);
+      setParams({ id: v });
     }
   };
 
   const cert = data?.certificate;
+  // Uploaded photos live in storage; resolve them like other uploads.
+  const certForView: CertificateData | undefined = cert
+    ? { ...cert, photoUrl: cert.photoUrl ? fileUrl(cert.photoUrl) : null }
+    : undefined;
 
   return (
-    <div>
-      <PageHeader
-        eyebrow="Verify"
-        title="Verify a Certificate"
-        description="Enter the unique CAIE number printed on your certificate to confirm its authenticity."
-      />
+    <div className="bg-warm-ivory">
+      <section className="relative overflow-hidden border-b border-subtle-border bg-warm-ivory pb-14 pt-32 sm:pt-36">
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{ backgroundImage: 'radial-gradient(rgba(19,51,36,0.07) 1px, transparent 1px)', backgroundSize: '22px 22px' }}
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute -right-24 top-10 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(197,155,39,0.14)_0%,transparent_65%)]"
+          aria-hidden="true"
+        />
+        <div className="relative mx-auto max-w-3xl px-6 text-center">
+          <p className="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-[#85650F]">
+            <span className="h-2 w-2 rounded-full bg-brand-green" /> Verify
+          </p>
+          <h1 className="mt-4 font-serif text-4xl font-bold tracking-tight text-foundation-dark sm:text-5xl">Verify a Certificate</h1>
+          <p className="mx-auto mt-4 max-w-xl font-sans text-base leading-relaxed text-stone-slate">
+            Enter the CAIE number or enrollment number of the certificate holder to confirm it was issued by TISS Incube Foundation and see the certificate.
+          </p>
 
-      <Container className="py-12">
-        <div className="mx-auto max-w-2xl">
-          <form onSubmit={handleVerify} className="rounded-xl border border-slate-200 bg-white p-6 md:p-8">
-            <label htmlFor="caie" className="mb-2 block text-sm font-medium text-slate-700">
-              CAIE Number
+          <form
+            onSubmit={handleVerify}
+            className="mx-auto mt-8 flex max-w-xl flex-col gap-3 rounded-2xl border border-subtle-border bg-white p-3 shadow-[0_18px_44px_-24px_rgba(19,51,36,0.35)] sm:flex-row"
+          >
+            <label htmlFor="cert-id" className="sr-only">
+              CAIE number or enrollment number
             </label>
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <div className="relative flex-grow">
-                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
-                <input
-                  id="caie"
-                  value={input}
-                  onChange={(e) => setInput(e.target.value.toUpperCase())}
-                  placeholder="CAIE-XXXX-XXXX"
-                  className="h-12 w-full rounded-md border border-slate-200 py-3.5 pl-11 pr-4 font-medium tracking-wide focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand"
-                />
-              </div>
-              <button
-                type="submit"
-                disabled={isFetching || !input.trim()}
-                className="inline-flex h-12 min-w-[130px] items-center justify-center gap-2 rounded-md bg-brand px-6 py-3.5 font-semibold text-white transition-colors hover:bg-brand-dark disabled:opacity-60"
-              >
-                {isFetching ? <Spinner className="h-5 w-5" /> : 'Verify'}
-              </button>
+            <div className="relative flex-grow">
+              <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-stone-slate/60" />
+              <input
+                id="cert-id"
+                value={input}
+                onChange={(e) => setInput(e.target.value.toUpperCase())}
+                placeholder="CAIE-XXXX-XXXX or Enrollment No."
+                autoComplete="off"
+                className="h-12 w-full rounded-xl border border-transparent bg-warm-alabaster py-3 pl-12 pr-4 font-mono text-sm font-semibold tracking-wide text-foundation-dark placeholder:font-normal placeholder:text-stone-slate/60 focus:border-brand-green focus:outline-none focus:ring-2 focus:ring-brand-green/30"
+              />
             </div>
+            <button
+              type="submit"
+              disabled={isFetching || !input.trim()}
+              className="inline-flex h-12 min-w-[9rem] items-center justify-center gap-2 rounded-xl bg-foundation-green px-6 font-mono text-xs font-bold uppercase tracking-wider text-warm-ivory transition-colors hover:bg-forest-leaf disabled:opacity-60"
+            >
+              {isFetching ? 'Checking…' : 'Verify'}
+            </button>
           </form>
+        </div>
+      </section>
 
-          <div className="mt-6">
-            <AnimatePresence mode="wait">
-              {isFetching && (
-                <motion.div
-                  key="loading"
-                  initial={{ opacity: 0, scale: 0.97 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0 }}
-                  className="flex flex-col items-center justify-center rounded-xl border border-slate-200 bg-white p-12 text-center"
-                >
-                  <div className="relative mb-5 h-14 w-14">
-                    <div className="absolute inset-0 rounded-full border-4 border-slate-100" />
-                    <div className="absolute inset-0 animate-spin rounded-full border-4 border-brand border-t-transparent" />
-                    <Search className="absolute left-1/2 top-1/2 h-5 w-5 -translate-x-1/2 -translate-y-1/2 text-brand" />
-                  </div>
-                  <h3 className="font-heading text-lg font-semibold text-ink">Verifying…</h3>
-                  <p className="mt-1 text-sm text-slate-500">Checking {searchCaie}</p>
-                </motion.div>
-              )}
-
-              {!isFetching && isSuccess && cert && (
-                <motion.div
-                  key="ok"
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="overflow-hidden rounded-xl border border-brand/30 bg-white shadow-card"
-                >
-                  <div className="flex items-center gap-4 border-b border-brand/20 bg-brand/5 p-6">
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand text-white">
-                      <CheckCircle className="h-6 w-6" />
-                    </div>
+      <section className="px-4 py-12 sm:px-6">
+        <div className="mx-auto max-w-[794px]">
+          <AnimatePresence mode="wait">
+            {!isFetching && isSuccess && certForView && (
+              <motion.div key="ok" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
+                <div className="mb-6 flex flex-col items-start gap-4 rounded-2xl border border-brand-green/30 bg-white p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+                  <div className="flex items-center gap-4">
+                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-foundation-green text-brand-green">
+                      <BadgeCheck className="h-6 w-6" />
+                    </span>
                     <div>
-                      <div className="flex items-center gap-2">
-                        <h3 className="font-heading text-lg font-bold text-brand-dark">Verified Certificate</h3>
-                        <span className="inline-flex items-center gap-1 rounded-full bg-brand px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-white">
+                      <p className="flex flex-wrap items-center gap-2 font-serif text-lg font-bold text-foundation-dark">
+                        Verified certificate
+                        <span className="inline-flex items-center gap-1 rounded-full bg-brand-green/15 px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-foundation-green">
                           <ShieldCheck className="h-3 w-3" /> Authentic
                         </span>
-                      </div>
-                      <p className="text-sm text-slate-600">Officially issued by TISS Incube Foundation.</p>
+                      </p>
+                      <p className="text-sm text-stone-slate">Officially issued by TISS Incube Foundation to {certForView.candidateName}.</p>
                     </div>
                   </div>
-                  <div className="p-6 md:p-8">
-                    <dl className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-                      <div>
-                        <dt className="text-xs font-semibold uppercase tracking-widest text-slate-400">Candidate</dt>
-                        <dd className="mt-1 font-heading text-lg font-bold text-ink">{cert.candidateName}</dd>
-                      </div>
-                      <div>
-                        <dt className="text-xs font-semibold uppercase tracking-widest text-slate-400">Certificate ID</dt>
-                        <dd className="mt-1 font-mono text-base text-slate-700">{cert.caieNumber}</dd>
-                      </div>
-                      <div className="sm:col-span-2">
-                        <dt className="text-xs font-semibold uppercase tracking-widest text-slate-400">Course / Programme</dt>
-                        <dd className="mt-1 text-base font-semibold text-slate-800">{cert.courseName}</dd>
-                      </div>
-                      <div>
-                        <dt className="text-xs font-semibold uppercase tracking-widest text-slate-400">Issue Date</dt>
-                        <dd className="mt-1 text-slate-700">
-                          {new Date(cert.issueDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}
-                        </dd>
-                      </div>
-                    </dl>
-                    {cert.certificateFileUrl && (
-                      <div className="mt-8 flex flex-col gap-3 border-t border-slate-100 pt-6 sm:flex-row">
-                        <a href={fileUrl(cert.certificateFileUrl)} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-md border border-slate-200 px-5 text-sm font-semibold text-ink hover:bg-slate-50">
-                          <FileText className="h-4 w-4" /> View original
-                        </a>
-                        <a href={fileUrl(cert.certificateFileUrl)} download className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-md bg-navy px-5 text-sm font-semibold text-white hover:bg-navy-light">
-                          <Download className="h-4 w-4" /> Download
-                        </a>
-                      </div>
-                    )}
-                  </div>
-                </motion.div>
-              )}
-
-              {!isFetching && isError && (
-                <motion.div
-                  key="err"
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="rounded-xl border border-red-100 bg-white p-10 text-center"
-                >
-                  <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-red-50 text-red-500">
-                    <XCircle className="h-7 w-7" />
-                  </div>
-                  <h3 className="font-heading text-lg font-bold text-ink">Certificate Not Found</h3>
-                  <p className="mx-auto mt-2 max-w-sm text-sm text-slate-600">
-                    We could not find a certificate matching this CAIE number. Please check the number and try again.
-                  </p>
                   <button
-                    onClick={() => { setSearchCaie(''); setInput(''); setParams({}); }}
-                    className="mt-5 text-sm font-medium text-brand-dark underline underline-offset-4"
+                    type="button"
+                    onClick={() => window.print()}
+                    className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl border border-foundation-green/30 bg-white px-5 font-mono text-xs font-bold uppercase tracking-wider text-foundation-green transition-colors hover:border-foundation-green/60 hover:bg-brand-green/10"
                   >
-                    Clear and try again
+                    <Printer className="h-4 w-4" /> Print / Save PDF
                   </button>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
+                </div>
+
+                <CertificateView data={certForView} />
+              </motion.div>
+            )}
+
+            {!isFetching && isError && (
+              <motion.div
+                key="err"
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="mx-auto max-w-xl rounded-2xl border border-red-100 bg-white p-10 text-center shadow-sm"
+              >
+                <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-red-50 text-red-500">
+                  <XCircle className="h-7 w-7" />
+                </div>
+                <h2 className="font-serif text-xl font-bold text-foundation-dark">Certificate not found</h2>
+                <p className="mx-auto mt-2 max-w-sm text-sm text-stone-slate">
+                  We could not find a certificate for “{search}”. Please check the CAIE number or enrollment number and try again.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearch('');
+                    setInput('');
+                    setParams({});
+                  }}
+                  className="mt-5 text-sm font-semibold text-foundation-green underline underline-offset-4"
+                >
+                  Clear and try again
+                </button>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
-      </Container>
+      </section>
     </div>
   );
 };

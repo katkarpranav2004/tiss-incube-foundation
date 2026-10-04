@@ -33,4 +33,11 @@ export const upload = multer({
 });
 
 export const uploadSingle = upload.single('file');
+
+// Certificates take an optional scanned file plus an optional candidate photo.
+const uploadTwo = multer({ storage, fileFilter, limits: { fileSize: MAX_FILE_SIZE, files: 2 } });
+export const uploadCertificate = uploadTwo.fields([
+  { name: 'file', maxCount: 1 },
+  { name: 'photo', maxCount: 1 },
+]);
 export const uploadMultiple = upload.array('files', 5);

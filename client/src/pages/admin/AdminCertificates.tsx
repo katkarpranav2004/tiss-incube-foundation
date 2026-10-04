@@ -8,13 +8,10 @@ const AdminCertificates = () => {
   const queryClient = useQueryClient();
   const [searchTerm, setSearchTerm] = useState('');
   const [showAddModal, setShowAddModal] = useState(false);
-  const [formData, setFormData] = useState({
-    caieNumber: '',
-    candidateName: '',
-    courseName: '',
-    issueDate: '',
-  });
+  const emptyForm = { caieNumber: '', candidateName: '', courseName: '', issueDate: '', enrollmentNumber: '', certificateNumber: '', candidateNameHindi: '', batch: '', grade: '', duration: 'Three Months' };
+  const [formData, setFormData] = useState(emptyForm);
   const [file, setFile] = useState<File | null>(null);
+  const [photo, setPhoto] = useState<File | null>(null);
   const [uploadError, setUploadError] = useState('');
 
   // Fetch Certificates
@@ -34,8 +31,14 @@ const AdminCertificates = () => {
       form.append('candidateName', formData.candidateName);
       form.append('courseName', formData.courseName);
       form.append('issueDate', formData.issueDate);
+      for (const key of ['enrollmentNumber', 'certificateNumber', 'candidateNameHindi', 'batch', 'grade', 'duration'] as const) {
+        if (formData[key].trim()) form.append(key, formData[key].trim());
+      }
       if (file) {
         form.append('file', file);
+      }
+      if (photo) {
+        form.append('photo', photo);
       }
 
       const res = await api.post('/certificates', form);
@@ -44,8 +47,9 @@ const AdminCertificates = () => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['adminCertificates'] });
       setShowAddModal(false);
-      setFormData({ caieNumber: '', candidateName: '', courseName: '', issueDate: '' });
+      setFormData(emptyForm);
       setFile(null);
+      setPhoto(null);
       setUploadError('');
     },
     onError: (error: any) => {
@@ -90,7 +94,7 @@ const AdminCertificates = () => {
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
             <input
               type="text"
-              placeholder="Search by CAIE, Candidate, or Course..."
+              placeholder="Search by CAIE, enrollment no., candidate or course..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-brand focus:border-brand"
@@ -103,6 +107,7 @@ const AdminCertificates = () => {
             <thead className="bg-gray-50 text-gray-600 font-medium border-b border-gray-200">
               <tr>
                 <th className="px-6 py-3">CAIE Number</th>
+                <th className="px-6 py-3">Enrollment No.</th>
                 <th className="px-6 py-3">Candidate</th>
                 <th className="px-6 py-3">Course</th>
                 <th className="px-6 py-3">Issue Date</th>
@@ -113,7 +118,7 @@ const AdminCertificates = () => {
             <tbody className="divide-y divide-gray-100">
               {isLoading ? (
                 <tr>
-                  <td colSpan={6} className="px-6 py-12 text-center">
+                  <td colSpan={7} className="px-6 py-12 text-center">
                     <Loader2 className="w-8 h-8 text-brand animate-spin mx-auto" />
                   </td>
                 </tr>
@@ -121,6 +126,7 @@ const AdminCertificates = () => {
                 data.data.map((cert: any) => (
                   <tr key={cert.id} className="hover:bg-gray-50">
                     <td className="px-6 py-4 font-mono font-medium text-gray-800">{cert.caieNumber}</td>
+                    <td className="px-6 py-4 font-mono text-gray-600">{cert.enrollmentNumber || <span className="text-gray-300">—</span>}</td>
                     <td className="px-6 py-4 font-medium text-navy">{cert.candidateName}</td>
                     <td className="px-6 py-4 text-gray-600 max-w-xs truncate">{cert.courseName}</td>
                     <td className="px-6 py-4 text-gray-600">
@@ -151,7 +157,7 @@ const AdminCertificates = () => {
                 ))
               ) : (
                 <tr>
-                  <td colSpan={6} className="px-6 py-12 text-center text-gray-500">
+                  <td colSpan={7} className="px-6 py-12 text-center text-gray-500">
                     No certificates found.
                   </td>
                 </tr>
@@ -164,7 +170,7 @@ const AdminCertificates = () => {
       {/* Add Modal */}
       {showAddModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50">
-          <div className="bg-white rounded-xl shadow-xl w-full max-w-lg overflow-hidden">
+          <div className="bg-white rounded-xl shadow-xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
             <div className="px-6 py-4 border-b border-gray-200 flex items-center justify-between">
               <h2 className="text-lg font-bold text-navy">Issue New Certificate</h2>
               <button onClick={() => setShowAddModal(false)} className="text-gray-500 hover:text-gray-700">&times;</button>
@@ -211,6 +217,69 @@ const AdminCertificates = () => {
                 />
               </div>
 
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Enrollment Number</label>
+                  <input
+                    type="text"
+                    value={formData.enrollmentNumber}
+                    onChange={(e) => setFormData({ ...formData, enrollmentNumber: e.target.value })}
+                    className="w-full border-gray-300 rounded-lg px-3 py-2 border focus:ring-brand focus:border-brand uppercase"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Certificate No.</label>
+                  <input
+                    type="text"
+                    value={formData.certificateNumber}
+                    onChange={(e) => setFormData({ ...formData, certificateNumber: e.target.value })}
+                    className="w-full border-gray-300 rounded-lg px-3 py-2 border focus:ring-brand focus:border-brand"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Candidate Name in Hindi (optional)</label>
+                <input
+                  type="text"
+                  lang="hi"
+                  placeholder="नाम"
+                  value={formData.candidateNameHindi}
+                  onChange={(e) => setFormData({ ...formData, candidateNameHindi: e.target.value })}
+                  className="w-full border-gray-300 rounded-lg px-3 py-2 border focus:ring-brand focus:border-brand"
+                />
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Batch / Cohort</label>
+                  <input
+                    type="text"
+                    value={formData.batch}
+                    onChange={(e) => setFormData({ ...formData, batch: e.target.value })}
+                    className="w-full border-gray-300 rounded-lg px-3 py-2 border focus:ring-brand focus:border-brand"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Duration</label>
+                  <input
+                    type="text"
+                    value={formData.duration}
+                    onChange={(e) => setFormData({ ...formData, duration: e.target.value })}
+                    className="w-full border-gray-300 rounded-lg px-3 py-2 border focus:ring-brand focus:border-brand"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Grade</label>
+                  <input
+                    type="text"
+                    value={formData.grade}
+                    onChange={(e) => setFormData({ ...formData, grade: e.target.value })}
+                    className="w-full border-gray-300 rounded-lg px-3 py-2 border focus:ring-brand focus:border-brand"
+                  />
+                </div>
+              </div>
+
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">Issue Date</label>
                 <input
@@ -223,7 +292,17 @@ const AdminCertificates = () => {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Certificate File (PDF/Image)</label>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Candidate Photo (printed on the certificate)</label>
+                <input
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp"
+                  onChange={(e) => setPhoto(e.target.files?.[0] || null)}
+                  className="block w-full text-sm text-gray-600 file:mr-3 file:rounded-lg file:border-0 file:bg-brand/10 file:px-3 file:py-2 file:text-sm file:font-medium file:text-brand-dark"
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Scanned Certificate File (optional, PDF/Image)</label>
                 <div className="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-lg">
                   <div className="space-y-1 text-center">
                     <Upload className="mx-auto h-12 w-12 text-gray-400" />
