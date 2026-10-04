@@ -5,7 +5,7 @@ import { ArrowRight, Award, CalendarDays, Clock, Download, GraduationCap, Monito
 import PageHeader from '../../components/PageHeader';
 import { Container } from '../../components/ui/Primitives';
 import RegisterDialog from '../../components/courses/RegisterDialog';
-import { COURSES, formatINR, type TifCourse } from '../../data/courses';
+import { COURSES, type TifCourse } from '../../data/courses';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -68,15 +68,7 @@ const CourseCard = ({ course, onRegister }: { course: TifCourse; onRegister: () 
       </p>
 
       <div className="mt-7 flex flex-col gap-5 border-t border-subtle-border pt-6 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-stone-slate">Course fee</p>
-          <p className="mt-1 font-serif text-3xl font-bold text-foundation-dark">
-            {formatINR(course.fee.amount)} <span className="font-sans text-base font-medium text-stone-slate">{course.fee.note}</span>
-          </p>
-          <p className="mt-1 text-xs text-stone-slate">
-            or reserve your seat with a {formatINR(course.fee.registration)} + GST registration fee
-          </p>
-        </div>
+        <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-brand-green">Admissions open</p>
         <div className="flex flex-wrap gap-3">
           <Link
             to={`/courses/${course.slug}`}

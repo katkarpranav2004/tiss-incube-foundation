@@ -2,9 +2,9 @@ import { useId } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion, type Easing, type Variants } from 'framer-motion';
 import type { LucideIcon } from 'lucide-react';
-import { ArrowLeft, Award, BookOpen, ClipboardCheck, Download, GraduationCap, Ticket } from 'lucide-react';
+import { ArrowLeft, Award, BookOpen, ClipboardCheck, Download, GraduationCap } from 'lucide-react';
 import { Container } from '../../ui/Primitives';
-import { formatINR, type TifCourse } from '../../../data/courses';
+import type { TifCourse } from '../../../data/courses';
 import type { CourseHeroProps } from './types';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -321,7 +321,6 @@ const HeroJourney = ({ course, onRegister }: CourseHeroProps) => {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const headingId = `${uid}-journey`;
   const gradId = `${uid}-line`;
-  const fee = formatINR(course.fee.amount);
   const milestones = buildMilestones(course);
   const [lead, ...rest] = course.title.split(' & ');
   const tail = rest.join(' & ');
@@ -388,7 +387,7 @@ const HeroJourney = ({ course, onRegister }: CourseHeroProps) => {
                 onClick={onRegister}
                 className="inline-flex items-center justify-center gap-2 rounded-xl bg-foundation-green px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-wider text-warm-ivory shadow-[0_16px_34px_-16px_rgba(19,51,36,0.75)] transition-[transform,background-color] duration-200 hover:-translate-y-px hover:bg-forest-leaf focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ochre-gold focus-visible:ring-offset-2 focus-visible:ring-offset-warm-ivory"
               >
-                <GraduationCap className="h-4 w-4 text-ochre-light" aria-hidden="true" /> Register now · {fee} {course.fee.note}
+                <GraduationCap className="h-4 w-4 text-ochre-light" aria-hidden="true" /> Register now
               </button>
               <a
                 href={course.brochure}
@@ -400,12 +399,6 @@ const HeroJourney = ({ course, onRegister }: CourseHeroProps) => {
               </a>
             </div>
             <ul className="space-y-2 text-[13px] leading-snug text-stone-slate">
-              <li className="flex items-start gap-2">
-                <Ticket className="mt-px h-4 w-4 shrink-0 text-[#85650F]" aria-hidden="true" />
-                <span>
-                  Or reserve your seat with the {formatINR(course.fee.registration)} {course.fee.note} registration fee
-                </span>
-              </li>
               <li className="flex items-start gap-2">
                 <GraduationCap className="mt-px h-4 w-4 shrink-0 text-[#85650F]" aria-hidden="true" />
                 <span>Open to {course.eligibility.charAt(0).toLowerCase() + course.eligibility.slice(1)}</span>

@@ -29,7 +29,7 @@ import {
 import { Container } from '../ui/Primitives';
 import RegisterDialog from './RegisterDialog';
 import HeroJourney from './heroes/HeroJourney';
-import { formatINR, type TifCourse } from '../../data/courses';
+import type { TifCourse } from '../../data/courses';
 import { COURSE_CONTACT_EMAIL, COURSE_CONTACT_PHONE, REGISTERED_ADDRESS } from '../../lib/site';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -55,7 +55,6 @@ const Block = ({ id, kicker, title, children }: { id?: string; kicker: string; t
 const TifCourseDetail = ({ course }: { course: TifCourse }) => {
   const [open, setOpen] = useState(false);
   const [faq, setFaq] = useState<number | null>(0);
-  const fee = formatINR(course.fee.amount);
   const register = () => setOpen(true);
 
   return (
@@ -277,11 +276,9 @@ const TifCourseDetail = ({ course }: { course: TifCourse }) => {
         <aside className="hidden lg:block">
           <div className="sticky top-28 overflow-hidden rounded-3xl border border-subtle-border bg-white shadow-[0_30px_60px_-40px_rgba(12,35,24,0.55)]">
             <div className="bg-gradient-to-br from-foundation-green to-forest-leaf p-6 text-warm-ivory">
-              <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-ochre-light">Course fee</p>
-              <p className="mt-1 font-serif text-4xl font-bold">
-                {fee} <span className="font-sans text-sm font-medium text-warm-ivory/75">{course.fee.note}</span>
-              </p>
-              <p className="mt-1 text-xs text-warm-ivory/75">or reserve your seat for {formatINR(course.fee.registration)} + GST</p>
+              <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-ochre-light">Admissions open</p>
+              <p className="mt-1 font-serif text-2xl font-bold leading-tight">{course.title}</p>
+              <p className="mt-1 text-xs text-warm-ivory/75">{course.duration} · {course.mode}</p>
             </div>
             <div className="p-6">
               <ul className="space-y-2.5 text-sm text-foundation-dark">
@@ -333,7 +330,7 @@ const TifCourseDetail = ({ course }: { course: TifCourse }) => {
             <p className="font-mono text-[10.5px] font-bold uppercase tracking-widest text-ochre-light">A brighter tomorrow, together</p>
             <h2 className="mt-2 font-serif text-3xl font-bold">Ready to build for what’s next?</h2>
             <p className="mt-1 text-warm-ivory/75">
-              {course.duration} · {course.mode} · {fee} {course.fee.note}
+              {course.duration} · {course.mode}
             </p>
           </div>
           <button
@@ -348,9 +345,7 @@ const TifCourseDetail = ({ course }: { course: TifCourse }) => {
 
       {/* Mobile sticky register bar */}
       <div className="sticky bottom-0 z-30 flex items-center justify-between gap-3 border-t border-subtle-border bg-warm-ivory/95 px-5 py-3 lg:hidden">
-        <p className="font-serif text-xl font-bold text-foundation-dark">
-          {fee} <span className="font-sans text-xs font-medium text-stone-slate">{course.fee.note}</span>
-        </p>
+        <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-forest-leaf">Admissions open</p>
         <button
           type="button"
           onClick={register}
