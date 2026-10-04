@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
-import type { RefObject } from 'react';
+import type { ReactNode, RefObject } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 
 interface CopyChipsProps {
   textRef: RefObject<HTMLDivElement | null>;
+  /** Optional partner label shown under the headline. */
+  partnerSlot?: ReactNode;
 }
 
 const fadeUp = (delay: number) => ({
@@ -53,8 +55,8 @@ function PowerLines() {
   );
 }
 
-const CopyChips = ({ textRef }: CopyChipsProps) => (
-  <div ref={textRef} className="flex flex-col items-center">
+const CopyChips = ({ textRef, partnerSlot }: CopyChipsProps) => (
+  <div ref={textRef} className="relative flex flex-col items-center">
     <motion.p
       {...fadeUp(0)}
       className="mb-5 inline-flex items-center gap-3 font-mono text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.22em] text-[#85650F]"
@@ -67,6 +69,12 @@ const CopyChips = ({ textRef }: CopyChipsProps) => (
     <motion.div {...fadeUp(0.1)} className="flex justify-center">
       <PowerLines />
     </motion.div>
+
+    {partnerSlot && (
+      <motion.div {...fadeUp(0.16)} className="relative mt-6 flex w-full justify-center">
+        {partnerSlot}
+      </motion.div>
+    )}
 
     <motion.p
       {...fadeUp(0.22)}

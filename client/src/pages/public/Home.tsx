@@ -11,6 +11,8 @@ import SupportAreas from '../../components/home/SupportAreas';
 import VenturesCarousel from '../../components/home/VenturesCarousel';
 import SilkHeroBackground from '../../components/home/SilkHeroBackground';
 import CopyChips from '../../components/home/heroCopy/CopyChips';
+import BadgeRibbon from '../../components/home/partnerBadges/BadgeRibbon';
+import { HERO_PARTNERS } from '../../data/heroPartners';
 import AboutRoots from '../../components/about/AboutRoots';
 
 const Home = () => {
@@ -27,7 +29,7 @@ const Home = () => {
   {/**/}
   <div className="relative z-10 w-full max-w-5xl mx-auto flex flex-col items-center text-center">
     {/* Text block the silk keeps clear of (measured by the engine) */}
-    <CopyChips textRef={heroTextRef} />
+    <CopyChips textRef={heroTextRef} partnerSlot={<BadgeRibbon partners={HERO_PARTNERS} />} />
 
     {/**/}
     {/**/}
