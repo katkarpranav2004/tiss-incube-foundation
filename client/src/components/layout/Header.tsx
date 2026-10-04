@@ -280,16 +280,7 @@ const Header = () => {
 
           {/* Actions right */}
           <div className="flex items-center gap-3 font-mono text-xs">
-            <Link
-              className="group hidden items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2 font-mono text-xs font-semibold text-foundation-green/80 transition-colors hover:bg-brand-green/10 hover:text-foundation-green sm:inline-flex"
-              to="/certificates/verify"
-            >
-              <span className="material-symbols-outlined text-[16px] text-brand-green transition-transform duration-700 ease-out group-hover:rotate-[360deg]">
-                verified
-              </span>
-              <span>Verify CAIE</span>
-            </Link>
-            <EyeFollowButton text="Apply Now" href={APPLY_URL} className="hidden sm:inline-flex" />
+            <EyeFollowButton text="Verify Certificate" to="/certificates/verify" className="hidden sm:inline-flex" />
             <button
               className="rounded-lg p-2 text-foundation-green transition-colors hover:bg-brand-green/10 xl:hidden"
               aria-label="Toggle menu"
@@ -444,19 +435,11 @@ const Header = () => {
               )}
               <Link
                 to="/certificates/verify"
-                className="mt-4 inline-flex items-center justify-center gap-1.5 rounded-lg border border-brand-green/30 px-4 py-3 font-mono text-xs font-bold uppercase tracking-wider text-foundation-green"
+                className="mt-4 inline-flex items-center justify-center gap-1.5 rounded-lg bg-foundation-green px-4 py-3 font-mono text-xs font-bold uppercase tracking-wider text-warm-ivory"
               >
-                <span className="material-symbols-outlined text-[16px] text-brand-green">verified</span>
-                Verify CAIE
+                <span className="material-symbols-outlined text-[16px] text-ochre-light">verified</span>
+                Verify Certificate
               </Link>
-              <a
-                href={APPLY_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-2 inline-flex items-center justify-center gap-1.5 rounded-lg bg-foundation-green px-4 py-3 font-mono text-xs font-bold uppercase tracking-wider text-warm-ivory"
-              >
-                Apply Now
-              </a>
             </nav>
           </motion.div>
         )}

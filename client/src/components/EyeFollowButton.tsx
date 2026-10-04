@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 
 /**
  * Eye-Follow Button — native port of the Framer "Eye Follow Button" component.
@@ -8,6 +9,8 @@ import { useEffect, useRef } from 'react';
 interface EyeFollowButtonProps {
   text?: string;
   href?: string;
+  /** In-app route; renders a router Link (same tab) instead of an external link. */
+  to?: string;
   eyeCount?: number;
   eyeSize?: number;
   pupilSize?: number;
@@ -23,6 +26,7 @@ interface EyeFollowButtonProps {
 const EyeFollowButton = ({
   text = 'Apply Now',
   href = '#',
+  to,
   eyeCount = 2,
   eyeSize = 22,
   pupilSize = 9,
@@ -74,13 +78,9 @@ const EyeFollowButton = ({
     return () => clearInterval(id);
   }, [blinking, blinkInterval]);
 
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={`group inline-flex items-center gap-3 rounded-full bg-foundation-green py-1.5 pl-5 pr-1.5 text-xs font-mono font-bold uppercase tracking-wider text-warm-ivory shadow-sm transition-all hover:bg-foundation-dark ${className}`}
-    >
+  const cls = `group inline-flex items-center gap-3 rounded-full bg-foundation-green py-1.5 pl-5 pr-1.5 text-xs font-mono font-bold uppercase tracking-wider text-warm-ivory shadow-sm transition-all hover:bg-foundation-dark ${className}`;
+  const body = (
+    <>
       <span>{text}</span>
       <span className="flex items-center rounded-full bg-warm-ivory/95 px-1.5 py-1.5" style={{ gap: eyeGap }}>
         {Array.from({ length: eyeCount }).map((_, i) => (
@@ -98,6 +98,16 @@ const EyeFollowButton = ({
           </span>
         ))}
       </span>
+    </>
+  );
+
+  return to ? (
+    <Link to={to} className={cls}>
+      {body}
+    </Link>
+  ) : (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>
+      {body}
     </a>
   );
 };
