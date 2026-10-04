@@ -12,7 +12,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 const panel =
-  'absolute rounded-2xl border border-stone-200/80 bg-white shadow-[0_16px_36px_-18px_rgba(12,35,24,0.28)]';
+  'relative rounded-2xl border border-stone-200/80 bg-white shadow-[0_16px_36px_-18px_rgba(12,35,24,0.28)]';
 
 const PanelTitle = ({ children }: { children: string }) => (
   <span className="flex items-center gap-1.5 text-[11px] font-semibold text-foundation-dark">
@@ -44,9 +44,9 @@ const Visual = () => {
   const notice = NOTICES[i];
 
   return (
-    <div className="relative h-full w-full">
+    <div className="relative flex h-full w-full items-center gap-3 pb-8">
       {/* Photo panel */}
-      <div className={`${panel} left-0 top-0 w-[17rem] p-3.5`}>
+      <div className={`${panel} min-w-0 max-w-[17rem] flex-1 p-3.5`}>
         <div className="mb-3 flex items-center justify-between">
           <PanelTitle>MoU Signing</PanelTitle>
           <span className="rounded-md border border-stone-200 px-2 py-0.5 text-[9px] font-medium text-foundation-dark">2025</span>
@@ -65,7 +65,7 @@ const Visual = () => {
       </div>
 
       {/* Learning path panel — bars fill in like the cohort chart */}
-      <div className={`${panel} left-[18rem] top-0 w-[14.5rem] p-3.5`}>
+      <div className={`${panel} hidden w-[14.5rem] shrink-0 p-3.5 sm:block`}>
         <div className="mb-3 flex items-center justify-between">
           <PanelTitle>AI Learning Path</PanelTitle>
           <span className="rounded-md border border-stone-200 px-1.5 py-0.5 text-[9px] text-stone-slate">Online ▾</span>
@@ -93,7 +93,7 @@ const Visual = () => {
       </div>
 
       {/* Cycling notice, like the grants card */}
-      <div className="absolute left-[7rem] top-[11.75rem] w-[19rem]">
+      <div className="absolute bottom-0 left-1/2 w-[min(19rem,90%)] -translate-x-1/2">
         <AnimatePresence mode="wait">
           <motion.div
             key={notice.text}
@@ -188,11 +188,10 @@ const AzislyFeature = () => {
         </div>
       </div>
 
-      <div className="relative h-72 flex-1 overflow-hidden md:h-auto">
-        <div className="absolute inset-0 pl-2 pt-8 md:pl-0 md:pt-9">
+      <div className="relative h-80 flex-1 overflow-hidden md:h-auto">
+        <div className="absolute inset-0 px-5 py-6 md:pl-0 md:pr-6">
           <Visual />
         </div>
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-white via-white/80 to-transparent" />
       </div>
     </motion.div>
   );

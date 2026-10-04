@@ -163,12 +163,12 @@ const PanelTitle = ({ children }: { children: ReactNode }) => (
   </span>
 );
 
-const fieldPanel = 'absolute rounded-2xl border border-stone-200/80 bg-white shadow-[0_16px_36px_-18px_rgba(12,35,24,0.28)]';
+const fieldPanel = 'relative rounded-2xl border border-stone-200/80 bg-white shadow-[0_16px_36px_-18px_rgba(12,35,24,0.28)]';
 
 const FieldVisual = () => (
-  <div className="relative h-full w-full">
+  <div className="flex h-full w-full items-center gap-3">
     {/* Venture list, styled like a directory panel */}
-    <div className={`${fieldPanel} left-0 top-0 w-[13.5rem] p-3.5`}>
+    <div className={`${fieldPanel} w-[13.5rem] shrink-0 p-3.5`}>
       <div className="mb-3 flex items-center justify-between">
         <PanelTitle>Field Ventures</PanelTitle>
         <span className="rounded-md border border-stone-200 px-2 py-0.5 text-[9px] font-medium text-foundation-dark">See all</span>
@@ -203,12 +203,12 @@ const FieldVisual = () => (
     </div>
 
     {/* Field photo panel; bleeds off the card's right edge like the reference */}
-    <div className={`${fieldPanel} left-[14.5rem] top-0 w-[19rem] p-3.5`}>
+    <div className={`${fieldPanel} hidden min-w-0 max-w-[19rem] flex-1 p-3.5 sm:block`}>
       <div className="mb-3 flex items-center justify-between">
         <PanelTitle>On the Ground</PanelTitle>
         <div className="flex gap-1">
           <span className="rounded-md border border-stone-200 px-2 py-0.5 text-[9px] font-medium text-foundation-dark">Rural</span>
-          <span className="rounded-md border border-stone-200 px-2 py-0.5 text-[9px] text-stone-slate">Difficult areas</span>
+          <span className="hidden rounded-md border border-stone-200 px-2 py-0.5 text-[9px] text-stone-slate xl:inline">Difficult areas</span>
         </div>
       </div>
       <div className="relative overflow-hidden rounded-xl">
@@ -324,9 +324,8 @@ const WideCard = ({
         <CardText area={area} />
       </div>
     </div>
-    <div className="relative h-56 flex-1 overflow-hidden md:h-auto">
-      <div className="absolute inset-0 pl-2 pt-8">{visual}</div>
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-white via-white/80 to-transparent" />
+    <div className="relative h-72 flex-1 overflow-hidden md:h-auto">
+      <div className="absolute inset-0 px-5 py-6 md:pl-0 md:pr-6">{visual}</div>
     </div>
   </Reveal>
 );
