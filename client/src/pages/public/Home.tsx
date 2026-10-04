@@ -76,9 +76,9 @@ const Home = () => {
     <CollapsingCards
       cards={[
         { number: '01', slug: 'sahayatha-healthcare', image: '/ventures/sahayatha.jpg', title: 'Sahayatha Healthcare', loc: 'Coimbatore', tag: 'HealthTech', logo: false, desc: 'Affordable, community-focused healthcare bringing quality medical services to underserved patients.' },
-        { number: '02', slug: 'xen-farms', image: '/ventures/xen-logo.png', title: 'XEN Farms', loc: 'Rural India', tag: 'AgriTech', logo: true, desc: 'Natural farming, technology and market access that raise productivity while rebuilding soil health — reaching 5,000+ farmers across 80 crops.' },
-        { number: '03', slug: 'forschmedx-trachease', image: '/ventures/forschmedx.jpg', title: 'ForschMedX — TrachEase', loc: 'Punjab / Mumbai', tag: 'MedTech', logo: false, desc: 'A medical device venture improving tracheostomy care for patients and clinicians.' },
-        { number: '04', slug: 'even-cargo', image: '/ventures/evencargo.jpg', title: 'Even Cargo', loc: 'Delhi', tag: 'Logistics', logo: false, desc: 'A women-only e-commerce logistics company, training women from marginalised communities as delivery professionals.' },
+        { number: '02', slug: 'forschmedx-trachease', image: '/ventures/forschmedx.jpg', title: 'ForschMedX — TrachEase', loc: 'Punjab / Mumbai', tag: 'MedTech', logo: false, desc: 'A medical device venture improving tracheostomy care for patients and clinicians.' },
+        { number: '03', slug: 'even-cargo', image: '/ventures/evencargo.jpg', title: 'Even Cargo', loc: 'Delhi', tag: 'Logistics', logo: false, desc: 'A women-only e-commerce logistics company, training women from marginalised communities as delivery professionals.' },
+        { number: '04', slug: 'xen-farms', image: '/ventures/xen-logo.png', title: 'XEN Farms', loc: 'Rural India', tag: 'AgriTech', logo: true, desc: 'Natural farming, technology and market access that raise productivity while rebuilding soil health — reaching 5,000+ farmers across 80 crops.' },
       ]}
     />
   </div>
