@@ -66,7 +66,7 @@ export const EVENT_STORIES: EventStoryData[] = [
     description: [
       'ForschMedX, founded by Abhishek Gaikar, tackles a problem at the heart of intensive care: safely managing airway secretions in patients on mechanical ventilation. What began as a clinically observed problem evolved into TrachEase — a system combining a modified endotracheal tube with automated, sensor-enabled suctioning.',
       'The ambition is significant: reduce secretion build-up, lower the risk of ventilator-associated pneumonia, ease the burden of manual suctioning for ICU staff, and provide more consistent airway care. Gaikar, a pharmaceutical sciences professional and NIPER alumnus, was part of the BIRAC SPARSH/SIIP ecosystem, receiving an Award of Excellence in 2023.',
-      'TrachEase won India’s Best Design Project Award 2025 and ForschMedX was selected under the BIRAC BIG-24 programme, with a Startup Punjab Seed Fund grant and an international patent application in progress.',
+      'Supported by the BIRAC SPARSH/SIIP ecosystem, VJTI-TBI, Venture Center and CIIC, TrachEase won India’s Best Design Project Award 2025 and ForschMedX was selected under the BIRAC BIG-24 programme for medical devices. It has secured a Startup Punjab Seed Fund grant and filed an international patent application for airway secretion management and ventilation synchronisation.',
     ],
   },
   {
@@ -79,7 +79,7 @@ export const EVENT_STORIES: EventStoryData[] = [
     description: [
       'Sahayatha Healthcare, founded by TISS Incube Foundation SPARSH fellow Sruthi Babu, began with a human question: why should a person who cannot walk also surrender their privacy and dignity? The Coimbatore venture developed a wheelchair with an integrated commode and defecation-cleansing system for people with severe mobility limitations.',
       'The journey from idea to product took 118 iterations and five prototypes, shaped by feedback from doctors and users. In 2023, Sahayatha appeared on Shark Tank India, where Sruthi Babu secured ₹1 crore in investment and mentorship from four leading entrepreneurs.',
-      'The venture now supplies wheelchairs to hospitals, NGOs and individual users, and has won the CavinKare ChinniKrishnan Innovation Award 2025 and the Buimerc Nava DISHA Puraskaram 2025.',
+      'The venture now supplies wheelchairs to hospitals, NGOs and individual users, and has won the CavinKare ChinniKrishnan Innovation Award 2025 and the Buimerc Nava DISHA Puraskaram 2025. Its Shark Tank India win is highlighted in TISS’s Annual Report.',
     ],
   },
   {
@@ -93,7 +93,7 @@ export const EVENT_STORIES: EventStoryData[] = [
     description: [
       'XEN Farms was born from an unlikely journey — from advanced technology labs to the fields of rural India. Diptesh Mukherjee, an IIT Bombay alumnus with 20+ granted US patents and work connected to NASA, returned to make farming profitable, productive and climate-resilient for small farmers, with co-founders Prantik Sinha and Sourav Patra.',
       'XEN combines natural farming, carbon-based inputs, technology and market access to raise productivity while rebuilding soil health. Its platform integrates crop advisory, farm monitoring, soil nutrition, finance and a marketplace.',
-      'Incubated and supported by TISS, IRMA iSEED, Villgro, MANAGE-CIA and Stanford Seed Spark, XEN won Stanford Seed Spark South East Asia 2022 and the Janhit Jagran Social Impact Award 2025, reaching 5,000+ farmers across 80 crops.',
+      'Incubated and supported by TISS, IRMA iSEED, Villgro, MANAGE-CIA and Stanford Seed Spark, XEN won Stanford Seed Spark South East Asia 2022 and the Janhit Jagran Social Impact Award 2025, reaching 5,000+ farmers across 80 crops. Diptesh was also selected for Yale SOM’s Global Social Entrepreneurship programme.',
     ],
   },
   {

@@ -8,6 +8,7 @@ import ReportsBookshelf from '../../components/reports/ReportsBookshelf';
 import ImpactGrowth from '../../components/impact/ImpactGrowth';
 import RotatingPartners from '../../components/home/RotatingPartners';
 import SupportAreas from '../../components/home/SupportAreas';
+import PortfolioRecognition from '../../components/home/PortfolioRecognition';
 import VenturesCarousel from '../../components/home/VenturesCarousel';
 import SilkHeroBackground from '../../components/home/SilkHeroBackground';
 import CopyChips from '../../components/home/heroCopy/CopyChips';
@@ -83,6 +84,7 @@ const Home = () => {
     />
   </div>
 </section>
+<PortfolioRecognition />
 {/**/}
 <SupportAreas />
 {/**/}
