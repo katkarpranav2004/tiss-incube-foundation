@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { motion } from 'framer-motion';
-import { Network, Users } from 'lucide-react';
+import { Cpu, HeartHandshake, Network, TrendingUp, Users } from 'lucide-react';
 
 /**
  * "Roots to Canopy" variant of the homepage "About the Foundation" section.
@@ -11,6 +11,12 @@ import { Network, Users } from 'lucide-react';
  */
 
 const EASE = [0.22, 1, 0.36, 1] as const;
+
+const PILLARS = [
+  { icon: HeartHandshake, word: 'Society', line: 'Rural and social entrepreneurs, with a focus on rural and difficult areas.' },
+  { icon: Cpu, word: 'Technology', line: 'AI-enabled entrepreneurship education, together with Azisly.ai.' },
+  { icon: TrendingUp, word: 'Impact', line: '400+ enterprises supported, with impact assessed through SROI.' },
+] as const;
 
 const EMPOWERING_LINES = [
   'Every idea deserves a chance to grow.',
@@ -228,6 +234,36 @@ const AboutRoots = () => {
                 </div>
               </Item>
             </div>
+
+            <Item delay={0.5} fill={LEAF_FILLS[1]} topClass="top-10">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                {PILLARS.map(({ icon: Icon, word, line }, i) => (
+                  <motion.div
+                    key={word}
+                    className="group relative overflow-hidden rounded-2xl border border-subtle-border bg-white p-5 shadow-card transition-shadow duration-300 hover:shadow-[0_18px_40px_-20px_rgba(12,35,24,0.3)]"
+                    initial={{ opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={VIEWPORT}
+                    transition={{ duration: 0.6, delay: 0.55 + 0.12 * i, ease: EASE }}
+                  >
+                    <span
+                      className="pointer-events-none absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-brand-green via-ochre-gold to-brand-green transition-transform duration-700 ease-out group-hover:scale-x-100"
+                      aria-hidden="true"
+                    />
+                    <span className="flex items-center justify-between">
+                      <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-foundation-green text-warm-ivory">
+                        <Icon className="h-5 w-5" aria-hidden="true" />
+                      </span>
+                      <span className="font-mono text-[10px] font-bold tracking-widest text-ochre-gold" aria-hidden="true">
+                        0{i + 1}
+                      </span>
+                    </span>
+                    <h3 className="mt-4 font-serif text-xl font-bold text-foundation-dark">{word}</h3>
+                    <p className="mt-1.5 font-sans text-xs leading-relaxed text-stone-slate">{line}</p>
+                  </motion.div>
+                ))}
+              </div>
+            </Item>
           </div>
 
           {/* Photo column */}
