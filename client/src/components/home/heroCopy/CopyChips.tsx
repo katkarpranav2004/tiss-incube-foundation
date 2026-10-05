@@ -15,7 +15,7 @@ const fadeUp = (delay: number) => ({
 });
 
 // The three power lines. Shown one at a time: each fades out, then the next fades in.
-const POWER_LINES = ['Grass roots to global', 'Tech for societies', 'Incubate, Innovate, Impact'];
+const POWER_LINES = ['Grassroots to Global', 'Tech for Society', 'Incubate, Innovate, Impact'];
 const HOLD_MS = 3600;
 
 function PowerLines() {
@@ -80,7 +80,7 @@ const CopyChips = ({ textRef, partnerSlot }: CopyChipsProps) => (
       {...fadeUp(0.22)}
       className="mt-6 max-w-2xl font-sans text-base sm:text-lg leading-relaxed text-heritage-sage [text-wrap:pretty]"
     >
-      A non-profit company by <strong className="font-bold text-foundation-green">Tata Institute of Social Sciences</strong> and{' '}
+      A joint initiative of <strong className="font-bold text-foundation-green">Tata Institute of Social Sciences</strong> and{' '}
       <strong className="font-bold text-foundation-green">Bombay Mothers and Children Welfare Society</strong>, supporting rural and social
       entrepreneurs with incubation, mentorship and access to resources.
     </motion.p>

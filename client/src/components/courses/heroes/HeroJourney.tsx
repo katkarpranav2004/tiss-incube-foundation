@@ -2,7 +2,7 @@ import { useId } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion, type Easing, type Variants } from 'framer-motion';
 import type { LucideIcon } from 'lucide-react';
-import { ArrowLeft, Award, BookOpen, ClipboardCheck, Download, GraduationCap } from 'lucide-react';
+import { ArrowLeft, Award, BookOpen, ClipboardCheck, Download, GraduationCap, MessageCircle } from 'lucide-react';
 import { Container } from '../../ui/Primitives';
 import type { TifCourse } from '../../../data/courses';
 import type { CourseHeroProps } from './types';
@@ -316,7 +316,7 @@ const CSS = `
 /* ------------------------------------------------------------------ */
 /** Variant — "Journey": the program story at a glance. A line draws itself
     through Learn → Prove it → Get certified and lands on the certificate. */
-const HeroJourney = ({ course, onRegister }: CourseHeroProps) => {
+const HeroJourney = ({ course }: CourseHeroProps) => {
   const reduce = useReducedMotion();
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const headingId = `${uid}-journey`;
@@ -382,13 +382,12 @@ const HeroJourney = ({ course, onRegister }: CourseHeroProps) => {
             className="flex flex-col gap-4 lg:pb-1"
           >
             <div className="flex flex-col gap-2.5 sm:flex-row lg:flex-col">
-              <button
-                type="button"
-                onClick={onRegister}
+              <Link
+                to="/contact"
                 className="inline-flex items-center justify-center gap-2 rounded-xl bg-foundation-green px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-wider text-warm-ivory shadow-[0_16px_34px_-16px_rgba(19,51,36,0.75)] transition-[transform,background-color] duration-200 hover:-translate-y-px hover:bg-forest-leaf focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ochre-gold focus-visible:ring-offset-2 focus-visible:ring-offset-warm-ivory"
               >
-                <GraduationCap className="h-4 w-4 text-ochre-light" aria-hidden="true" /> Register now
-              </button>
+                <MessageCircle className="h-4 w-4 text-ochre-light" aria-hidden="true" /> Ask a query
+              </Link>
               <a
                 href={course.brochure}
                 target="_blank"

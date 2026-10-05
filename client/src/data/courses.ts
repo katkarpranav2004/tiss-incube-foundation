@@ -128,7 +128,7 @@ export const AI_ENTREPRENEURSHIP: TifCourse = {
   faqs: [
     { q: 'How long is the program and how is it delivered?', a: 'It runs for 3 months, fully online: 72 hours of learning plus 18 hours of assessed work — 90 certified hours in total.' },
     { q: 'Who can enrol?', a: 'Students currently pursuing an undergraduate (UG) or postgraduate (PG) degree.' },
-    { q: 'How do I register?', a: 'Click “Register now”, pay the registration fee or the full fee through the secure Cashfree page, then fill the registration form (you’ll need to sign in with a Google account). Keep your payment reference handy — the form asks for it.' },
+    { q: 'How do I register?', a: 'Use the “Ask a query” button on this page and our team will get back to you with the admission and registration details. You can also call or email us using the contact details on this page.' },
     { q: 'What does it cost?', a: 'The full course fee is ₹4,999 + GST. You can also start by paying the ₹499 + GST registration fee to reserve your seat. Your registration is confirmed once the payment is made and the registration form is submitted.' },
     { q: 'Will I get a certificate?', a: 'Yes. After completing the assignments, business report and final pitch + exam, you receive a verifiable certificate from TISS Incube Foundation.' },
     { q: 'Is there anything else included?', a: 'Every learner receives a TIF merchandise kit — a T-shirt, a bottle and a diary.' },

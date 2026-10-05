@@ -348,7 +348,7 @@ function Hero() {
 }
 
 /* ------------------------------------------------------------------------------------------ */
-/* Academic network: chips linked to a TISS node                                                */
+/* Academic network                                                                            */
 /* ------------------------------------------------------------------------------------------ */
 
 function Academic() {
@@ -361,41 +361,12 @@ function Academic() {
             International Institutional Partners
           </h2>
           <p className="mt-4 text-base leading-relaxed text-stone-slate">
-            Universities and incubation centres abroad that TIF is connected to.
+            Universities and incubation centres abroad that TIF is connected to through Tata Institute of Social Sciences.
           </p>
         </div>
 
         <div className="mt-12 flex flex-col items-center">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={VIEWPORT}
-            transition={{ duration: 0.6, ease: EASE }}
-            className="flex flex-col items-center"
-          >
-            <LogoTile src="/leadership/tiss.png" className="h-20 w-20 !ring-2 !ring-ochre-gold shadow-card" />
-            <span className={`${LABEL} mt-3`}>TISS Mumbai</span>
-          </motion.div>
-
-          {/* desktop connectors */}
-          <div className="relative mt-4 hidden w-full lg:block" aria-hidden="true">
-            <motion.span
-              className="mx-auto block h-8 w-px origin-top bg-ochre-gold/60"
-              initial={{ scaleY: 0 }}
-              whileInView={{ scaleY: 1 }}
-              viewport={VIEWPORT}
-              transition={{ duration: 0.6, delay: 0.2, ease: EASE }}
-            />
-            <motion.span
-              className="absolute left-[10%] right-[10%] top-8 block h-px origin-center bg-ochre-gold/60"
-              initial={{ scaleX: 0 }}
-              whileInView={{ scaleX: 1 }}
-              viewport={VIEWPORT}
-              transition={{ duration: 0.9, delay: 0.5, ease: EASE }}
-            />
-          </div>
-
-          <ul className="relative mt-8 grid w-full grid-cols-1 gap-4 border-l border-ochre-gold/50 pl-6 sm:grid-cols-2 sm:border-l-0 sm:pl-0 lg:mt-8 lg:grid-cols-5">
+          <ul className="relative grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {ACADEMIC_PARTNERS.map((p, i) => (
               <motion.li
                 key={p.name}
@@ -405,15 +376,6 @@ function Academic() {
                 transition={{ duration: 0.6, delay: 0.5 + i * 0.1, ease: EASE }}
                 className="relative flex flex-col items-center rounded-2xl border border-subtle-border bg-white px-5 py-6 text-center transition-transform duration-500 hover:-translate-y-1"
               >
-                {/* rail dot (mobile) / drop line (desktop) */}
-                <span
-                  className="absolute -left-[29px] top-1/2 h-2 w-2 -translate-y-1/2 rounded-full bg-ochre-gold ring-4 ring-warm-alabaster sm:hidden"
-                  aria-hidden="true"
-                />
-                <span
-                  className="absolute -top-8 left-1/2 hidden h-8 w-px -translate-x-1/2 bg-ochre-gold/60 lg:block"
-                  aria-hidden="true"
-                />
                 <Star className="h-4 w-4 text-ochre-gold" />
                 <h3 className="mt-3 font-serif text-lg font-medium leading-snug text-foundation-green">{p.name}</h3>
                 <p className="mt-2 flex items-start justify-center gap-1.5 font-mono text-[10px] font-bold uppercase leading-relaxed tracking-[0.16em] text-[#85650F]">
@@ -591,7 +553,7 @@ function Featured() {
             </p>
             <p className="mt-5 flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-warm-ivory/80">
               <Star className="h-3.5 w-3.5 text-ochre-gold" />
-              Gurugram, Haryana · 2025
+              Gurugram, Haryana · 2026
             </p>
             <p className="mt-5 text-sm leading-relaxed text-warm-ivory/80 sm:text-[15px]">
               TISS Incube Foundation (TIF) has entered into an MoU with Azisly.ai to launch an online course on

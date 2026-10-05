@@ -123,8 +123,16 @@ const splitName = (name: string): [string, string] => {
   return [name.slice(0, dot), name.slice(dot)];
 };
 
-const PartnerName = ({ name }: { name: string }) => {
+const PartnerName = ({ name, logo }: { name: string; logo?: string }) => {
   const [base, suffix] = splitName(name);
+  // Partners with a logo show it full-colour on a small white tile so the original artwork stays readable on the green band.
+  if (logo) {
+    return (
+      <span className="inline-flex items-center rounded-md bg-white px-2.5 py-1 align-middle shadow-[0_2px_8px_-2px_rgba(0,0,0,0.45)] sm:px-3">
+        <img src={logo} alt={name} className="block h-[19px] w-auto sm:h-[27px]" draggable={false} />
+      </span>
+    );
+  }
   return (
     <>
       {base}
@@ -134,7 +142,7 @@ const PartnerName = ({ name }: { name: string }) => {
 };
 
 const nameClass =
-  'col-start-1 row-start-1 whitespace-nowrap font-serif text-[16px] font-semibold leading-none tracking-[0.005em] text-warm-ivory sm:text-[20px]';
+  'col-start-1 row-start-1 whitespace-nowrap font-serif text-[13.5px] font-semibold leading-none tracking-[0.005em] text-warm-ivory sm:text-[20px]';
 
 interface TailProps {
   side: 'left' | 'right';
@@ -258,7 +266,7 @@ export default function BadgeRibbon({ partners }: PartnerBadgeProps) {
   return (
     <Link
       to={partner.href}
-      aria-label={`New partnership: ${partner.name}`}
+      aria-label={`Partnership: ${partner.name}`}
       onMouseEnter={() => {
         setHovering(true);
         sweep();
@@ -270,7 +278,7 @@ export default function BadgeRibbon({ partners }: PartnerBadgeProps) {
       }`}
     >
       <style>{STYLES}</style>
-      <span className="sr-only">New partnership: {partner.name}</span>
+      <span className="sr-only">Partnership: {partner.name}</span>
 
       <svg aria-hidden="true" focusable="false" width="0" height="0" className="absolute">
         <defs>
@@ -320,14 +328,14 @@ export default function BadgeRibbon({ partners }: PartnerBadgeProps) {
                   <path d={STAR_D} fill="#E9D28B" />
                 </svg>
                 <span className="whitespace-nowrap font-mono text-[8px] font-semibold uppercase leading-none tracking-[0.2em] text-ochre-light sm:text-[10px] sm:tracking-[0.24em]">
-                  New partnership
+                  Partnerships
                 </span>
                 <span className="h-[3px] w-[3px] shrink-0 rounded-full bg-ochre-gold sm:h-[4px] sm:w-[4px]" />
                 <span className="grid" style={{ perspective: 420 }}>
                   {/* Sizers keep the band a fixed width across names */}
                   {partners.map((p) => (
                     <span key={`size-${p.name}`} className={`invisible ${nameClass}`}>
-                      <PartnerName name={p.name} />
+                      <PartnerName name={p.name} logo={p.logo} />
                     </span>
                   ))}
                   <AnimatePresence mode="wait" initial={false}>
@@ -340,7 +348,7 @@ export default function BadgeRibbon({ partners }: PartnerBadgeProps) {
                       exit={reduce ? { opacity: 0 } : { opacity: 0, rotateX: 90, y: -3 }}
                       transition={{ duration: reduce ? 0.4 : 0.38, ease: EASE }}
                     >
-                      <PartnerName name={partner.name} />
+                      <PartnerName name={partner.name} logo={partner.logo} />
                     </motion.span>
                   </AnimatePresence>
                 </span>

@@ -349,7 +349,7 @@ const areas: Area[] = [
   },
   {
     title: 'Impact Assessment',
-    desc: "Assessment of each venture's impact, including Social Return on Investment (SROI) and Theory of Change review.",
+    desc: "Assessment of each venture's impact, including societal value creation and Theory of Change review.",
   },
 ];
 

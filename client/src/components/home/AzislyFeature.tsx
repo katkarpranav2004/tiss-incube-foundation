@@ -26,7 +26,7 @@ const NOTICES = [
   { icon: 'smart_toy', text: 'AI-enabled learning' },
   { icon: 'rocket_launch', text: 'Entrepreneurship course online' },
   { icon: 'school', text: 'A new step for TIF Gurukul' },
-  { icon: 'location_on', text: 'Gurugram, Haryana · 2025' },
+  { icon: 'location_on', text: 'Gurugram, Haryana · 2026' },
 ];
 
 const STAGES = ['Idea', 'Validate', 'Pilot', 'Scale'];
@@ -49,7 +49,7 @@ const Visual = () => {
       <div className={`${panel} min-w-0 max-w-[17rem] flex-1 p-3.5`}>
         <div className="mb-3 flex items-center justify-between">
           <PanelTitle>MoU Signing</PanelTitle>
-          <span className="rounded-md border border-stone-200 px-2 py-0.5 text-[9px] font-medium text-foundation-dark">2025</span>
+          <span className="rounded-md border border-stone-200 px-2 py-0.5 text-[9px] font-medium text-foundation-dark">2026</span>
         </div>
         <div className="relative overflow-hidden rounded-xl">
           <img
@@ -146,10 +146,8 @@ const AzislyFeature = () => {
             <img src="/logo.png" alt="TISS Incube Foundation" className="h-7 w-auto object-contain" />
           </div>
           <span className="font-mono text-sm text-stone-slate" aria-hidden="true">×</span>
-          <div className="flex h-12 items-center rounded-xl bg-foundation-green px-4 shadow-[0_8px_20px_-8px_rgba(12,35,24,0.4)]">
-            <span className="font-serif text-lg font-bold text-warm-ivory">
-              Azisly<span className="text-brand-green">.ai</span>
-            </span>
+          <div className="flex h-12 items-center rounded-xl bg-white px-3.5 ring-1 ring-stone-200/80 shadow-[0_8px_20px_-8px_rgba(12,35,24,0.3)]">
+            <img src="/partnerships/azisly-logo.png" alt="Azisly.ai" className="h-7 w-auto object-contain" />
           </div>
           <span className="inline-flex items-center gap-2 rounded-full border border-brand-green/40 bg-brand-green/10 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-foundation-green">
             <span className="relative flex h-2 w-2">

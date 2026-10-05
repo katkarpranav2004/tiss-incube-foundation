@@ -213,7 +213,7 @@ const VenturesCarousel = () => {
 
         <div className="flex flex-col items-center text-center">
           <h2 className="font-serif text-3xl font-bold tracking-tight text-foundation-dark sm:text-4xl">
-            <BlurWords text="Startup Ventures Support" />
+            <BlurWords text="Startup Venture Support" />
           </h2>
         </div>
 

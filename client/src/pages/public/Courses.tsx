@@ -1,15 +1,13 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, Award, CalendarDays, Clock, Download, GraduationCap, MonitorPlay, Sparkles, Users } from 'lucide-react';
+import { ArrowRight, Award, CalendarDays, Clock, Download, MessageCircle, MonitorPlay, Sparkles, Users } from 'lucide-react';
 import PageHeader from '../../components/PageHeader';
 import { Container } from '../../components/ui/Primitives';
-import RegisterDialog from '../../components/courses/RegisterDialog';
 import { COURSES, type TifCourse } from '../../data/courses';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-const CourseCard = ({ course, onRegister }: { course: TifCourse; onRegister: () => void }) => (
+const CourseCard = ({ course }: { course: TifCourse }) => (
   <motion.article
     initial={{ opacity: 0, y: 24 }}
     animate={{ opacity: 1, y: 0 }}
@@ -77,14 +75,13 @@ const CourseCard = ({ course, onRegister }: { course: TifCourse; onRegister: () 
             View details
             <ArrowRight className="h-4 w-4 transition-transform group-hover/v:translate-x-0.5" />
           </Link>
-          <button
-            type="button"
-            onClick={onRegister}
+          <Link
+            to="/contact"
             className="inline-flex items-center gap-2 rounded-xl bg-foundation-green px-6 py-3 font-mono text-xs font-bold uppercase tracking-wider text-warm-ivory shadow-[0_14px_30px_-14px_rgba(19,51,36,0.7)] transition-all hover:-translate-y-px hover:bg-forest-leaf"
           >
-            <GraduationCap className="h-4 w-4 text-ochre-light" />
-            Register now
-          </button>
+            <MessageCircle className="h-4 w-4 text-ochre-light" />
+            Ask a query
+          </Link>
         </div>
       </div>
     </div>
@@ -92,9 +89,6 @@ const CourseCard = ({ course, onRegister }: { course: TifCourse; onRegister: () 
 );
 
 const Courses = () => {
-  const [registering, setRegistering] = useState<TifCourse>(COURSES[0]);
-  const [open, setOpen] = useState(false);
-
   return (
     <div>
       <PageHeader
@@ -106,10 +100,7 @@ const Courses = () => {
       <Container className="py-12 md:py-16">
         <div className="space-y-8">
           {COURSES.map((c) => (
-            <CourseCard key={c.slug} course={c} onRegister={() => {
-                setRegistering(c);
-                setOpen(true);
-              }} />
+            <CourseCard key={c.slug} course={c} />
           ))}
         </div>
 
@@ -126,7 +117,6 @@ const Courses = () => {
         </p>
       </Container>
 
-      <RegisterDialog course={registering} open={open} onClose={() => setOpen(false)} />
     </div>
   );
 };

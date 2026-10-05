@@ -1,21 +1,28 @@
-// Partnerships highlighted in the homepage hero label. Add a new entry here and the
-// label rotates through all of them; with a single partner it cycles that partner's lines.
+import { ACADEMIC_PARTNERS } from './partnerships';
+
+// Partnerships shown in the homepage hero ribbon, one after another. Add a new entry to the
+// list (newest first) and the ribbon rotates through it.
 export interface HeroPartner {
   /** Partner name as it should read, e.g. "Azisly.ai". */
   name: string;
-  /** One short line about the partnership. */
+  /** One short line about the partnership (not shown in the ribbon). */
   tagline: string;
-  /** Year the partnership began. */
-  since: string;
-  /** Where the label links to. */
+  /** Year the partnership began, if relevant. */
+  since?: string;
+  /** Where the ribbon links to. */
   href: string;
+  /** Optional logo shown in place of the name's text (full colour, transparent background). */
+  logo?: string;
 }
 
 export const HERO_PARTNERS: HeroPartner[] = [
   {
     name: 'Azisly.ai',
     tagline: 'AI-enabled entrepreneurship education',
-    since: '2025',
+    since: '2026',
     href: '/partnerships',
+    logo: '/partnerships/azisly-logo.png',
   },
+  // TIF's international academic network (same list as the Partnerships page).
+  ...ACADEMIC_PARTNERS.map((p) => ({ name: p.name, tagline: p.place, href: '/partnerships' })),
 ];

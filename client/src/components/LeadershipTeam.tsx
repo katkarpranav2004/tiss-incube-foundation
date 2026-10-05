@@ -84,7 +84,7 @@ const BOARD: Person[] = [
   {
     name: 'Dr. Archana Singh',
     role: 'Board of Directors',
-    detail: 'Assistant Professor, Tata Institute of Social Sciences, Mumbai.',
+    detail: 'Chairperson, Centre for Social Entrepreneurship, Tata Institute of Social Sciences Mumbai',
     photo: '/team/singh.jpg',
     logos: [{ src: '/leadership/tiss.png', name: 'Tata Institute of Social Sciences' }],
   },
@@ -197,7 +197,7 @@ function Logos({ logos, center = false }: { logos: Logo[]; center?: boolean }) {
           title={logo.name}
           loading="lazy"
           decoding="async"
-          className="h-10 w-auto max-w-[6.5rem] object-contain transition-transform duration-300 ease-out hover:scale-110"
+          className={`w-auto object-contain transition-transform duration-300 ease-out hover:scale-110 ${logos.length === 1 ? 'h-14 max-w-[7.5rem]' : 'h-10 max-w-[6.5rem]'}`}
         />
       ))}
     </div>

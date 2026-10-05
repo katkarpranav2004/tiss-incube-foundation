@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   Award,
@@ -7,9 +8,9 @@ import {
   BarChart3,
   Briefcase,
   CalendarDays,
-  Check,
   ChevronDown,
   Clock,
+  MessageCircle,
   Cpu,
   Download,
   FileSpreadsheet,
@@ -27,7 +28,6 @@ import {
   Users,
 } from 'lucide-react';
 import { Container } from '../ui/Primitives';
-import RegisterDialog from './RegisterDialog';
 import HeroJourney from './heroes/HeroJourney';
 import type { TifCourse } from '../../data/courses';
 import { COURSE_CONTACT_EMAIL, COURSE_CONTACT_PHONE, REGISTERED_ADDRESS } from '../../lib/site';
@@ -53,13 +53,11 @@ const Block = ({ id, kicker, title, children }: { id?: string; kicker: string; t
 );
 
 const TifCourseDetail = ({ course }: { course: TifCourse }) => {
-  const [open, setOpen] = useState(false);
   const [faq, setFaq] = useState<number | null>(0);
-  const register = () => setOpen(true);
 
   return (
     <div className="bg-warm-alabaster">
-      <HeroJourney course={course} onRegister={register} />
+      <HeroJourney course={course} />
 
       {/* ---------------- Body ---------------- */}
       <Container className="grid gap-12 py-14 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-14 lg:py-20">
@@ -294,16 +292,12 @@ const TifCourseDetail = ({ course }: { course: TifCourse }) => {
                   </li>
                 ))}
               </ul>
-              <button
-                type="button"
-                onClick={register}
+              <Link
+                to="/contact"
                 className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-foundation-green px-5 py-3.5 font-mono text-xs font-bold uppercase tracking-wider text-warm-ivory transition-all hover:-translate-y-px hover:bg-forest-leaf hover:shadow-[0_14px_30px_-14px_rgba(19,51,36,0.7)]"
               >
-                <GraduationCap className="h-4 w-4 text-ochre-light" /> Register now
-              </button>
-              <p className="mt-3 flex items-start gap-2 text-xs text-stone-slate">
-                <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-green" /> Step 1: pay (registration or full fee) · Step 2: fill the registration form
-              </p>
+                <MessageCircle className="h-4 w-4 text-ochre-light" /> Ask a query
+              </Link>
               <a href={course.brochure} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-subtle-border px-5 py-3 text-sm font-semibold text-foundation-dark transition-colors hover:bg-warm-alabaster">
                 <Download className="h-4 w-4" /> Download brochure
               </a>
@@ -333,29 +327,26 @@ const TifCourseDetail = ({ course }: { course: TifCourse }) => {
               {course.duration} · {course.mode}
             </p>
           </div>
-          <button
-            type="button"
-            onClick={register}
+          <Link
+            to="/contact"
             className="inline-flex items-center gap-2 rounded-xl bg-warm-ivory px-7 py-4 font-mono text-xs font-bold uppercase tracking-wider text-foundation-green transition-all hover:-translate-y-px hover:bg-white"
           >
-            <GraduationCap className="h-4 w-4" /> Register now
-          </button>
+            <MessageCircle className="h-4 w-4" /> Ask a query
+          </Link>
         </Container>
       </section>
 
-      {/* Mobile sticky register bar */}
+      {/* Mobile sticky query bar */}
       <div className="sticky bottom-0 z-30 flex items-center justify-between gap-3 border-t border-subtle-border bg-warm-ivory/95 px-5 py-3 lg:hidden">
         <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-forest-leaf">Admissions open</p>
-        <button
-          type="button"
-          onClick={register}
+        <Link
+          to="/contact"
           className="inline-flex items-center gap-2 rounded-xl bg-foundation-green px-5 py-3 font-mono text-xs font-bold uppercase tracking-wider text-warm-ivory"
         >
-          Register now
-        </button>
+          Ask a query
+        </Link>
       </div>
 
-      <RegisterDialog course={course} open={open} onClose={() => setOpen(false)} />
     </div>
   );
 };
