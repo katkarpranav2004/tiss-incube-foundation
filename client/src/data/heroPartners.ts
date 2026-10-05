@@ -23,6 +23,6 @@ export const HERO_PARTNERS: HeroPartner[] = [
     href: '/partnerships',
     logo: '/partnerships/azisly-logo.png',
   },
-  // TIF's international academic network (same list as the Partnerships page).
-  ...ACADEMIC_PARTNERS.map((p) => ({ name: p.name, tagline: p.place, href: '/partnerships', logo: p.logo })),
+  // TIF's international academic network. Only partners with a logo are shown here; the full list is on the Partnerships page.
+  ...ACADEMIC_PARTNERS.filter((p) => p.logo).map((p) => ({ name: p.name, tagline: p.place, href: '/partnerships', logo: p.logo })),
 ];
