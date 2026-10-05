@@ -8,6 +8,8 @@ export interface LogoPartner {
 
 export interface AcademicPartner {
   name: string;
+  /** Official logo, when we have one (full colour, transparent background). */
+  logo?: string;
   place: string;
   description: string;
 }
@@ -67,9 +69,9 @@ export const INSTITUTIONAL_PARTNERS: LogoPartner[] = [
 ];
 
 export const ACADEMIC_PARTNERS: AcademicPartner[] = [
-  { name: 'University of Strathclyde', place: 'Glasgow, United Kingdom', description: "Institutional partner in TIF's international academic network." },
-  { name: 'Kennesaw State University', place: 'Georgia, United States', description: "Institutional partner in TIF's international academic network." },
-  { name: "King's College", place: 'Kathmandu, Nepal', description: "Institutional partner in TIF's international academic network." },
+  { name: 'University of Strathclyde', logo: '/partners/intl/strathclyde.png', place: 'Glasgow, United Kingdom', description: "Institutional partner in TIF's international academic network." },
+  { name: 'Kennesaw State University', logo: '/partners/intl/kennesaw-state.png', place: 'Georgia, United States', description: "Institutional partner in TIF's international academic network." },
+  { name: "King's College", logo: '/partners/intl/kings-college.png', place: 'Kathmandu, Nepal', description: "Institutional partner in TIF's international academic network." },
   { name: 'University of Colombia', place: 'Colombia', description: "Institutional partner in TIF's international academic network." },
   { name: 'Omsk Incubation Center', place: 'Siberia Region, Russian Federation', description: "Institutional partner in TIF's international academic network." },
 ];

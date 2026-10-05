@@ -128,7 +128,7 @@ const PartnerName = ({ name, logo }: { name: string; logo?: string }) => {
   // Partners with a logo show it full-colour on a small white tile so the original artwork stays readable on the green band.
   if (logo) {
     return (
-      <span className="inline-flex items-center rounded-md bg-white px-2.5 py-1 align-middle shadow-[0_2px_8px_-2px_rgba(0,0,0,0.45)] sm:px-3">
+      <span className="inline-flex items-center rounded-md bg-white px-2.5 py-1 align-middle shadow-[0_2px_8px_-2px_rgba(0,0,0,0.45)] ring-1 ring-ochre-gold/60 sm:px-3">
         <img src={logo} alt={name} className="block h-[19px] w-auto sm:h-[27px]" draggable={false} />
       </span>
     );

@@ -376,7 +376,11 @@ function Academic() {
                 transition={{ duration: 0.6, delay: 0.5 + i * 0.1, ease: EASE }}
                 className="relative flex flex-col items-center rounded-2xl border border-subtle-border bg-white px-5 py-6 text-center transition-transform duration-500 hover:-translate-y-1"
               >
-                <Star className="h-4 w-4 text-ochre-gold" />
+                {p.logo ? (
+                  <img src={p.logo} alt={p.name} loading="lazy" className="h-12 w-auto max-w-[9.5rem] object-contain" />
+                ) : (
+                  <Star className="h-4 w-4 text-ochre-gold" />
+                )}
                 <h3 className="mt-3 font-serif text-lg font-medium leading-snug text-foundation-green">{p.name}</h3>
                 <p className="mt-2 flex items-start justify-center gap-1.5 font-mono text-[10px] font-bold uppercase leading-relaxed tracking-[0.16em] text-[#85650F]">
                   <MapPin className="mt-[1px] h-3 w-3 shrink-0" aria-hidden="true" />
