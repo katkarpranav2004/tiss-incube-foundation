@@ -11,6 +11,8 @@ export const REACH_OUT_URL =
   'https://docs.google.com/forms/d/e/1FAIpQLSdh6Y12LkpMjNVRetQnPYi8HPBeGmgis8siEsYx5dMCSUPyPA/viewform';
 
 export const CONTACT_EMAIL = 'tif@tissincubefoundation.com';
+/** General queries (also the course contact address). */
+export const GENERAL_EMAIL = 'info@tissincubefoundation.com';
 
 /* ---- Certificate Program in AI-Driven Entrepreneurship & Innovation ------
  * "Register now" is a two-step flow: pay first (registration fee or full

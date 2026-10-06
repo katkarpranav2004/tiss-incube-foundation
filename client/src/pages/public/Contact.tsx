@@ -4,7 +4,7 @@ import { MapPin, Mail, Send, CheckCircle } from 'lucide-react';
 import PageHeader from '../../components/PageHeader';
 import { Container, Spinner } from '../../components/ui/Primitives';
 import { api } from '../../lib/api';
-import { CONTACT_EMAIL, REGISTERED_ADDRESS, COMMUNICATION_ADDRESS } from '../../lib/site';
+import { CONTACT_EMAIL, GENERAL_EMAIL, REGISTERED_ADDRESS, COMMUNICATION_ADDRESS } from '../../lib/site';
 
 const Contact = () => {
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
@@ -36,6 +36,10 @@ const Contact = () => {
               <p className="mt-1 text-sm text-slate-600">For applications, please reach out to us at:</p>
               <a href={`mailto:${CONTACT_EMAIL}`} className="mt-1 inline-block font-medium text-brand-dark hover:underline">
                 {CONTACT_EMAIL}
+              </a>
+              <p className="mt-3 text-sm text-slate-600">For general queries and courses:</p>
+              <a href={`mailto:${GENERAL_EMAIL}`} className="mt-1 inline-block font-medium text-brand-dark hover:underline">
+                {GENERAL_EMAIL}
               </a>
             </div>
 
