@@ -1,7 +1,7 @@
-// TIF's published annual reports (public PDFs on tissincubefoundation.com).
+// TIF's published annual reports (PDFs hosted in the site's own storage).
 // Single source for every annual-reports layout so the content never drifts.
 
-const BASE = 'https://tissincubefoundation.com/wp-content/uploads/2025/12';
+const BASE = 'https://wbjsufymrnlewxexojkz.supabase.co/storage/v1/object/public/uploads/reports';
 
 export interface AnnualReport {
   /** Financial year label, e.g. "2024–25". */
@@ -28,7 +28,7 @@ export const ANNUAL_REPORTS: AnnualReport[] = [
     description: 'Operations Audit, Fellowship Accounts & SROI Outcome Assessment.',
     covers: ['Operations audit', 'Fellowship accounts', 'SROI assessment'],
     size: '3.2 MB',
-    url: `${BASE}/Incubation-Centre-Annual-Report-2024-25.pdf`,
+    url: `${BASE}/annual-report-2024-25.pdf`,
     latest: true,
   },
   {
@@ -39,7 +39,7 @@ export const ANNUAL_REPORTS: AnnualReport[] = [
     description: 'Audited Balance Sheets, CSR Disclosures & Grant Utilization.',
     covers: ['Balance sheets', 'CSR disclosures', 'Grant utilization'],
     size: '2.8 MB',
-    url: `${BASE}/TIF-Annual-Report-2023-24.pdf`,
+    url: `${BASE}/annual-report-2023-24.pdf`,
   },
   {
     year: '2022–23',
@@ -49,7 +49,7 @@ export const ANNUAL_REPORTS: AnnualReport[] = [
     description: 'Field Execution Report & Grassroots Beneficiary Verification.',
     covers: ['Field execution', 'Beneficiary verification'],
     size: '2.4 MB',
-    url: `${BASE}/TIF-Annual-Report-2022-23.pdf`,
+    url: `${BASE}/annual-report-2022-23.pdf`,
   },
   {
     year: '2021–22',
@@ -59,7 +59,7 @@ export const ANNUAL_REPORTS: AnnualReport[] = [
     description: 'Inaugural Financial Statements & MCA Statutory Incorporation.',
     covers: ['Financial statements', 'MCA incorporation'],
     size: '1.9 MB',
-    url: `${BASE}/TIF-Annual-Report-2021-22.pdf`,
+    url: `${BASE}/annual-report-2021-22.pdf`,
   },
 ];
 

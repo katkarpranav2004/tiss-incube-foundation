@@ -46,4 +46,4 @@ export const COMMUNICATION_ADDRESS = [
 
 export const HERO_TAGLINE = 'Empowering startups for the next wave of innovation.';
 
-export const ANNUAL_REPORT_SOURCE = 'https://tissincubefoundation.com/wp-content/uploads/2025/12/';
+export const ANNUAL_REPORT_SOURCE = 'https://wbjsufymrnlewxexojkz.supabase.co/storage/v1/object/public/uploads/reports/';

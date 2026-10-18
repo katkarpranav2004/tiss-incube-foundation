@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import logoImage from '../../assets/image.png';
 
-const REPORT_BASE = 'https://tissincubefoundation.com/wp-content/uploads/2025/12';
+const REPORT_BASE = 'https://wbjsufymrnlewxexojkz.supabase.co/storage/v1/object/public/uploads/reports';
 
 const Footer = () => {
   return (
@@ -59,10 +59,10 @@ const Footer = () => {
             <ul className="space-y-2.5 text-xs text-warm-sand/70 font-sans">
               <li className=""><Link className="hover:text-warm-ivory transition-colors" to="/about">Board of Directors</Link></li>
               <li className=""><Link className="hover:text-warm-ivory transition-colors" to="/partnerships">Partnerships</Link></li>
-              <li className=""><a className="hover:text-warm-ivory transition-colors" href={`${REPORT_BASE}/Incubation-Centre-Annual-Report-2024-25.pdf`} target="_blank" rel="noopener noreferrer">Annual Report 2024–25</a></li>
-              <li className=""><a className="hover:text-warm-ivory transition-colors" href={`${REPORT_BASE}/TIF-Annual-Report-2023-24.pdf`} target="_blank" rel="noopener noreferrer">Annual Report 2023–24</a></li>
-              <li className=""><a className="hover:text-warm-ivory transition-colors" href={`${REPORT_BASE}/TIF-Annual-Report-2022-23.pdf`} target="_blank" rel="noopener noreferrer">Annual Report 2022–23</a></li>
-              <li className=""><a className="hover:text-warm-ivory transition-colors" href={`${REPORT_BASE}/TIF-Annual-Report-2021-22.pdf`} target="_blank" rel="noopener noreferrer">Annual Report 2021–22</a></li>
+              <li className=""><a className="hover:text-warm-ivory transition-colors" href={`${REPORT_BASE}/annual-report-2024-25.pdf`} target="_blank" rel="noopener noreferrer">Annual Report 2024–25</a></li>
+              <li className=""><a className="hover:text-warm-ivory transition-colors" href={`${REPORT_BASE}/annual-report-2023-24.pdf`} target="_blank" rel="noopener noreferrer">Annual Report 2023–24</a></li>
+              <li className=""><a className="hover:text-warm-ivory transition-colors" href={`${REPORT_BASE}/annual-report-2022-23.pdf`} target="_blank" rel="noopener noreferrer">Annual Report 2022–23</a></li>
+              <li className=""><a className="hover:text-warm-ivory transition-colors" href={`${REPORT_BASE}/annual-report-2021-22.pdf`} target="_blank" rel="noopener noreferrer">Annual Report 2021–22</a></li>
               <li className=""><Link className="hover:text-warm-ivory transition-colors" to="/events">Annual General Meetings</Link></li>
             </ul>
           </div>

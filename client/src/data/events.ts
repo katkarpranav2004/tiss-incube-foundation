@@ -19,7 +19,7 @@ export const EVENT_STORIES: EventStoryData[] = [
     time: '11:00 AM',
     location:
       'Room No 304, Academic Building 2, Malti & AD Jal Naoroji Campus, Tata Institute of Social Sciences, Deonar Farm Road, Deonar, Mumbai 400 088',
-    image: 'https://tissincubefoundation.com/wp-content/uploads/2025/09/Slide-16_9-47.png',
+    image: '/events/event-agm-2025.png',
     tags: ['Governance', 'AGM'],
     description: [
       'TISS Incube Foundation, an independent not-for-profit company, will hold its Annual General Meeting on the date and time noted above.',
@@ -36,7 +36,7 @@ export const EVENT_STORIES: EventStoryData[] = [
     title: 'TISS Incube Foundation – Conference 2023',
     date: '22 February – 24 June 2023',
     location: 'Online Event',
-    image: 'https://tissincubefoundation.com/wp-content/uploads/2023/06/Conference-2023-Flyer-726x1024.jpg',
+    image: '/events/event-conference-2023.jpg',
     tags: ['Conference'],
     description: [
       'TISS Incube Foundation Conference 2023 — an online gathering of the incubation ecosystem, held across February to June 2023.',
@@ -48,7 +48,7 @@ export const EVENT_STORIES: EventStoryData[] = [
     date: '5 January 2022',
     time: '03:00 PM – 04:30 PM',
     location: 'Online Event',
-    image: 'https://tissincubefoundation.com/wp-content/uploads/2023/02/unnamed.jpg',
+    image: '/events/event-digital-conference.jpg',
     tags: ['Conference', 'Social Entrepreneurship'],
     description: [
       'The Centre for Social Entrepreneurship organised this conference to broaden research in social entrepreneurship.',

@@ -3,7 +3,7 @@ import bcrypt from 'bcryptjs';
 
 const prisma = new PrismaClient();
 
-const REPORT_BASE = 'https://tissincubefoundation.com/wp-content/uploads/2025/12';
+const REPORT_BASE = 'https://wbjsufymrnlewxexojkz.supabase.co/storage/v1/object/public/uploads/reports';
 
 async function main() {
   console.log('Seeding database...');
@@ -55,10 +55,10 @@ async function main() {
 
   // ---- Annual reports (with real PDF links) --------------------------
   const reports = [
-    { title: 'Annual Report 2021-22', year: '2021-22', fileUrl: `${REPORT_BASE}/TIF-Annual-Report-2021-22.pdf` },
-    { title: 'Annual Report 2022-23', year: '2022-23', fileUrl: `${REPORT_BASE}/TIF-Annual-Report-2022-23.pdf` },
-    { title: 'Annual Report 2023-24', year: '2023-24', fileUrl: `${REPORT_BASE}/TIF-Annual-Report-2023-24.pdf` },
-    { title: 'Annual Report 2024-25', year: '2024-25', fileUrl: `${REPORT_BASE}/Incubation-Centre-Annual-Report-2024-25.pdf` },
+    { title: 'Annual Report 2021-22', year: '2021-22', fileUrl: `${REPORT_BASE}/annual-report-2021-22.pdf` },
+    { title: 'Annual Report 2022-23', year: '2022-23', fileUrl: `${REPORT_BASE}/annual-report-2022-23.pdf` },
+    { title: 'Annual Report 2023-24', year: '2023-24', fileUrl: `${REPORT_BASE}/annual-report-2023-24.pdf` },
+    { title: 'Annual Report 2024-25', year: '2024-25', fileUrl: `${REPORT_BASE}/annual-report-2024-25.pdf` },
   ];
 
   if ((await prisma.report.count()) === 0) {

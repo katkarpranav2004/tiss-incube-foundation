@@ -10,7 +10,7 @@ const APPLY_URL =
   'https://docs.google.com/forms/d/e/1FAIpQLSdh6Y12LkpMjNVRetQnPYi8HPBeGmgis8siEsYx5dMCSUPyPA/viewform';
 
 type MenuLink = { name: string; to?: string; href?: string };
-const RB = 'https://tissincubefoundation.com/wp-content/uploads/2025/12';
+const RB = 'https://wbjsufymrnlewxexojkz.supabase.co/storage/v1/object/public/uploads/reports';
 type Promo = { badge: string; title: string; desc: string; cta: string; to?: string; href?: string };
 type NavItem = { name: string; to?: string; mega?: { columns: { heading: string; links: MenuLink[] }[]; promo: Promo } };
 
@@ -27,15 +27,15 @@ const NAV: NavItem[] = [
         {
           heading: 'Reports',
           links: [
-            { name: 'Annual Report 2024–25', href: `${RB}/Incubation-Centre-Annual-Report-2024-25.pdf` },
-            { name: 'Annual Report 2023–24', href: `${RB}/TIF-Annual-Report-2023-24.pdf` },
+            { name: 'Annual Report 2024–25', href: `${RB}/annual-report-2024-25.pdf` },
+            { name: 'Annual Report 2023–24', href: `${RB}/annual-report-2023-24.pdf` },
           ],
         },
         {
           heading: 'Archive',
           links: [
-            { name: 'Annual Report 2022–23', href: `${RB}/TIF-Annual-Report-2022-23.pdf` },
-            { name: 'Annual Report 2021–22', href: `${RB}/TIF-Annual-Report-2021-22.pdf` },
+            { name: 'Annual Report 2022–23', href: `${RB}/annual-report-2022-23.pdf` },
+            { name: 'Annual Report 2021–22', href: `${RB}/annual-report-2021-22.pdf` },
           ],
         },
       ],
