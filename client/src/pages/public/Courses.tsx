@@ -95,17 +95,19 @@ const ComingSoonCard = ({ course, delay }: { course: UpcomingCourse; delay: numb
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true, amount: 0.25 }}
     transition={{ duration: 0.7, delay, ease: EASE }}
-    className="relative flex flex-col overflow-hidden rounded-[24px] border-2 border-dashed border-ochre-gold/50 bg-gradient-to-br from-white to-warm-alabaster p-6 shadow-[0_24px_60px_-44px_rgba(12,35,24,0.45)] sm:p-8"
+    className="relative flex flex-col overflow-hidden rounded-[24px] border-2 border-dashed border-ochre-gold/50 bg-gradient-to-br from-white to-warm-alabaster p-6 shadow-[0_24px_60px_-44px_rgba(12,35,24,0.45)] sm:p-8 lg:row-span-6 lg:grid lg:grid-rows-subgrid"
   >
     <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-ochre-gold/40 bg-ochre-light/25 px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-[#85650F]">
       <Hourglass className="h-3.5 w-3.5" /> Coming soon
     </span>
 
-    <p className="mt-5 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#85650F]">{course.kicker}</p>
-    <h3 className="mt-2 font-serif text-2xl font-bold leading-[1.15] tracking-tight text-foundation-dark sm:text-3xl">{course.title}</h3>
+    <div className="mt-5">
+      <p className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#85650F]">{course.kicker}</p>
+      <h3 className="mt-2 font-serif text-2xl font-bold leading-[1.15] tracking-tight text-foundation-dark sm:text-3xl">{course.title}</h3>
+    </div>
     <p className="mt-2 font-serif text-base italic text-heritage-sage">{course.tagline}</p>
 
-    <div className="mt-4 flex flex-wrap gap-2">
+    <div className="mt-4 flex flex-wrap content-start gap-2">
       {course.topics.map((topic) => (
         <span key={topic} className="rounded-full border border-subtle-border bg-white px-2.5 py-1 text-[11px] font-medium text-foundation-green">
           {topic}
@@ -113,7 +115,7 @@ const ComingSoonCard = ({ course, delay }: { course: UpcomingCourse; delay: numb
       ))}
     </div>
 
-    <dl className="mt-6 grid grid-cols-2 gap-3">
+    <dl className="mt-6 grid grid-cols-2 gap-3 self-start">
       <div className="rounded-2xl border border-subtle-border bg-white px-3.5 py-3">
         <Clock className="h-4 w-4 text-brand-green" />
         <dt className="mt-2 font-mono text-[9.5px] font-bold uppercase tracking-widest text-stone-slate">{course.learningLabel}</dt>
@@ -126,7 +128,7 @@ const ComingSoonCard = ({ course, delay }: { course: UpcomingCourse; delay: numb
       </div>
     </dl>
 
-    <div className="mt-6 flex flex-col gap-4 border-t border-subtle-border pt-5 sm:flex-row sm:items-center sm:justify-between">
+    <div className="mt-6 flex flex-col gap-4 self-end border-t border-subtle-border pt-5 sm:flex-row sm:items-center sm:justify-between">
       <p className="text-sm text-stone-slate">Details and admissions will be announced soon.</p>
       <Link
         to="/contact"
@@ -160,7 +162,7 @@ const Courses = () => {
             <h2 className="font-serif text-2xl font-bold text-foundation-dark sm:text-3xl">More programmes on the way</h2>
             <span className="h-px flex-1 bg-gradient-to-r from-ochre-gold/50 to-transparent" aria-hidden="true" />
           </div>
-          <div className="grid gap-6 lg:grid-cols-2">
+          <div className="grid gap-6 lg:grid-cols-2 lg:gap-y-0">
             {UPCOMING_COURSES.map((c, i) => (
               <ComingSoonCard key={c.slug} course={c} delay={i * 0.1} />
             ))}
