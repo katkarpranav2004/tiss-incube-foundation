@@ -106,12 +106,12 @@ const Home = () => {
 <div>
 <h3 className="text-xl font-serif font-bold text-warm-ivory">Photo Gallery</h3>
 <p className="text-xs sm:text-sm text-warm-sand/80 mt-0.5 font-sans">
-              Highlights from TISS Incube Foundation's National Startup Day, celebrating the founders and student entrepreneurs it supports.
+              Photographs from TISS Incube Foundation's events, ventures, field work and programmes.
             </p>
 </div>
 </div>
-<a className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-brand-green hover:bg-status-verified text-foundation-dark text-xs font-mono font-bold tracking-wider uppercase shrink-0 transition-all shadow-md" href="/national-startup-day">
-<span className="">View Archive Gallery</span>
+<a className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-brand-green hover:bg-status-verified text-foundation-dark text-xs font-mono font-bold tracking-wider uppercase shrink-0 transition-all shadow-md" href="/gallery">
+<span className="">Open the Gallery</span>
 <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
 </a>
 </div>

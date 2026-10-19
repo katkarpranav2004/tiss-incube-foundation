@@ -14,6 +14,9 @@ const Incubatees = lazy(() => import('./pages/public/Incubatees'));
 const IncubateeStory = lazy(() => import('./pages/public/IncubateeStory'));
 const Courses = lazy(() => import('./pages/public/Courses'));
 const Partnerships = lazy(() => import('./pages/public/Partnerships'));
+const Gallery = lazy(() => import('./pages/public/Gallery'));
+const KnowledgeCenter = lazy(() => import('./pages/public/KnowledgeCenter'));
+const KnowledgeArticle = lazy(() => import('./pages/public/KnowledgeArticle'));
 const CourseDetail = lazy(() => import('./pages/public/CourseDetail'));
 const Events = lazy(() => import('./pages/public/Events'));
 const EventDetail = lazy(() => import('./pages/public/EventDetail'));
@@ -40,6 +43,7 @@ const AdminReports = lazy(() => import('./pages/admin/AdminReports'));
 const AdminBoard = lazy(() => import('./pages/admin/AdminBoard'));
 const AdminMentors = lazy(() => import('./pages/admin/AdminMentors'));
 const AdminFaqs = lazy(() => import('./pages/admin/AdminFaqs'));
+const AdminArticles = lazy(() => import('./pages/admin/AdminArticles'));
 const AdminMessages = lazy(() => import('./pages/admin/AdminMessages'));
 
 const queryClient = new QueryClient({
@@ -76,6 +80,9 @@ function App() {
                 <Route path="/courses" element={<Courses />} />
                 <Route path="/courses/:slug" element={<CourseDetail />} />
                 <Route path="/partnerships" element={<Partnerships />} />
+                <Route path="/gallery" element={<Gallery />} />
+                <Route path="/knowledge-center" element={<KnowledgeCenter />} />
+                <Route path="/knowledge-center/:slug" element={<KnowledgeArticle />} />
                 <Route path="/events" element={<Events />} />
                 <Route path="/events/story/:slug" element={<EventStory />} />
                 <Route path="/events/:slug" element={<EventDetail />} />
@@ -103,6 +110,7 @@ function App() {
                 <Route path="board" element={<AdminBoard />} />
                 <Route path="mentors" element={<AdminMentors />} />
                 <Route path="faqs" element={<AdminFaqs />} />
+                <Route path="articles" element={<AdminArticles />} />
                 <Route path="messages" element={<AdminMessages />} />
                 <Route path="*" element={<Navigate to="/admin/dashboard" replace />} />
               </Route>

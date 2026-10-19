@@ -228,7 +228,7 @@ const PortfolioRecognition = () => {
               id={railId}
               role="region"
               aria-label="Recognition timeline"
-              className="prec-rail snap-x snap-mandatory overflow-x-auto overflow-y-hidden pb-8 pt-1"
+              className="prec-rail snap-x snap-mandatory overflow-x-auto overflow-y-hidden pb-6 pt-1"
             >
               <div className="relative w-max px-1">
                 {/* Gold line, drawn in on view */}
@@ -242,7 +242,7 @@ const PortfolioRecognition = () => {
                 />
               <ol className="relative flex gap-5">
                 {YEAR_GROUPS.map((g, gi) => (
-                  <li key={g.year} className="relative w-[16.5rem] shrink-0 snap-start lg:w-[17.5rem]">
+                  <li key={g.year} className="relative shrink-0 snap-start">
                     <div className="flex h-12 items-center">
                       <span className="relative z-10 flex h-4 w-4 items-center justify-center rounded-full border-2 border-ochre-gold bg-warm-ivory" aria-hidden="true">
                         <span className="h-1.5 w-1.5 rounded-full bg-ochre-gold" />
@@ -257,9 +257,9 @@ const PortfolioRecognition = () => {
                       )}
                     </div>
                     <span aria-hidden="true" className="ml-[7px] block h-4 w-px bg-ochre-gold/50" />
-                    <ul className="flex flex-col gap-3">
+                    <ul className="flex items-stretch gap-3">
                       {g.items.map((r, j) => (
-                        <motion.li key={r.award} {...rise(Math.min(gi, 4) * 0.08 + j * 0.07)}>
+                        <motion.li key={r.award} className="w-[16.5rem] shrink-0 lg:w-[17.5rem]" {...rise(Math.min(gi, 4) * 0.08 + j * 0.07)}>
                           <AwardCard r={r} />
                         </motion.li>
                       ))}

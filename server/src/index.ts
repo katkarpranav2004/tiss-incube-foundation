@@ -21,6 +21,7 @@ import { boardMemberRoutes } from './routes/boardMembers';
 import { contactRoutes } from './routes/contact';
 import { dashboardRoutes } from './routes/dashboard';
 import { uploadRoutes } from './routes/upload';
+import { articleRoutes } from './routes/articles';
 
 const app = express();
 // Hosts like Render inject PORT; fall back to SERVER_PORT then 5000 for local.
@@ -86,6 +87,7 @@ app.use('/api/board-members', boardMemberRoutes);
 app.use('/api/contact', contactRoutes);
 app.use('/api/dashboard', dashboardRoutes);
 app.use('/api/upload', uploadRoutes);
+app.use('/api/articles', articleRoutes);
 
 // Health check
 app.get('/api/health', (_req, res) => {

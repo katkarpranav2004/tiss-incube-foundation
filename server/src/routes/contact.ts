@@ -6,6 +6,7 @@ import { validate } from '../middleware/validate';
 import { contactSchema } from '../validators/schemas';
 import { asyncHandler } from '../middleware/errorHandler';
 import { paginationParams } from '../utils/helpers';
+import { sendContactNotification } from '../lib/mailer';
 
 const router = Router();
 
@@ -20,6 +21,14 @@ const contactLimiter = rateLimit({
 // POST /api/contact - Public
 router.post('/', contactLimiter, validate(contactSchema), asyncHandler(async (req, res) => {
   const submission = await prisma.contactSubmission.create({ data: req.body });
+
+  // Also email the enquiry to TIF. The message is already saved, so an email problem never fails the form.
+  try {
+    await sendContactNotification(submission);
+  } catch (err) {
+    console.error('Contact email error:', err instanceof Error ? err.message : err);
+  }
+
   res.status(201).json({ success: true, message: 'Message sent successfully' });
 }));
 

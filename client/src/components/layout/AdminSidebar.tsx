@@ -12,6 +12,7 @@ import {
   HelpCircle,
   LogOut,
   Home,
+  Newspaper,
 } from 'lucide-react';
 import clsx from 'clsx';
 import { useQueryClient } from '@tanstack/react-query';
@@ -28,6 +29,7 @@ const AdminSidebar = () => {
     { name: 'Annual Reports', path: '/admin/reports', icon: <FileText size={20} /> },
     { name: 'Board Members', path: '/admin/board', icon: <UserSquare2 size={20} /> },
     { name: 'Mentors', path: '/admin/mentors', icon: <Users size={20} /> },
+    { name: 'Knowledge Center', path: '/admin/articles', icon: <Newspaper size={20} /> },
     { name: 'FAQs', path: '/admin/faqs', icon: <HelpCircle size={20} /> },
     { name: 'Messages', path: '/admin/messages', icon: <MessageSquare size={20} /> },
   ];

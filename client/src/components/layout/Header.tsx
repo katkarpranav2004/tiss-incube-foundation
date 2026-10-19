@@ -5,12 +5,13 @@ import clsx from 'clsx';
 import { AnimatePresence, LayoutGroup, motion } from 'framer-motion';
 import logoImage from '../../assets/image.png';
 import EyeFollowButton from '../EyeFollowButton';
+import ContactButton from '../contact/ContactButton';
+import ContactDialog from '../contact/ContactDialog';
 
 const APPLY_URL =
   'https://docs.google.com/forms/d/e/1FAIpQLSdh6Y12LkpMjNVRetQnPYi8HPBeGmgis8siEsYx5dMCSUPyPA/viewform';
 
 type MenuLink = { name: string; to?: string; href?: string };
-const RB = 'https://wbjsufymrnlewxexojkz.supabase.co/storage/v1/object/public/uploads/reports';
 type Promo = { badge: string; title: string; desc: string; cta: string; to?: string; href?: string };
 type NavItem = { name: string; to?: string; mega?: { columns: { heading: string; links: MenuLink[] }[]; promo: Promo } };
 
@@ -20,34 +21,8 @@ const NAV: NavItem[] = [
   { name: 'Incubatees', to: '/incubatees' },
   { name: 'Courses', to: '/courses' },
   { name: 'Partnerships', to: '/partnerships' },
-  {
-    name: 'Annual Reports',
-    mega: {
-      columns: [
-        {
-          heading: 'Reports',
-          links: [
-            { name: 'Annual Report 2024–25', href: `${RB}/annual-report-2024-25.pdf` },
-            { name: 'Annual Report 2023–24', href: `${RB}/annual-report-2023-24.pdf` },
-          ],
-        },
-        {
-          heading: 'Archive',
-          links: [
-            { name: 'Annual Report 2022–23', href: `${RB}/annual-report-2022-23.pdf` },
-            { name: 'Annual Report 2021–22', href: `${RB}/annual-report-2021-22.pdf` },
-          ],
-        },
-      ],
-      promo: {
-        badge: 'Transparency',
-        title: 'All Annual Reports',
-        desc: 'Audited disclosures and yearly impact portfolios.',
-        cta: 'View all reports',
-        to: '/annual-reports',
-      },
-    },
-  },
+  { name: 'Gallery', to: '/gallery' },
+  { name: 'Knowledge Center', to: '/knowledge-center' },
   {
     name: 'Incube in Action',
     mega: {
@@ -63,6 +38,7 @@ const NAV: NavItem[] = [
         {
           heading: 'More',
           links: [
+            { name: 'Annual Reports', to: '/annual-reports' },
             { name: 'Verify a Certificate', to: '/certificates' },
             { name: 'Contact', to: '/contact' },
             { name: 'About Us', to: '/about' },
@@ -118,6 +94,7 @@ const Header = () => {
   const [active, setActive] = useState<string | null>(null); // open mega menu
   const [hovered, setHovered] = useState<string | null>(null); // where the thread sits
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [contactOpen, setContactOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
   const headerRef = useRef<HTMLElement>(null);
@@ -218,7 +195,7 @@ const Header = () => {
 
           {/* Center nav */}
           <LayoutGroup id="main-nav">
-            <nav className="hidden items-center gap-8 font-sans xl:flex">
+            <nav className="hidden items-center gap-5 font-sans xl:flex 2xl:gap-8">
               {NAV.map((item) =>
                 item.mega ? (
                   <button
@@ -280,6 +257,7 @@ const Header = () => {
 
           {/* Actions right */}
           <div className="flex items-center gap-3 font-mono text-xs">
+            <ContactButton onClick={() => setContactOpen(true)} />
             <EyeFollowButton text="Verify Certificate" to="/certificates/verify" className="hidden sm:inline-flex" />
             <button
               className="rounded-lg p-2 text-foundation-green transition-colors hover:bg-brand-green/10 xl:hidden"
@@ -433,9 +411,21 @@ const Header = () => {
                   </Link>
                 )
               )}
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  setContactOpen(true);
+                }}
+                className="mt-4 inline-flex items-center justify-center gap-1.5 rounded-lg border border-ochre-gold/60 bg-white px-4 py-3 font-mono text-xs font-bold uppercase tracking-wider text-foundation-green"
+
+              >
+                Contact us
+
+              </button>
               <Link
                 to="/certificates/verify"
-                className="mt-4 inline-flex items-center justify-center gap-1.5 rounded-lg bg-foundation-green px-4 py-3 font-mono text-xs font-bold uppercase tracking-wider text-warm-ivory"
+                className="mt-2 inline-flex items-center justify-center gap-1.5 rounded-lg bg-foundation-green px-4 py-3 font-mono text-xs font-bold uppercase tracking-wider text-warm-ivory"
               >
                 <span className="material-symbols-outlined text-[16px] text-ochre-light">verified</span>
                 Verify Certificate
@@ -444,6 +434,7 @@ const Header = () => {
           </motion.div>
         )}
       </AnimatePresence>
+      <ContactDialog open={contactOpen} onClose={() => setContactOpen(false)} />
     </header>
   );
 };
