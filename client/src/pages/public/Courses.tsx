@@ -1,9 +1,10 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, Award, CalendarDays, Clock, Download, MessageCircle, MonitorPlay, Sparkles, Users } from 'lucide-react';
+import { ArrowRight, Award, CalendarDays, Clock, Download, Hourglass, MapPin, MessageCircle, MonitorPlay, Sparkles, Users } from 'lucide-react';
 import PageHeader from '../../components/PageHeader';
 import { Container } from '../../components/ui/Primitives';
 import { COURSES, type TifCourse } from '../../data/courses';
+import { UPCOMING_COURSES, type UpcomingCourse } from '../../data/upcomingCourses';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -88,6 +89,56 @@ const CourseCard = ({ course }: { course: TifCourse }) => (
   </motion.article>
 );
 
+const ComingSoonCard = ({ course, delay }: { course: UpcomingCourse; delay: number }) => (
+  <motion.article
+    initial={{ opacity: 0, y: 24 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true, amount: 0.25 }}
+    transition={{ duration: 0.7, delay, ease: EASE }}
+    className="relative flex flex-col overflow-hidden rounded-[24px] border-2 border-dashed border-ochre-gold/50 bg-gradient-to-br from-white to-warm-alabaster p-6 shadow-[0_24px_60px_-44px_rgba(12,35,24,0.45)] sm:p-8"
+  >
+    <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-ochre-gold/40 bg-ochre-light/25 px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-[#85650F]">
+      <Hourglass className="h-3.5 w-3.5" /> Coming soon
+    </span>
+
+    <p className="mt-5 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#85650F]">{course.kicker}</p>
+    <h3 className="mt-2 font-serif text-2xl font-bold leading-[1.15] tracking-tight text-foundation-dark sm:text-3xl">{course.title}</h3>
+    <p className="mt-2 font-serif text-base italic text-heritage-sage">{course.tagline}</p>
+
+    <div className="mt-4 flex flex-wrap gap-2">
+      {course.topics.map((topic) => (
+        <span key={topic} className="rounded-full border border-subtle-border bg-white px-2.5 py-1 text-[11px] font-medium text-foundation-green">
+          {topic}
+        </span>
+      ))}
+    </div>
+
+    <dl className="mt-6 grid grid-cols-2 gap-3">
+      <div className="rounded-2xl border border-subtle-border bg-white px-3.5 py-3">
+        <Clock className="h-4 w-4 text-brand-green" />
+        <dt className="mt-2 font-mono text-[9.5px] font-bold uppercase tracking-widest text-stone-slate">{course.learningLabel}</dt>
+        <dd className="mt-0.5 text-sm font-semibold text-foundation-dark">{course.learningHours} hours</dd>
+      </div>
+      <div className="rounded-2xl border border-subtle-border bg-white px-3.5 py-3">
+        <MapPin className="h-4 w-4 text-brand-green" />
+        <dt className="mt-2 font-mono text-[9.5px] font-bold uppercase tracking-widest text-stone-slate">Field work</dt>
+        <dd className="mt-0.5 text-sm font-semibold text-foundation-dark">{course.fieldWorkHours} hours</dd>
+      </div>
+    </dl>
+
+    <div className="mt-6 flex flex-col gap-4 border-t border-subtle-border pt-5 sm:flex-row sm:items-center sm:justify-between">
+      <p className="text-sm text-stone-slate">Details and admissions will be announced soon.</p>
+      <Link
+        to="/contact"
+        className="inline-flex w-fit items-center gap-2 rounded-xl border border-forest-leaf/30 bg-white px-5 py-3 font-mono text-xs font-bold uppercase tracking-wider text-forest-leaf transition-colors hover:border-forest-leaf/60 hover:bg-brand-green/10"
+      >
+        <MessageCircle className="h-4 w-4" />
+        Ask a query
+      </Link>
+    </div>
+  </motion.article>
+);
+
 const Courses = () => {
   return (
     <div>
@@ -104,7 +155,19 @@ const Courses = () => {
           ))}
         </div>
 
-        <p className="mt-8 flex flex-wrap items-center justify-center gap-2 text-center text-sm text-stone-slate">
+        <div className="mt-14">
+          <div className="mb-6 flex items-center gap-3">
+            <h2 className="font-serif text-2xl font-bold text-foundation-dark sm:text-3xl">More programmes on the way</h2>
+            <span className="h-px flex-1 bg-gradient-to-r from-ochre-gold/50 to-transparent" aria-hidden="true" />
+          </div>
+          <div className="grid gap-6 lg:grid-cols-2">
+            {UPCOMING_COURSES.map((c, i) => (
+              <ComingSoonCard key={c.slug} course={c} delay={i * 0.1} />
+            ))}
+          </div>
+        </div>
+
+        <p className="mt-12 flex flex-wrap items-center justify-center gap-2 text-center text-sm text-stone-slate">
           Want the full picture first?
           <a
             href={COURSES[0].brochure}
