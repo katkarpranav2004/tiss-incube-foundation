@@ -58,6 +58,19 @@ Commit the generated `prisma/migrations/` folder — Render replays it with `mig
 - [ ] `npm audit` clean on client + server.
 - [ ] Supabase automatic backups enabled (paid tier for real data).
 
+## 7. Supabase Data API is locked down (do not undo)
+
+The app reaches the database only through Prisma, as the owner role (which ignores row-level security).
+Migration  turns on RLS for every table in  and removes the
+ /  rights, so the Supabase Data API (supabase-js / PostgREST) cannot read or change
+any table even with the public anon key. From 30 Oct 2026 Supabase also stops auto-granting API access to new
+tables, so **do not add ** to migrations.
+
+**Every new table needs this line in the migration that creates it** (Prisma does not add it):
+
+\
+Optional extra safety: Supabase dashboard > Integrations > Data API > turn the Data API off, since nothing uses it.
+
 ## Local development
 
 Uploads fall back to local `./uploads` when `SUPABASE_*` is unset. The DB is now
