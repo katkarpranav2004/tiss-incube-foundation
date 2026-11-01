@@ -16,12 +16,10 @@ type Promo = { badge: string; title: string; desc: string; cta: string; to?: str
 type NavItem = { name: string; to?: string; mega?: { columns: { heading: string; links: MenuLink[] }[]; promo: Promo } };
 
 const NAV: NavItem[] = [
-  { name: 'Home', to: '/' },
   { name: 'About', to: '/about' },
   { name: 'Incubatees', to: '/incubatees' },
   { name: 'Courses', to: '/courses' },
   { name: 'Partnerships', to: '/partnerships' },
-  { name: 'Gallery', to: '/gallery' },
   { name: 'Knowledge Center', to: '/knowledge-center' },
   {
     name: 'Incube in Action',
@@ -33,6 +31,7 @@ const NAV: NavItem[] = [
             { name: 'Incube in Action', to: '/incube-in-action' },
             { name: 'National Startup Day', to: '/national-startup-day' },
             { name: 'Events', to: '/events' },
+            { name: 'Gallery', to: '/gallery' },
           ],
         },
         {
@@ -195,7 +194,7 @@ const Header = () => {
 
           {/* Center nav */}
           <LayoutGroup id="main-nav">
-            <nav className="hidden items-center gap-5 font-sans xl:flex 2xl:gap-8">
+            <nav className="hidden items-center gap-6 font-sans xl:flex 2xl:gap-8">
               {NAV.map((item) =>
                 item.mega ? (
                   <button
@@ -376,6 +375,19 @@ const Header = () => {
             className="overflow-hidden border-t border-ochre-gold/25 bg-gradient-to-b from-warm-ivory to-warm-alabaster xl:hidden"
           >
             <nav className="flex max-h-[calc(100dvh-5rem)] flex-col gap-1 overflow-y-auto overscroll-contain px-6 py-4">
+              <Link
+                to="/"
+                aria-current={location.pathname === '/' ? 'page' : undefined}
+                className={clsx(
+                  'flex items-center gap-2 border-b border-subtle-border py-2 font-serif text-base font-semibold',
+                  location.pathname === '/' ? 'text-foundation-green' : 'text-foundation-dark/80'
+                )}
+              >
+                {location.pathname === '/' && (
+                  <span className="h-1.5 w-1.5 rounded-full bg-ochre-gold shadow-[0_0_8px_rgba(197,155,39,0.9)]" />
+                )}
+                Home
+              </Link>
               {NAV.map((item) =>
                 item.mega ? (
                   <div key={item.name} className="py-2">
