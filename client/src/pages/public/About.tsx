@@ -1,5 +1,4 @@
 import AboutChapters from '../../components/about/AboutChapters';
-import CompanyDetails from '../../components/about/CompanyDetails';
 import BoardGrid from '../../components/BoardGrid';
 import CountUp from '../../components/CountUp';
 import { Section, SectionHeading } from '../../components/ui/Primitives';
@@ -8,7 +7,6 @@ const About = () => {
   return (
     <div>
       <AboutChapters />
-      <CompanyDetails />
 
       <Section tone="alt">
         <SectionHeading

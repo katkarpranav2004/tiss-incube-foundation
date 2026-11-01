@@ -17,6 +17,7 @@ type NavItem = { name: string; to?: string; mega?: { columns: { heading: string;
 
 const NAV: NavItem[] = [
   { name: 'About', to: '/about' },
+  { name: 'Company Details', to: '/company-details' },
   { name: 'Incubatees', to: '/incubatees' },
   { name: 'Courses', to: '/courses' },
   { name: 'Partnerships', to: '/partnerships' },
@@ -179,7 +180,7 @@ const Header = () => {
       </div>
 
       <div className="relative" onMouseLeave={closeAll}>
-        <div className="flex h-20 w-full items-center justify-between px-6 lg:px-12">
+        <div className="flex h-20 w-full items-center justify-between gap-3 px-6 lg:px-12 xl:px-6 min-[1400px]:px-12">
           {/* Logo left */}
           <Link aria-label="TISS Incube Foundation Home" className="group shrink-0" to="/" onClick={scrollTop}>
             <img
@@ -194,7 +195,7 @@ const Header = () => {
 
           {/* Center nav */}
           <LayoutGroup id="main-nav">
-            <nav className="hidden items-center gap-6 font-sans xl:flex 2xl:gap-8">
+            <nav className="hidden items-center gap-3 font-sans xl:flex min-[1400px]:gap-6 2xl:gap-8 [&>*]:text-[14px] min-[1400px]:[&>*]:text-[14.5px]">
               {NAV.map((item) =>
                 item.mega ? (
                   <button
@@ -257,7 +258,11 @@ const Header = () => {
           {/* Actions right */}
           <div className="flex items-center gap-3 font-mono text-xs">
             <ContactButton onClick={() => setContactOpen(true)} />
-            <EyeFollowButton text="Verify Certificate" to="/certificates/verify" className="hidden sm:inline-flex" />
+            <EyeFollowButton
+              text="Verify Certificate"
+              to="/certificates/verify"
+              className="hidden whitespace-nowrap sm:inline-flex xl:gap-3 xl:px-4 min-[1400px]:gap-4 min-[1400px]:px-6"
+            />
             <button
               className="rounded-lg p-2 text-foundation-green transition-colors hover:bg-brand-green/10 xl:hidden"
               aria-label="Toggle menu"

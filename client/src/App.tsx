@@ -10,6 +10,7 @@ import Home from './pages/public/Home';
 
 // Public secondary pages — code-split.
 const About = lazy(() => import('./pages/public/About'));
+const CompanyDetails = lazy(() => import('./pages/public/CompanyDetails'));
 const Incubatees = lazy(() => import('./pages/public/Incubatees'));
 const IncubateeStory = lazy(() => import('./pages/public/IncubateeStory'));
 const Courses = lazy(() => import('./pages/public/Courses'));
@@ -73,6 +74,7 @@ function App() {
               <Route element={<PublicLayout />}>
                 <Route path="/" element={<Home />} />
                 <Route path="/about" element={<About />} />
+                <Route path="/company-details" element={<CompanyDetails />} />
                 <Route path="/incubatees" element={<Incubatees />} />
                 <Route path="/incubatees/:slug" element={<IncubateeStory />} />
                 {HeroLab && <Route path="/hero-lab" element={<HeroLab />} />}

@@ -196,7 +196,7 @@ const DirectorCard = ({ d, i }: { d: FoundingDirector; i: number }) => (
     </div>
 
     <p className="mt-8 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-ochre-light">{d.role}</p>
-    <h4 className="mt-2 font-serif text-2xl font-bold text-warm-ivory sm:text-[1.7rem]">{d.name}</h4>
+    <h3 className="mt-2 font-serif text-2xl font-bold text-warm-ivory sm:text-[1.7rem]">{d.name}</h3>
     <span className="mt-3 h-px w-12 bg-ochre-gold/60" aria-hidden="true" />
     <p className="mt-3 max-w-sm font-sans text-sm leading-relaxed text-warm-sand/80">{d.detail}</p>
 
@@ -224,7 +224,7 @@ const FoundingDirectors = () => (
     <div className="relative">
       <div className="text-center">
         <p className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-brand-green">Founding directors</p>
-        <h3 className="mt-3 font-serif text-3xl font-bold tracking-tight text-warm-ivory sm:text-4xl">The founders on record</h3>
+        <h2 className="mt-3 font-serif text-3xl font-bold tracking-tight text-warm-ivory sm:text-4xl">The founders on record</h2>
         <p className="mx-auto mt-3 max-w-xl font-sans text-sm leading-relaxed text-warm-sand/70">
           The directors who founded TISS Incube Foundation and continue to guide its work.
         </p>
@@ -252,18 +252,32 @@ const CompanyDetails = () => {
   }, []);
 
   return (
-    <section className="w-full border-b border-subtle-border bg-warm-alabaster py-16 sm:py-20" aria-labelledby="company-details-heading">
+    <div className="bg-warm-alabaster">
+      <section className="relative overflow-hidden border-b border-subtle-border bg-warm-ivory pb-12 pt-32 sm:pt-36">
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{ backgroundImage: 'radial-gradient(rgba(19,51,36,0.07) 1px, transparent 1px)', backgroundSize: '22px 22px' }}
+          aria-hidden="true"
+        />
+        <div className="relative mx-auto max-w-7xl px-6 lg:px-12">
+          <p className="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-[#85650F]">
+            <span className="h-2 w-2 rounded-full bg-brand-green" /> Company details
+          </p>
+          <h1 className="mt-4 max-w-3xl font-serif text-4xl font-bold tracking-tight text-foundation-dark sm:text-5xl">TISS Incube Foundation</h1>
+          <p className="mt-4 max-w-2xl font-sans text-base leading-relaxed text-stone-slate">
+            The foundation&rsquo;s legal registration, company documents and founding directors.
+          </p>
+        </div>
+      </section>
+
+      <section className="py-14 sm:py-16" aria-labelledby="company-details-heading">
       <div className="mx-auto max-w-7xl px-6 lg:px-12">
         <div className="max-w-2xl">
-          <div className="flex items-center gap-2">
-            <span className="h-2.5 w-2.5 rounded-full bg-brand-green" />
-            <span className="font-mono text-xs font-bold uppercase tracking-widest text-foundation-green">Company details</span>
-          </div>
-          <h2 id="company-details-heading" className="mt-3 font-serif text-3xl font-bold tracking-tight text-foundation-dark sm:text-4xl">
+          <h2 id="company-details-heading" className="font-serif text-3xl font-bold tracking-tight text-foundation-dark sm:text-4xl">
             Legal registration &amp; documents
           </h2>
           <p className="mt-3 font-sans text-sm leading-relaxed text-stone-slate sm:text-base">
-            TISS Incube Foundation&rsquo;s legal registration details and company documents, issued by the Government of India.
+            Registration details and the Certificate of Incorporation issued by the Government of India. Click the certificate to view it in full.
           </p>
         </div>
 
@@ -305,9 +319,10 @@ const CompanyDetails = () => {
 
         <FoundingDirectors />
       </div>
+      </section>
 
       <AnimatePresence>{open && <DocViewer key={open.id} doc={open} onClose={close} />}</AnimatePresence>
-    </section>
+    </div>
   );
 };
 
