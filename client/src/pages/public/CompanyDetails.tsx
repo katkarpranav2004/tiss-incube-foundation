@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Building2, CalendarDays, Eye, FileCheck2, Hash, Landmark, MapPin, ShieldCheck, X } from 'lucide-react';
 import logoImage from '../../assets/image.png';
+import CompanyHero from '../../components/company/CompanyHero';
 import { COMPANY_DOCS, COMPANY_FACTS, FOUNDING_DIRECTORS, type CompanyDoc, type FoundingDirector } from '../../data/companyDocs';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -253,22 +254,7 @@ const CompanyDetails = () => {
 
   return (
     <div className="bg-warm-alabaster">
-      <section className="relative overflow-hidden border-b border-subtle-border bg-warm-ivory pb-12 pt-32 sm:pt-36">
-        <div
-          className="pointer-events-none absolute inset-0"
-          style={{ backgroundImage: 'radial-gradient(rgba(19,51,36,0.07) 1px, transparent 1px)', backgroundSize: '22px 22px' }}
-          aria-hidden="true"
-        />
-        <div className="relative mx-auto max-w-7xl px-6 lg:px-12">
-          <p className="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-[#85650F]">
-            <span className="h-2 w-2 rounded-full bg-brand-green" /> Company details
-          </p>
-          <h1 className="mt-4 max-w-3xl font-serif text-4xl font-bold tracking-tight text-foundation-dark sm:text-5xl">TISS Incube Foundation</h1>
-          <p className="mt-4 max-w-2xl font-sans text-base leading-relaxed text-stone-slate">
-            The foundation&rsquo;s legal registration, company documents and founding directors.
-          </p>
-        </div>
-      </section>
+      <CompanyHero />
 
       <section className="py-14 sm:py-16" aria-labelledby="company-details-heading">
       <div className="mx-auto max-w-7xl px-6 lg:px-12">
