@@ -84,7 +84,7 @@ const DocViewer = ({ doc, onClose }: { doc: CompanyDoc; onClose: () => void }) =
             </div>
           ))}
           <p className="pb-4 text-center font-mono text-[10px] uppercase tracking-widest text-warm-sand/50">
-            Shown for verification only · TISS Incube Foundation
+            Official company document · TISS Incube Foundation
           </p>
         </div>
       </div>
@@ -260,10 +260,10 @@ const CompanyDetails = () => {
             <span className="font-mono text-xs font-bold uppercase tracking-widest text-foundation-green">Company details</span>
           </div>
           <h2 id="company-details-heading" className="mt-3 font-serif text-3xl font-bold tracking-tight text-foundation-dark sm:text-4xl">
-            Registered, recognised and accountable
+            Legal registration &amp; documents
           </h2>
           <p className="mt-3 font-sans text-sm leading-relaxed text-stone-slate sm:text-base">
-            TISS Incube Foundation&rsquo;s official registration details and documents, for anyone who wants to verify them.
+            TISS Incube Foundation&rsquo;s legal registration details and company documents, issued by the Government of India.
           </p>
         </div>
 
