@@ -46,7 +46,7 @@ const CourseCard = ({ course }: { course: TifCourse }) => (
 
       <dl className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {[
-          { icon: CalendarDays, label: 'Duration', value: course.duration },
+          { icon: CalendarDays, label: course.durationLabel ?? 'Duration', value: course.duration },
           { icon: MonitorPlay, label: 'Mode', value: course.mode },
           { icon: Clock, label: 'Certified', value: `${course.hours.total} hours` },
           { icon: Award, label: 'Outcome', value: 'Certificate' },
@@ -59,10 +59,11 @@ const CourseCard = ({ course }: { course: TifCourse }) => (
         ))}
       </dl>
 
-      <p className="mt-5 flex items-center gap-2 text-sm text-stone-slate">
-        <Users className="h-4 w-4 text-brand-green" />
+      <p className="mt-5 flex items-start gap-2 text-sm text-stone-slate">
+        <Users className="mt-0.5 h-4 w-4 shrink-0 text-brand-green" />
         <span>
-          <span className="font-semibold text-foundation-dark">Eligibility:</span> {course.eligibility}
+          <span className="font-semibold text-foundation-dark">{course.eligibility ? 'Eligibility:' : 'Who it’s for:'}</span>{' '}
+          {course.eligibility ?? course.audience}
         </span>
       </p>
 
@@ -169,16 +170,19 @@ const Courses = () => {
           </div>
         </div>
 
-        <p className="mt-12 flex flex-wrap items-center justify-center gap-2 text-center text-sm text-stone-slate">
-          Want the full picture first?
-          <a
-            href={COURSES[0].brochure}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 font-semibold text-foundation-green hover:underline"
-          >
-            <Download className="h-4 w-4" /> Download the brochure (PDF)
-          </a>
+        <p className="mt-12 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-center text-sm text-stone-slate">
+          Want the full picture first? Download the brochures:
+          {COURSES.map((c) => (
+            <a
+              key={c.slug}
+              href={c.brochure}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 font-semibold text-foundation-green hover:underline"
+            >
+              <Download className="h-4 w-4" /> {c.title} (PDF)
+            </a>
+          ))}
         </p>
       </Container>
 

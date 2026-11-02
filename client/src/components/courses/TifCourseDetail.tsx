@@ -94,24 +94,59 @@ const TifCourseDetail = ({ course }: { course: TifCourse }) => {
                 return (
                   <motion.li
                     key={m.title}
-                    {...reveal(i)}
-                    className="group flex gap-4 rounded-2xl border border-subtle-border bg-white p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-green/35 hover:shadow-[0_18px_40px_-26px_rgba(19,51,36,0.45)]"
+                    {...reveal(i % 4)}
+                    className={`group flex gap-4 rounded-2xl border bg-white p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-green/35 hover:shadow-[0_18px_40px_-26px_rgba(19,51,36,0.45)] ${
+                      m.capstone ? 'border-ochre-gold/50 sm:col-span-2' : 'border-subtle-border'
+                    }`}
                   >
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-foundation-green font-serif text-lg font-bold text-warm-ivory">
+                    <span
+                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl font-serif text-lg font-bold ${
+                        m.capstone ? 'bg-ochre-gold text-foundation-dark' : 'bg-foundation-green text-warm-ivory'
+                      }`}
+                    >
                       {String(i + 1).padStart(2, '0')}
                     </span>
-                    <div>
-                      <p className="flex items-center gap-2 font-semibold text-foundation-dark">
-                        <Icon className="h-4 w-4 text-brand-green" /> {m.title}
+                    <div className="min-w-0">
+                      <p className="flex items-start gap-2 font-semibold leading-snug text-foundation-dark">
+                        <Icon className="mt-0.5 h-4 w-4 shrink-0 text-brand-green" /> <span>{m.title}</span>
                       </p>
-                      <p className="mt-1 text-sm leading-relaxed text-stone-slate">{m.text}</p>
+                      {(m.hours || m.tag) && (
+                        <p className="mt-1.5 flex flex-wrap gap-1.5">
+                          {m.hours ? (
+                            <span className="rounded-md bg-warm-alabaster px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-heritage-sage">
+                              {m.hours} hrs
+                            </span>
+                          ) : null}
+                          {m.tag ? (
+                            <span className="rounded-md bg-ochre-light/40 px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#85650F]">
+                              {m.tag}
+                            </span>
+                          ) : null}
+                        </p>
+                      )}
+                      <p className="mt-1.5 text-sm leading-relaxed text-stone-slate">{m.text}</p>
+                      {m.topics && m.topics.length > 0 && (
+                        <ul className={`mt-3 space-y-1.5 border-t border-subtle-border pt-3 text-[13px] leading-snug text-foundation-dark/85 ${m.capstone ? 'sm:grid sm:grid-cols-2 sm:gap-x-6 sm:space-y-0 sm:gap-y-1.5' : ''}`}>
+                          {m.topics.map((t) => (
+                            <li key={t} className="flex items-start gap-2">
+                              <span aria-hidden="true" className="mt-[6px] h-1.5 w-1.5 shrink-0 rounded-full bg-brand-green" />
+                              {t}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                      {m.outcome && (
+                        <p className="mt-3 rounded-lg bg-brand-green/[0.07] px-3 py-2 text-[12.5px] leading-snug text-forest-leaf">
+                          <span className="font-semibold">Outcome:</span> {m.outcome}
+                        </p>
+                      )}
                     </div>
                   </motion.li>
                 );
               })}
             </ol>
             <div className="mt-5 rounded-2xl border border-dashed border-brand-green/35 bg-white/70 p-5">
-              <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-stone-slate">Tools you’ll work with</p>
+              <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-stone-slate">{course.toolsLabel ?? 'Tools you’ll work with'}</p>
               <div className="mt-3 flex flex-wrap gap-2">
                 {course.tools.map((t) => (
                   <span key={t} className="rounded-lg border border-subtle-border bg-warm-ivory px-3 py-1.5 text-sm font-semibold text-foundation-dark">
@@ -122,16 +157,16 @@ const TifCourseDetail = ({ course }: { course: TifCourse }) => {
             </div>
           </Block>
 
-          <Block kicker="AI-enhanced learning" title={<>Learn it. Prove it. Get certified.</>}>
+          <Block kicker={course.format?.kicker ?? 'AI-enhanced learning'} title={<>Learn it. Prove it. Get certified.</>}>
             <div className="grid gap-3 sm:grid-cols-3">
-              {course.assessment.map((a, i) => {
+              {(course.format?.cards ?? course.assessment.map((a) => ({ value: `${a.hours} hrs`, title: a.title, text: a.text }))).map((a, i) => {
                 const Icon = ASSESS_ICONS[i % ASSESS_ICONS.length];
                 return (
                   <motion.div key={a.title} {...reveal(i)} className="rounded-2xl border border-subtle-border bg-white p-5 text-center">
                     <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-brand-green/10">
                       <Icon className="h-5 w-5 text-foundation-green" />
                     </span>
-                    <p className="mt-3 font-serif text-3xl font-bold text-foundation-dark">{a.hours} hrs</p>
+                    <p className="mt-3 font-serif text-3xl font-bold text-foundation-dark">{a.value}</p>
                     <p className="font-semibold text-foundation-dark">{a.title}</p>
                     <p className="mt-1 text-sm text-stone-slate">{a.text}</p>
                   </motion.div>
@@ -146,7 +181,7 @@ const TifCourseDetail = ({ course }: { course: TifCourse }) => {
               <span className="px-2 text-2xl text-ochre-light">+</span>
               <div>
                 <p className="font-serif text-3xl font-bold sm:text-4xl">{course.hours.proving}</p>
-                <p className="font-mono text-[9.5px] uppercase tracking-widest text-warm-ivory/70">Hours proving it</p>
+                <p className="font-mono text-[9.5px] uppercase tracking-widest text-warm-ivory/70">{course.provingLabel ?? 'Hours proving it'}</p>
               </div>
               <span className="px-2 text-2xl text-ochre-light">=</span>
               <div>
@@ -156,7 +191,17 @@ const TifCourseDetail = ({ course }: { course: TifCourse }) => {
             </div>
           </Block>
 
-          <Block kicker="Why this program" title="Why choose this program?">
+          <Block kicker={course.whyKicker ?? 'Why this program'} title={course.whyTitle ?? 'Why choose this program?'}>
+            {course.stats && course.stats.length > 0 && (
+              <div className="mb-3 grid gap-3 sm:grid-cols-3">
+                {course.stats.map((s, i) => (
+                  <motion.div key={s.label} {...reveal(i)} className="rounded-2xl bg-foundation-green p-5 text-warm-ivory">
+                    <p className="font-serif text-3xl font-bold text-ochre-light">{s.value}</p>
+                    <p className="mt-1 text-sm text-warm-ivory/80">{s.label}</p>
+                  </motion.div>
+                ))}
+              </div>
+            )}
             <div className="grid gap-3 sm:grid-cols-2">
               {course.why.map((w, i) => {
                 const Icon = WHY_ICONS[i % WHY_ICONS.length];
@@ -182,20 +227,41 @@ const TifCourseDetail = ({ course }: { course: TifCourse }) => {
                 );
               })}
             </div>
+            {course.statsSource && <p className="mt-3 text-xs text-stone-slate">{course.statsSource}</p>}
           </Block>
+
+          {course.careers && course.careers.length > 0 && (
+            <Block kicker="Your professional edge" title="Career pathways">
+              <p className="max-w-2xl text-[15px] leading-relaxed text-stone-slate">
+                Skills from this programme map directly to the roles organisations are hiring for as CSR and ESG move to the centre of business.
+              </p>
+              <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {course.careers.map((c, i) => (
+                  <motion.li key={c} {...reveal(i)} className="flex items-center gap-3 rounded-2xl border border-subtle-border bg-white p-4">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-green/10">
+                      <Briefcase className="h-[18px] w-[18px] text-foundation-green" />
+                    </span>
+                    <span className="font-semibold leading-snug text-foundation-dark">{c}</span>
+                  </motion.li>
+                ))}
+              </ul>
+            </Block>
+          )}
 
           <Block kicker="Who should enrol" title="Is this program for you?">
             <div className="grid gap-3 sm:grid-cols-2">
-              <div className="rounded-2xl border border-subtle-border bg-white p-5">
+              <div className={`rounded-2xl border border-subtle-border bg-white p-5 ${course.eligibilityShort ? '' : 'sm:col-span-2'}`}>
                 <GraduationCap className="h-6 w-6 text-foundation-green" />
                 <p className="mt-3 font-semibold text-foundation-dark">Who it’s for</p>
                 <p className="mt-1 text-sm leading-relaxed text-stone-slate">{course.audience}</p>
               </div>
-              <div className="rounded-2xl border border-ochre-gold/40 bg-ochre-light/20 p-5">
-                <BadgeCheck className="h-6 w-6 text-[#85650F]" />
-                <p className="mt-3 font-semibold text-foundation-dark">Eligibility criteria</p>
-                <p className="mt-1 font-serif text-xl font-semibold text-foundation-dark">Pursuing UG or PG</p>
-              </div>
+              {course.eligibilityShort && (
+                <div className="rounded-2xl border border-ochre-gold/40 bg-ochre-light/20 p-5">
+                  <BadgeCheck className="h-6 w-6 text-[#85650F]" />
+                  <p className="mt-3 font-semibold text-foundation-dark">Eligibility criteria</p>
+                  <p className="mt-1 font-serif text-xl font-semibold text-foundation-dark">{course.eligibilityShort}</p>
+                </div>
+              )}
             </div>
           </Block>
 
@@ -215,21 +281,25 @@ const TifCourseDetail = ({ course }: { course: TifCourse }) => {
                 </motion.div>
               ))}
             </div>
-            <p className="mt-8 font-mono text-[10.5px] font-bold uppercase tracking-[0.2em] text-[#85650F]">Guest mentors · industry leaders</p>
-            <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
-              {course.guestMentors.map((m, i) => (
-                <motion.div key={m.name} {...reveal(i)} className="rounded-2xl border border-subtle-border bg-white p-5 text-center">
-                  <img src={m.photo} alt={m.name} loading="lazy" className="mx-auto h-20 w-20 rounded-full object-cover ring-4 ring-brand-green/15" />
-                  <p className="mt-3 font-semibold text-foundation-dark">{m.name}</p>
-                  <p className="text-sm text-stone-slate">
-                    {m.role}, <span className="font-semibold text-forest-leaf">{m.org}</span>
-                  </p>
-                </motion.div>
-              ))}
-            </div>
+            {course.guestMentors.length > 0 && (
+              <>
+                <p className="mt-8 font-mono text-[10.5px] font-bold uppercase tracking-[0.2em] text-[#85650F]">Guest mentors · industry leaders</p>
+                <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                  {course.guestMentors.map((m, i) => (
+                    <motion.div key={m.name} {...reveal(i)} className="rounded-2xl border border-subtle-border bg-white p-5 text-center">
+                      <img src={m.photo} alt={m.name} loading="lazy" className="mx-auto h-20 w-20 rounded-full object-cover ring-4 ring-brand-green/15" />
+                      <p className="mt-3 font-semibold text-foundation-dark">{m.name}</p>
+                      <p className="text-sm text-stone-slate">
+                        {m.role}, <span className="font-semibold text-forest-leaf">{m.org}</span>
+                      </p>
+                    </motion.div>
+                  ))}
+                </div>
+              </>
+            )}
           </Block>
 
-          <Block kicker="Your credentials" title="Learn. Apply. Get recognised.">
+          <Block kicker="Your credentials" title={course.credentialsTitle ?? 'Learn. Apply. Get recognised.'}>
             <div className="grid items-center gap-6 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
               <img src={course.certificate} alt="Sample TIF certificate for the program" loading="lazy" className="w-full rounded-2xl border border-subtle-border bg-white p-2 shadow-[0_24px_50px_-30px_rgba(12,35,24,0.5)]" />
               <div>
@@ -237,15 +307,19 @@ const TifCourseDetail = ({ course }: { course: TifCourse }) => {
                   Complete the program and receive a bilingual certificate from TISS Incube Foundation, signed by the MD and CEO, with your batch,
                   duration, grade and a unique certificate number you can verify online.
                 </p>
-                <p className="mt-6 font-mono text-[10.5px] font-bold uppercase tracking-widest text-stone-slate">Plus a TIF merchandise kit</p>
-                <div className="mt-3 grid grid-cols-3 gap-3">
-                  {course.merch.map((m) => (
-                    <div key={m.name} className="rounded-2xl border border-subtle-border bg-white p-3 text-center">
-                      <img src={m.image} alt={`TIF ${m.name}`} loading="lazy" className="mx-auto h-20 w-full object-contain" />
-                      <p className="mt-2 text-xs font-semibold text-foundation-dark">{m.name}</p>
+                {course.merch.length > 0 && (
+                  <>
+                    <p className="mt-6 font-mono text-[10.5px] font-bold uppercase tracking-widest text-stone-slate">Plus a TIF merchandise kit</p>
+                    <div className="mt-3 grid grid-cols-3 gap-3">
+                      {course.merch.map((m) => (
+                        <div key={m.name} className="rounded-2xl border border-subtle-border bg-white p-3 text-center">
+                          <img src={m.image} alt={`TIF ${m.name}`} loading="lazy" className="mx-auto h-20 w-full object-contain" />
+                          <p className="mt-2 text-xs font-semibold text-foundation-dark">{m.name}</p>
+                        </div>
+                      ))}
                     </div>
-                  ))}
-                </div>
+                  </>
+                )}
               </div>
             </div>
           </Block>
@@ -281,11 +355,16 @@ const TifCourseDetail = ({ course }: { course: TifCourse }) => {
             <div className="p-6">
               <ul className="space-y-2.5 text-sm text-foundation-dark">
                 {[
-                  { icon: CalendarDays, t: `${course.duration}, ${course.mode.toLowerCase()}` },
+                  // A course described by its structure ("9 Modules") already lists its modules below.
+                  { icon: CalendarDays, t: course.durationLabel ? course.mode : `${course.duration}, ${course.mode.toLowerCase()}` },
                   { icon: Clock, t: `${course.hours.total} certified hours` },
-                  { icon: MonitorPlay, t: `${course.modules.length} modules · ${course.tools.length} AI & analytics tools` },
+                  {
+                    icon: MonitorPlay,
+                    t: `${course.modules.length} modules · ${course.tools.length} ${course.toolsLabel ? 'frameworks & tools' : 'AI & analytics tools'}`,
+                  },
                   { icon: Award, t: 'Verifiable TIF certificate' },
-                  { icon: Sparkles, t: 'Merchandise kit included' },
+                  ...(course.merch.length > 0 ? [{ icon: Sparkles, t: 'Merchandise kit included' }] : []),
+                  ...(course.feeNotes ?? []).map((t) => ({ icon: Sparkles, t })),
                 ].map(({ icon: Icon, t }) => (
                   <li key={t} className="flex items-center gap-2.5">
                     <Icon className="h-4 w-4 shrink-0 text-brand-green" /> {t}
@@ -322,7 +401,7 @@ const TifCourseDetail = ({ course }: { course: TifCourse }) => {
         <Container className="flex flex-col items-center gap-5 py-14 text-center text-warm-ivory md:flex-row md:justify-between md:text-left">
           <div>
             <p className="font-mono text-[10.5px] font-bold uppercase tracking-widest text-ochre-light">A brighter tomorrow, together</p>
-            <h2 className="mt-2 font-serif text-3xl font-bold">Ready to build for what’s next?</h2>
+            <h2 className="mt-2 font-serif text-3xl font-bold">{course.ctaTitle ?? 'Ready to build for what’s next?'}</h2>
             <p className="mt-1 text-warm-ivory/75">
               {course.duration} · {course.mode}
             </p>

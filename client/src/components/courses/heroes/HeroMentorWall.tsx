@@ -157,7 +157,7 @@ const HeroMentorWall = ({ course, onRegister }: CourseHeroProps) => {
   }, []);
 
   const fee = formatINR(course.fee.amount);
-  const regFee = formatINR(course.fee.registration);
+  const regFee = formatINR(course.fee.registration ?? course.fee.amount);
   const [titleLead, titleAccent] = splitTitle(course.title);
 
   const mentors: WallPerson[] = course.mentors.map((m) => ({ ...m, guest: false }));

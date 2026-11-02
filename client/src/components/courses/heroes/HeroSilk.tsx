@@ -49,7 +49,7 @@ const Stat = ({ value, label, dot, accent }: { value: number; label: string; dot
 const HeroSilk = ({ course, onRegister }: CourseHeroProps) => {
   const textRef = useRef<HTMLDivElement>(null);
   const fee = formatINR(course.fee.amount);
-  const reserve = formatINR(course.fee.registration);
+  const reserve = formatINR(course.fee.registration ?? course.fee.amount);
   const { learning, proving, total } = course.hours;
   const learnPct = total > 0 ? (learning / total) * 100 : 0;
   // "3 assessments × 6 hrs" when every assessment is the same length

@@ -510,7 +510,7 @@ const HeroDashboard = ({ course, onRegister }: CourseHeroProps) => {
             <p className="mt-4 text-[13px] leading-relaxed text-stone-slate">
               Or reserve your seat with the{' '}
               <span className="font-semibold text-foundation-dark">
-                {formatINR(course.fee.registration)} {course.fee.note}
+                {formatINR(course.fee.registration ?? course.fee.amount)} {course.fee.note}
               </span>{' '}
               registration fee.
             </p>

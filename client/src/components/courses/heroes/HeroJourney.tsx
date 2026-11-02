@@ -186,15 +186,17 @@ interface Milestone {
 }
 
 const buildMilestones = (course: TifCourse): Milestone[] => {
-  const shown = course.modules.slice(0, 3);
-  const extra = course.modules.length - shown.length;
+  // The capstone is assessed, so it is counted under "Prove it", not "Learn".
+  const learning = course.modules.filter((m) => !m.capstone);
+  const shown = learning.slice(0, 3);
+  const extra = learning.length - shown.length;
   const certificate = course.why.find((w) => /certif/i.test(w.title));
   return [
     {
       key: 'learn',
       title: 'Learn',
       hours: course.hours.learning,
-      unit: `hrs · ${course.modules.length} modules`,
+      unit: `hrs · ${learning.length} modules`,
       icon: BookOpen,
       items: shown.map((m) => ({ label: m.title })),
       more: extra > 0 ? `+ ${extra} more modules` : undefined,
@@ -366,7 +368,8 @@ const HeroJourney = ({ course }: CourseHeroProps) => {
               {tail ? (
                 <>
                   {' '}
-                  <br className="hidden sm:inline" />
+                  {/* Long titles wrap before the "&"; short ones (e.g. "CSR & ESG") stay on one line. */}
+                  {lead.length > 12 && <br className="hidden sm:inline" />}
                   <span className="silk-accent whitespace-nowrap font-medium italic">&amp; {tail}</span>
                 </>
               ) : null}
@@ -400,7 +403,11 @@ const HeroJourney = ({ course }: CourseHeroProps) => {
             <ul className="space-y-2 text-[13px] leading-snug text-stone-slate">
               <li className="flex items-start gap-2">
                 <GraduationCap className="mt-px h-4 w-4 shrink-0 text-[#85650F]" aria-hidden="true" />
-                <span>Open to {course.eligibility.charAt(0).toLowerCase() + course.eligibility.slice(1)}</span>
+                <span>
+                  {course.eligibility
+                    ? `Open to ${course.eligibility.charAt(0).toLowerCase() + course.eligibility.slice(1)}`
+                    : `For ${course.audience.charAt(0).toLowerCase() + course.audience.slice(1)}`}
+                </span>
               </li>
             </ul>
           </motion.div>

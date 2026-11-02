@@ -95,7 +95,7 @@ const RegisterDialog = ({ course, open, onClose }: { course: TifCourse; open: bo
       url: COURSE_REGISTRATION_FEE_URL,
       icon: Ticket,
       title: 'Registration fee',
-      amount: course.fee.registration,
+      amount: course.fee.registration ?? course.fee.amount,
       hint: 'Reserve your seat now',
       primary: false,
     },
