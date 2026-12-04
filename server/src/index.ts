@@ -37,11 +37,16 @@ app.use(helmet({
   hsts: { maxAge: 15552000, includeSubDomains: true },
 }));
 
-// Allow one or more comma-separated origins via CLIENT_URL.
-const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
-  .split(',')
-  .map((o) => o.trim())
-  .filter(Boolean);
+// The site's own domains are always allowed, so a missing or outdated CLIENT_URL
+// can't cut the live site off from its API. CLIENT_URL can add more, comma-separated.
+const OFFICIAL_ORIGINS = ['https://www.tissincubefoundation.com', 'https://tissincubefoundation.com'];
+const allowedOrigins = [
+  ...OFFICIAL_ORIGINS,
+  ...(process.env.CLIENT_URL || 'http://localhost:5173')
+    .split(',')
+    .map((o) => o.trim().replace(/\/$/, ''))
+    .filter(Boolean),
+];
 
 app.use(cors({
   origin: (origin, cb) => {
