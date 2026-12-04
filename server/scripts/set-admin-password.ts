@@ -24,13 +24,18 @@ function ask(question: string, hidden = false): Promise<string> {
       if (s.startsWith(question)) process.stdout.write(question);
     };
   }
-  return new Promise((resolve) =>
+  return new Promise((resolve, reject) => {
+    let answered = false;
+    rl.on('close', () => {
+      if (!answered) reject(new Error('the terminal closed the input before an answer was typed.'));
+    });
     rl.question(question, (answer) => {
+      answered = true;
       rl.close();
       if (hidden) process.stdout.write('\n');
       resolve(answer);
-    }),
-  );
+    });
+  });
 }
 
 function problems(pw: string): string[] {

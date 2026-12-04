@@ -7,7 +7,7 @@
     "build": "tsc",
     "start": "node dist/index.js",
     "seed": "tsx ../prisma/seed.ts",
-    "set-admin-password": "tsx scripts/set-admin-password.ts"
+    "set-admin-password": "node --import tsx scripts/set-admin-password.ts"
   },
   "dependencies": {
     "@prisma/client": "^5.22.0",
