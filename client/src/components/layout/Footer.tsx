@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
 import logoImage from '../../assets/image.png';
 
+// Credit link for the site's developer. Swap in the LinkedIn profile URL when available.
+const DEVELOPER_URL = 'https://github.com/katkarpranav2004';
 const REPORT_BASE = 'https://wbjsufymrnlewxexojkz.supabase.co/storage/v1/object/public/uploads/reports';
 
 const Footer = () => {
@@ -16,7 +18,7 @@ const Footer = () => {
               </div>
               <div>
                 <span className="font-serif font-bold text-warm-ivory text-base block leading-tight">TISS Incube Foundation</span>
-                <span className="text-[11px] font-mono text-brand-green">Non-Profit Entity | CIN: U85300PN2021NPL199994</span>
+                <span className="text-[11px] font-mono text-brand-green">Non-Profit Entity | CIN: U85100PN2022NPL208901</span>
               </div>
             </div>
             <p className="text-xs text-warm-sand/70 leading-relaxed max-w-sm font-sans">
@@ -82,7 +84,20 @@ const Footer = () => {
         
         {/* Bottom Declarations */}
         <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-[11px] font-mono text-warm-sand/50">
-          <p className="">© 2025 TISS Incube Foundation. A non-profit company incorporated under the Companies Act, 2013.</p>
+          <div className="space-y-1.5 text-center md:text-left">
+            <p>© {new Date().getFullYear()} TISS Incube Foundation. A non-profit company incorporated under the Companies Act, 2013.</p>
+            <p>
+              Designed &amp; developed by{' '}
+              <a
+                href={DEVELOPER_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-ochre-light/90 underline decoration-ochre-light/30 underline-offset-4 transition-colors hover:text-ochre-light hover:decoration-ochre-light"
+              >
+                Pranav Katkar
+              </a>
+            </p>
+          </div>
           <div className="flex items-center gap-6">
             <span className="inline-flex items-center gap-1.5 text-warm-sand/70">
               <span className="w-1.5 h-1.5 rounded-full bg-brand-green"></span>
