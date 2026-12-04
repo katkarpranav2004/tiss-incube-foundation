@@ -39,7 +39,7 @@ const PUBLIC_FIELDS = {
 // GET /api/certificates/verify/:identifier — Public: look a certificate up by CAIE number OR enrollment number
 router.get('/verify/:identifier', verifyLimiter, asyncHandler(async (req, res) => {
   // Normalise: trim, upper-case, collapse spaces and strip a pasted "No:" style prefix
-  const identifier = req.params.identifier.trim().toUpperCase().replace(/s+/g, '');
+  const identifier = req.params.identifier.trim().toUpperCase().replace(/\s+/g, '');
 
   // CAIE numbers are CAIE-XXXX-XXXX; enrollment numbers are letters, digits, "/", "-" or "_"
   if (!/^[A-Z0-9][A-Z0-9/_-]{2,39}$/.test(identifier)) {
@@ -112,7 +112,7 @@ router.post('/', authenticate, asyncHandler(async (req: AuthRequest, res) => {
     try {
       const { caieNumber, candidateName, courseName, issueDate } = req.body;
       const clean = (v: unknown) => (typeof v === 'string' && v.trim() ? v.trim() : undefined);
-      const enrollmentNumber = clean(req.body.enrollmentNumber)?.toUpperCase().replace(/s+/g, '');
+      const enrollmentNumber = clean(req.body.enrollmentNumber)?.toUpperCase().replace(/\s+/g, '');
 
       // Validate required fields
       const validation = certificateCreateSchema.safeParse({
@@ -211,15 +211,29 @@ router.put('/:id', authenticate, asyncHandler(async (req: AuthRequest, res) => {
     return res.status(404).json({ success: false, error: 'Certificate not found' });
   }
 
+  const str = (v: unknown) => (typeof v === 'string' && v.trim() ? v.trim() : undefined);
   const data: any = {};
-  if (req.body.candidateName) data.candidateName = req.body.candidateName.trim();
-  if (req.body.courseName) data.courseName = req.body.courseName.trim();
-  if (req.body.issueDate) data.issueDate = new Date(req.body.issueDate);
+  const candidateName = str(req.body.candidateName);
+  const courseName = str(req.body.courseName);
+  const issueDate = str(req.body.issueDate);
+  if (candidateName) {
+    if (candidateName.length > 200) return res.status(400).json({ success: false, error: 'Candidate name is too long.' });
+    data.candidateName = candidateName;
+  }
+  if (courseName) {
+    if (courseName.length > 200) return res.status(400).json({ success: false, error: 'Course name is too long.' });
+    data.courseName = courseName;
+  }
+  if (issueDate) {
+    const parsed = new Date(issueDate);
+    if (Number.isNaN(parsed.getTime())) return res.status(400).json({ success: false, error: 'Invalid issue date.' });
+    data.issueDate = parsed;
+  }
   for (const key of ['certificateNumber', 'candidateNameHindi', 'batch', 'grade', 'duration'] as const) {
     if (typeof req.body[key] === 'string') data[key] = req.body[key].trim() || null;
   }
   if (typeof req.body.enrollmentNumber === 'string') {
-    const enrollment = req.body.enrollmentNumber.trim().toUpperCase().replace(/s+/g, '');
+    const enrollment = req.body.enrollmentNumber.trim().toUpperCase().replace(/\s+/g, '');
     if (enrollment) {
       const clash = await prisma.certificate.findUnique({ where: { enrollmentNumber: enrollment } });
       if (clash && clash.id !== id) {
@@ -238,7 +252,8 @@ router.put('/:id', authenticate, asyncHandler(async (req: AuthRequest, res) => {
         action: 'UPDATE',
         entityType: 'certificate',
         entityId: certificate.id,
-        metadata: JSON.stringify({ caieNumber: certificate.caieNumber }),
+        // Keep the full record as it was before the edit, so any change can be traced and undone.
+        metadata: JSON.stringify({ caieNumber: certificate.caieNumber, before: existing, changed: Object.keys(data) }),
       },
     });
   }
@@ -255,19 +270,19 @@ router.delete('/:id', authenticate, asyncHandler(async (req: AuthRequest, res) =
     return res.status(404).json({ success: false, error: 'Certificate not found' });
   }
 
-  await prisma.certificate.delete({ where: { id } });
-
-  if (req.admin) {
-    await prisma.activityLog.create({
+  // The backup copy and the delete happen together: if the copy can't be saved, nothing is deleted.
+  await prisma.$transaction([
+    prisma.activityLog.create({
       data: {
-        adminId: req.admin.id,
+        adminId: req.admin!.id,
         action: 'DELETE',
         entityType: 'certificate',
         entityId: id,
-        metadata: JSON.stringify({ caieNumber: existing.caieNumber }),
+        metadata: JSON.stringify({ caieNumber: existing.caieNumber, deleted: existing }),
       },
-    });
-  }
+    }),
+    prisma.certificate.delete({ where: { id } }),
+  ]);
 
   res.json({ success: true, message: 'Certificate deleted successfully' });
 }));
