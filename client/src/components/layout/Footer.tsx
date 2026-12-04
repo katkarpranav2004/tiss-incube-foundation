@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
 import logoImage from '../../assets/image.png';
 
-// Credit link for the site's developer. Swap in the LinkedIn profile URL when available.
-const DEVELOPER_URL = 'https://github.com/katkarpranav2004';
+// Credit link for the site's developer.
+const DEVELOPER_URL = 'https://www.linkedin.com/in/pranav-katkar-91a627288/';
 const REPORT_BASE = 'https://wbjsufymrnlewxexojkz.supabase.co/storage/v1/object/public/uploads/reports';
 
 const Footer = () => {
