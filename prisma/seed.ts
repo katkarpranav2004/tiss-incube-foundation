@@ -9,8 +9,12 @@ async function main() {
   console.log('Seeding database...');
 
   // ---- Default admin -------------------------------------------------
-  const adminEmail = process.env.ADMIN_EMAIL || 'admin@tissincubefoundation.com';
-  const adminPassword = process.env.ADMIN_PASSWORD || 'admin123';
+  // No default password: a guessable fallback would be readable in this public repo.
+  const adminEmail = process.env.ADMIN_EMAIL;
+  const adminPassword = process.env.ADMIN_PASSWORD;
+  if (!adminEmail || !adminPassword || adminPassword.length < 12) {
+    throw new Error('Set ADMIN_EMAIL and ADMIN_PASSWORD (at least 12 characters) before seeding.');
+  }
   const hashedPassword = await bcrypt.hash(adminPassword, 12);
 
   const admin = await prisma.admin.upsert({

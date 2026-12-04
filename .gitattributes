@@ -1,0 +1,2 @@
+# Prisma writes these SQL files; keep them out of GitHub's language stats.
+prisma/migrations/** linguist-generated=true
