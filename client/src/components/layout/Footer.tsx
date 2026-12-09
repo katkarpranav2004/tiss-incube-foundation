@@ -87,7 +87,7 @@ const Footer = () => {
           <div className="space-y-1.5 text-center md:text-left">
             <p>© {new Date().getFullYear()} TISS Incube Foundation. A non-profit company incorporated under the Companies Act, 2013.</p>
             <p>
-              Designed &amp; developed by{' '}
+              Website by{' '}
               <a
                 href={DEVELOPER_URL}
                 target="_blank"
