@@ -61,6 +61,7 @@ const Footer = () => {
             <ul className="space-y-2.5 text-xs text-warm-sand/70 font-sans">
               <li className=""><Link className="hover:text-warm-ivory transition-colors" to="/about">Board of Directors</Link></li>
               <li className=""><Link className="hover:text-warm-ivory transition-colors" to="/partnerships">Partnerships</Link></li>
+              <li className=""><a className="hover:text-warm-ivory transition-colors" href="/reports/annual-report-2025-26.pdf" target="_blank" rel="noopener noreferrer">Annual Report 2025–26</a></li>
               <li className=""><a className="hover:text-warm-ivory transition-colors" href={`${REPORT_BASE}/annual-report-2024-25.pdf`} target="_blank" rel="noopener noreferrer">Annual Report 2024–25</a></li>
               <li className=""><a className="hover:text-warm-ivory transition-colors" href={`${REPORT_BASE}/annual-report-2023-24.pdf`} target="_blank" rel="noopener noreferrer">Annual Report 2023–24</a></li>
               <li className=""><a className="hover:text-warm-ivory transition-colors" href={`${REPORT_BASE}/annual-report-2022-23.pdf`} target="_blank" rel="noopener noreferrer">Annual Report 2022–23</a></li>

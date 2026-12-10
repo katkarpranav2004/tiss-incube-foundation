@@ -21,15 +21,26 @@ export interface AnnualReport {
 
 export const ANNUAL_REPORTS: AnnualReport[] = [
   {
+    year: '2025–26',
+    short: '25–26',
+    title: 'Annual Report 2025–26',
+    tag: 'Latest',
+    description: 'Regional Initiatives, Incubatee Stories & the Year in Programmes.',
+    covers: ['Durg & Jhabua initiatives', 'BPCL Mission LiFE', 'National Startup Day 2026'],
+    size: '10.6 MB',
+    // Served by the site itself (client/public/reports).
+    url: '/reports/annual-report-2025-26.pdf',
+    latest: true,
+  },
+  {
     year: '2024–25',
     short: '24–25',
     title: 'Annual Report 2024–25',
-    tag: 'Latest',
+    tag: 'Previous year',
     description: 'Operations Audit, Fellowship Accounts & SROI Outcome Assessment.',
     covers: ['Operations audit', 'Fellowship accounts', 'SROI assessment'],
     size: '3.2 MB',
     url: `${BASE}/annual-report-2024-25.pdf`,
-    latest: true,
   },
   {
     year: '2023–24',
@@ -67,5 +78,5 @@ export const REPORTS_HEADING = {
   eyebrow: 'Transparency & Reports',
   title: 'Annual Reports',
   blurb: 'As a registered non-profit company, we publish our annual reports for each financial year for public review.',
-  range: 'Public Records: 2021 — 2025',
+  range: 'Public Records: 2021 — 2026',
 };

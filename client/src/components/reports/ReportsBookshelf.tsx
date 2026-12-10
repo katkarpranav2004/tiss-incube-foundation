@@ -26,6 +26,7 @@ const SPINES: SpineStyle[] = [
   { base: '#17565A', dark: '#0A3235', light: '#226F73', size: 'h-[268px] w-[84px] sm:h-[276px] sm:w-[88px]' }, // deep teal
   { base: '#46664F', dark: '#2B4334', light: '#5C8067', size: 'h-[278px] w-[78px] sm:h-[284px] sm:w-[82px]' }, // sage
   { base: '#7A5A22', dark: '#4A3413', light: '#94702F', size: 'h-[258px] w-[90px] sm:h-[264px] sm:w-[94px]' }, // gold-brown
+  { base: '#2F4858', dark: '#1A2C38', light: '#3F5E72', size: 'h-[272px] w-[86px] sm:h-[280px] sm:w-[90px]' }, // slate blue
 ];
 
 const FOIL: CSSProperties = {
@@ -205,7 +206,7 @@ export default function ReportsBookshelf() {
             aria-hidden="true"
           />
 
-          <div className="relative grid grid-cols-1 items-end gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-14">
+          <div className="relative grid grid-cols-1 items-end gap-10 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] xl:gap-14">
             {/* Shelf */}
             <div className="mx-auto w-full max-w-[520px]">
               <ul className="flex items-end justify-center gap-2 px-4 pt-12 md:gap-3">
@@ -264,7 +265,7 @@ export default function ReportsBookshelf() {
             </div>
 
             {/* Cover card */}
-            <div className="min-h-[300px]">
+            <div className="mx-auto w-full max-w-[560px] xl:max-w-none xl:min-h-[300px]">
               <motion.div
                 key={current.url}
                 initial={{ opacity: 0, y: 10 }}
