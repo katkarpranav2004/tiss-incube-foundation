@@ -16,7 +16,6 @@ import CopyChips from '../../components/home/heroCopy/CopyChips';
 import BadgeRibbon from '../../components/home/partnerBadges/BadgeRibbon';
 import { HERO_PARTNERS } from '../../data/heroPartners';
 import AboutRoots from '../../components/about/AboutRoots';
-import IncubationCallBanner from '../../components/home/IncubationCallBanner';
 
 const Home = () => {
   const heroTextRef = useRef<HTMLDivElement>(null);
@@ -53,7 +52,6 @@ const Home = () => {
 </div></section>
 {/**/}
 {/**/}
-      <IncubationCallBanner />
       <RotatingPartners />
 {/**/}
       <LeadershipTeam />

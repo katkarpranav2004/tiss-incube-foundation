@@ -7,12 +7,41 @@ import logoImage from '../../assets/image.png';
 import EyeFollowButton from '../EyeFollowButton';
 import ContactButton from '../contact/ContactButton';
 import ContactDialog from '../contact/ContactDialog';
+import { INCUBATION_CALL, isCallOpen } from '../../data/incubationCall';
 
 const APPLY_URL =
   'https://docs.google.com/forms/d/e/1FAIpQLSdh6Y12LkpMjNVRetQnPYi8HPBeGmgis8siEsYx5dMCSUPyPA/viewform';
 
 type MenuLink = { name: string; to?: string; href?: string };
-type Promo = { badge: string; title: string; desc: string; cta: string; to?: string; href?: string };
+type Promo = {
+  badge: string;
+  title: string;
+  desc: string;
+  cta: string;
+  to?: string;
+  href?: string;
+  /** Optional second button (an internal page). */
+  secondary?: { cta: string; to: string };
+};
+
+// While the Call for Incubation is open the menu card promotes it; afterwards it
+// falls back to the general application form.
+const APPLY_PROMO: Promo = isCallOpen(INCUBATION_CALL)
+  ? {
+      badge: 'Applications open',
+      title: INCUBATION_CALL.title,
+      desc: `Next cohort. Apply by ${INCUBATION_CALL.deadline.label}.`,
+      cta: 'Apply now',
+      href: INCUBATION_CALL.applyUrl,
+      secondary: { cta: 'Programme details', to: INCUBATION_CALL.path },
+    }
+  : {
+      badge: 'Admissions Open',
+      title: 'Apply for Incubation',
+      desc: 'Submit your enterprise petition to the current cohort.',
+      cta: 'Apply now',
+      href: APPLY_URL,
+    };
 type NavItem = { name: string; to?: string; mega?: { columns: { heading: string; links: MenuLink[] }[]; promo: Promo } };
 
 const NAV: NavItem[] = [
@@ -45,13 +74,7 @@ const NAV: NavItem[] = [
           ],
         },
       ],
-      promo: {
-        badge: 'Admissions Open',
-        title: 'Apply for Incubation',
-        desc: 'Submit your enterprise petition to the current cohort.',
-        cta: 'Apply now',
-        href: APPLY_URL,
-      },
+      promo: APPLY_PROMO,
     },
   },
 ];
@@ -158,7 +181,7 @@ const Header = () => {
   const threadOn = hovered ?? active ?? current;
 
   const promoCta =
-    'group/c mt-5 inline-flex items-center gap-1.5 rounded-lg bg-foundation-green px-4 py-2 text-xs font-mono font-bold uppercase tracking-wider text-warm-ivory transition-all hover:-translate-y-px hover:bg-forest-leaf hover:shadow-[0_10px_24px_-12px_rgba(19,51,36,0.6)]';
+    'group/c inline-flex items-center gap-1.5 rounded-lg bg-foundation-green px-4 py-2 text-xs font-mono font-bold uppercase tracking-wider text-warm-ivory transition-all hover:-translate-y-px hover:bg-forest-leaf hover:shadow-[0_10px_24px_-12px_rgba(19,51,36,0.6)]';
 
   return (
     <header
@@ -348,17 +371,30 @@ const Header = () => {
                     </span>
                     <h3 className="mt-4 font-serif text-2xl font-bold text-foundation-dark">{activeItem.mega.promo.title}</h3>
                     <p className="mt-2 text-sm text-heritage-sage">{activeItem.mega.promo.desc}</p>
-                    {activeItem.mega.promo.to ? (
-                      <Link to={activeItem.mega.promo.to} className={promoCta}>
-                        {activeItem.mega.promo.cta}
-                        <span className="material-symbols-outlined text-[14px] transition-transform group-hover/c:translate-x-0.5">arrow_forward</span>
-                      </Link>
-                    ) : (
-                      <a href={activeItem.mega.promo.href} target="_blank" rel="noopener noreferrer" className={promoCta}>
-                        {activeItem.mega.promo.cta}
-                        <span className="material-symbols-outlined text-[14px] transition-transform group-hover/c:translate-x-0.5">arrow_forward</span>
-                      </a>
-                    )}
+                    <div className="mt-5 flex flex-wrap items-center gap-2.5">
+                      {activeItem.mega.promo.to ? (
+                        <Link to={activeItem.mega.promo.to} className={promoCta}>
+                          {activeItem.mega.promo.cta}
+                          <span className="material-symbols-outlined text-[14px] transition-transform group-hover/c:translate-x-0.5">arrow_forward</span>
+                        </Link>
+                      ) : (
+                        <a href={activeItem.mega.promo.href} target="_blank" rel="noopener noreferrer" className={promoCta}>
+                          {activeItem.mega.promo.cta}
+                          <span className="material-symbols-outlined text-[14px] transition-transform group-hover/c:translate-x-0.5">
+                            {activeItem.mega.promo.secondary ? 'north_east' : 'arrow_forward'}
+                          </span>
+                        </a>
+                      )}
+                      {activeItem.mega.promo.secondary && (
+                        <Link
+                          to={activeItem.mega.promo.secondary.to}
+                          className="group/s inline-flex items-center gap-1.5 rounded-lg border border-foundation-green/25 bg-white/60 px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider text-foundation-green transition-colors hover:border-foundation-green hover:bg-white"
+                        >
+                          {activeItem.mega.promo.secondary.cta}
+                          <span className="material-symbols-outlined text-[14px] transition-transform group-hover/s:translate-x-0.5">arrow_forward</span>
+                        </Link>
+                      )}
+                    </div>
                   </div>
                 </div>
               </div>
@@ -410,6 +446,29 @@ const Header = () => {
                         )
                       )}
                     </div>
+                    {item.mega.promo.secondary && (
+                      <div className="mt-4 rounded-xl border border-subtle-border bg-gradient-to-br from-warm-ivory to-[#F0E5C4] p-4">
+                        <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-forest-leaf">{item.mega.promo.badge}</span>
+                        <p className="mt-1 font-serif text-lg font-bold text-foundation-dark">{item.mega.promo.title}</p>
+                        <p className="text-xs text-heritage-sage">{item.mega.promo.desc}</p>
+                        <div className="mt-3 flex gap-2">
+                          <a
+                            href={item.mega.promo.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex flex-1 items-center justify-center rounded-lg bg-foundation-green px-3 py-2 font-mono text-[11px] font-bold uppercase tracking-wider text-warm-ivory"
+                          >
+                            {item.mega.promo.cta}
+                          </a>
+                          <Link
+                            to={item.mega.promo.secondary.to}
+                            className="inline-flex flex-1 items-center justify-center rounded-lg border border-foundation-green/25 bg-white/70 px-3 py-2 font-mono text-[11px] font-bold uppercase tracking-wider text-foundation-green"
+                          >
+                            Details
+                          </Link>
+                        </div>
+                      </div>
+                    )}
                   </div>
                 ) : (
                   <Link
