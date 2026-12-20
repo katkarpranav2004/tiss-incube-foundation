@@ -27,6 +27,7 @@ const Contact = lazy(() => import('./pages/public/Contact'));
 const AnnualReports = lazy(() => import('./pages/public/AnnualReports'));
 const IncubeInAction = lazy(() => import('./pages/public/IncubeInAction'));
 const NationalStartupDay = lazy(() => import('./pages/public/NationalStartupDay'));
+const IncubationCall = lazy(() => import('./pages/public/IncubationCall'));
 const NotFound = lazy(() => import('./pages/public/NotFound'));
 // Dev-only design comparison pages (tree-shaken out of production builds).
 const HeroLab = import.meta.env.DEV ? lazy(() => import('./pages/public/HeroLab')) : null;
@@ -93,6 +94,7 @@ function App() {
                 <Route path="/annual-reports" element={<AnnualReports />} />
                 <Route path="/incube-in-action" element={<IncubeInAction />} />
                 <Route path="/national-startup-day" element={<NationalStartupDay />} />
+                <Route path="/call-for-incubation" element={<IncubationCall />} />
                 <Route path="/contact" element={<Contact />} />
                 <Route path="*" element={<NotFound />} />
               </Route>
